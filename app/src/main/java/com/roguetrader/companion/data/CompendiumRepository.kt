@@ -227,13 +227,17 @@ object CompendiumRepository {
                     starboard = cap.getInt("starboard"),
                     keel = cap.getInt("keel")
                 ),
-                description = obj.getString("description")
+                description = obj.getString("description"),
+                builtInPowerDelta = obj.optInt("builtInPowerDelta", 0)
             )
         }
 
         val components = shipRoot.getJSONArray("components").mapObjects { obj ->
             val modsObj = obj.getJSONObject("modifiers")
             val wpnObj = obj.optJSONObject("weaponStats")
+            val capPower = if (obj.has("capitalPower") && !obj.isNull("capitalPower")) obj.getInt("capitalPower") else null
+            val capSpace = if (obj.has("capitalSpace") && !obj.isNull("capitalSpace")) obj.getInt("capitalSpace") else null
+            val extraHulls = obj.optJSONArray("allowedHullIds")?.toStringList() ?: emptyList()
             ShipComponent(
                 id = obj.getString("id"),
                 nameRu = obj.getString("nameRu"),
@@ -255,7 +259,11 @@ object CompendiumRepository {
                         range = w.getInt("range")
                     )
                 },
-                description = obj.getString("description")
+                description = obj.getString("description"),
+                capitalPower = capPower,
+                capitalSpace = capSpace,
+                uniqueOnShip = obj.optBoolean("uniqueOnShip", false),
+                allowedHullIds = extraHulls
             )
         }
 

@@ -74,9 +74,10 @@ object ArtRegistry {
         tradition == "Силы Навигаторов" -> R.drawable.art_class_navigator
         discipline == "Астротелепатия" -> R.drawable.ill_class_astropath
         discipline == "Телекинез" -> R.drawable.art_force_weapon
+        discipline == "Прорицание" -> R.drawable.art_class_navigator
+        discipline == "Теософамия" -> R.drawable.art_relic_warp
         discipline == "Щит Души" -> R.drawable.art_force_field
-        discipline == "Биомантия" -> R.drawable.art_organ_implant
-        discipline == "Пиромантия" -> R.drawable.art_flamer
+        discipline == "Пустотный холод" -> R.drawable.art_psy_power
         else -> R.drawable.art_psy_power
     }
 

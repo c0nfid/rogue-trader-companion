@@ -14,8 +14,9 @@
       "hullIntegrity": 50,
       "turretRating": 1,
       "space": 45,
+      "builtInPowerDelta": -2,
       "weaponCapacity": {"prow": 1, "dorsal": 0, "port": 1, "starboard": 1, "keel": 0},
-      "description": "Огромный медлительный транспорт, идеально подходящий для перевозки колонистов, грузов и паломников. Начинает с предустановленными трюмами."
+      "description": "Огромный медлительный транспорт для колонистов, грузов и паломников (CRB, стр. 194). Предустановлен Главный грузовой трюм (0 Места, потребляет 2 Энергии)."
     },
     {
       "id": "hull_vagabond",
@@ -23,7 +24,7 @@
       "nameEn": "Vagabond-Class Merchant Trader",
       "hullClass": "Транспорт",
       "source": "CRB",
-      "spCost": 25,
+      "spCost": 20,
       "speed": 4,
       "manoeuvrability": -5,
       "detection": 10,
@@ -31,25 +32,27 @@
       "hullIntegrity": 40,
       "turretRating": 1,
       "space": 40,
+      "builtInPowerDelta": -2,
       "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Надёжный независимый торговый корабль, достаточно манёвренный и защищённый для походов в Простор Коронус."
+      "description": "Надёжный независимый торговый корабль (CRB, стр. 194, 20 SP). Предустановлен Главный грузовой трюм (0 Места, потребляет 2 Энергии)."
     },
     {
       "id": "hull_carrack",
       "nameRu": "Транспорт класса «Каракка»",
       "nameEn": "Carrack-Class Transport",
       "hullClass": "Транспорт",
-      "source": "ItS",
-      "spCost": 28,
-      "speed": 5,
-      "manoeuvrability": 0,
+      "source": "BFK",
+      "spCost": 20,
+      "speed": 4,
+      "manoeuvrability": -5,
       "detection": 10,
       "armour": 15,
       "hullIntegrity": 45,
       "turretRating": 1,
-      "space": 42,
-      "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 1, "starboard": 1, "keel": 0},
-      "description": "Вооружённый транспорт из Into the Storm, способный отбиться от пиратов и выдержать длительную экспедицию."
+      "space": 38,
+      "builtInPowerDelta": -2,
+      "weaponCapacity": {"prow": 0, "dorsal": 2, "port": 0, "starboard": 0, "keel": 0},
+      "description": "Тяжелобронированный транспорт из Battlefleet Koronus (стр. 29) с 2 спинными орудийными слотами. Предустановлен Главный грузовой трюм (потребляет 2 Энергии)."
     },
     {
       "id": "hull_hazeroth",
@@ -66,7 +69,7 @@
       "turretRating": 1,
       "space": 35,
       "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Молниеносный рейдер для перехвата торговых караванов, разведки и молниеносных атак."
+      "description": "Молниеносный рейдер для перехвата торговых караванов, разведки и стремительных атак (CRB, стр. 194)."
     },
     {
       "id": "hull_havoc",
@@ -83,24 +86,24 @@
       "turretRating": 1,
       "space": 40,
       "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Гибрид скоростного рейдера и контрабандистского судна с вместительными отсеками."
+      "description": "Гибрид скоростного рейдера и контрабандистского судна с вместительным корпусом (CRB, стр. 195)."
     },
     {
       "id": "hull_viper",
       "nameRu": "Разведшлюп класса «Гадюка»",
       "nameEn": "Viper-Class Scout Sloop",
       "hullClass": "Рейдер",
-      "source": "ItS",
-      "spCost": 32,
+      "source": "BFK",
+      "spCost": 27,
       "speed": 11,
       "manoeuvrability": 30,
-      "detection": 18,
+      "detection": 25,
       "armour": 14,
-      "hullIntegrity": 26,
+      "hullIntegrity": 25,
       "turretRating": 1,
-      "space": 32,
-      "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Самый быстрый и манёвренный разведывательный корпус из Into the Storm."
+      "space": 29,
+      "weaponCapacity": {"prow": 0, "dorsal": 1, "port": 0, "starboard": 0, "keel": 0},
+      "description": "Сверхбыстрый разведывательный шлюп из Battlefleet Koronus (стр. 27) с выдающимся Обнаружением (+25) и одним спинным орудием."
     },
     {
       "id": "hull_sword",
@@ -117,7 +120,7 @@
       "turretRating": 2,
       "space": 40,
       "weaponCapacity": {"prow": 0, "dorsal": 2, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Эталон имперского военного фрегата: безупречный баланс скорости, брони, ПВО и надёжности."
+      "description": "Эталон имперского военного фрегата: безупречный баланс скорости, брони, ПВО и надёжности (CRB, стр. 195)."
     },
     {
       "id": "hull_tempest",
@@ -134,41 +137,42 @@
       "turretRating": 1,
       "space": 42,
       "weaponCapacity": {"prow": 0, "dorsal": 2, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Тяжелобронированный штурмовой фрегат, созданный для ближнего боя и абордажей."
+      "description": "Тяжелобронированный штурмовой фрегат, созданный для ближнего боя и абордажей (CRB, стр. 195)."
     },
     {
       "id": "hull_firestorm",
       "nameRu": "Фрегат класса «Огненный шторм»",
       "nameEn": "Firestorm-Class Frigate",
       "hullClass": "Фрегат",
-      "source": "BFK",
-      "spCost": 42,
+      "source": "ItS",
+      "spCost": 41,
       "speed": 7,
       "manoeuvrability": 20,
       "detection": 15,
       "armour": 18,
-      "hullIntegrity": 36,
-      "turretRating": 2,
+      "hullIntegrity": 38,
+      "turretRating": 1,
       "space": 40,
       "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Модификация «Меча» из Battlefleet Koronus с носовым слотом под мощный Лэнс-излучатель."
+      "description": "Модификация «Меча» из Into the Storm (стр. 152) с носовым слотом под мощный Лэнс-излучатель и усиленным корпусом (38 HI)."
     },
     {
       "id": "hull_turbulent",
       "nameRu": "Тяжёлый фрегат класса «Бурный»",
       "nameEn": "Turbulent-Class Heavy Frigate",
       "hullClass": "Фрегат",
-      "source": "ItS",
-      "spCost": 45,
+      "source": "BFK",
+      "spCost": 42,
       "speed": 7,
-      "manoeuvrability": 16,
+      "manoeuvrability": 18,
       "detection": 15,
       "armour": 20,
       "hullIntegrity": 40,
-      "turretRating": 2,
-      "space": 45,
+      "turretRating": 1,
+      "space": 42,
+      "builtInPowerDelta": 2,
       "weaponCapacity": {"prow": 0, "dorsal": 2, "port": 0, "starboard": 0, "keel": 0},
-      "description": "Усиленный фрегат дальнего патрулирования из Into the Storm с дополнительным запасом прочности и места."
+      "description": "Тяжелобронированный фрегат из Battlefleet Koronus (стр. 25): форсированные энергомагистрали дают +2 Энергии от реактора, но тесные отсеки дают −5 к Командованию."
     },
     {
       "id": "hull_dauntless",
@@ -185,7 +189,7 @@
       "turretRating": 1,
       "space": 60,
       "weaponCapacity": {"prow": 1, "dorsal": 0, "port": 1, "starboard": 1, "keel": 0},
-      "description": "Мечта многих Вольных Торговцев: скорость фрегата и огневая мощь крейсера с превосходными сенсорами."
+      "description": "Мечта многих Вольных Торговцев: скорость фрегата и огневая мощь крейсера с превосходными сенсорами (CRB, стр. 196)."
     },
     {
       "id": "hull_secutor",
@@ -194,15 +198,15 @@
       "hullClass": "Лёгкий крейсер",
       "source": "ItS",
       "spCost": 58,
-      "speed": 6,
-      "manoeuvrability": 12,
+      "speed": 5,
+      "manoeuvrability": 10,
       "detection": 15,
       "armour": 20,
-      "hullIntegrity": 65,
+      "hullIntegrity": 63,
       "turretRating": 2,
-      "space": 62,
+      "space": 58,
       "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 1, "starboard": 1, "keel": 0},
-      "description": "Корабль Адептус Механикус и богатых династий (Into the Storm) с дополнительным спинным орудийным слотом."
+      "description": "Тяжёлый боевой монитор из Into the Storm (стр. 152) со спинным орудийным слотом. Снаряжён для войны (Outfitted for War): может устанавливать крейсерские Пустотные щиты."
     },
     {
       "id": "hull_lunar",
@@ -219,24 +223,25 @@
       "turretRating": 2,
       "space": 75,
       "weaponCapacity": {"prow": 1, "dorsal": 0, "port": 2, "starboard": 2, "keel": 0},
-      "description": "Хребет Имперского Военного Флота. Прост в обслуживании, чудовищно живуч и несёт по 2 бортовые батареи с каждого борта."
+      "description": "Хребет Имперского Военного Флота (CRB, стр. 196). Прост в обслуживании, чудовищно живуч и несёт по 2 бортовых слота на каждый борт."
     },
     {
       "id": "hull_conquest",
       "nameRu": "Звёздный галеон класса «Завоевание»",
       "nameEn": "Conquest-Class Star Galleon",
       "hullClass": "Крейсер",
-      "source": "ItS",
-      "spCost": 68,
-      "speed": 5,
-      "manoeuvrability": 10,
-      "detection": 12,
-      "armour": 19,
-      "hullIntegrity": 72,
-      "turretRating": 2,
-      "space": 82,
-      "weaponCapacity": {"prow": 1, "dorsal": 0, "port": 2, "starboard": 2, "keel": 0},
-      "description": "Древний флагман Вольных Торговцев из Into the Storm — роскошный боевой торговец с колоссальным внутренним объёмом."
+      "source": "BFK",
+      "spCost": 52,
+      "speed": 4,
+      "manoeuvrability": 5,
+      "detection": 10,
+      "armour": 16,
+      "hullIntegrity": 65,
+      "turretRating": 1,
+      "space": 56,
+      "builtInPowerDelta": -4,
+      "weaponCapacity": {"prow": 0, "dorsal": 0, "port": 2, "starboard": 2, "keel": 0},
+      "description": "Древний вооружённый звёздный галеон из Battlefleet Koronus (стр. 23): 2 левых и 2 правых бортовых слота; предустановлены 2 Главных грузовых трюма (потребляют 4 Энергии)."
     },
     {
       "id": "hull_overlord",
@@ -244,16 +249,16 @@
       "nameEn": "Overlord-Class Battlecruiser",
       "hullClass": "Линейный крейсер",
       "source": "BFK",
-      "spCost": 74,
+      "spCost": 64,
       "speed": 5,
-      "manoeuvrability": 8,
-      "detection": 12,
-      "armour": 21,
-      "hullIntegrity": 78,
-      "turretRating": 3,
-      "space": 80,
+      "manoeuvrability": 10,
+      "detection": 10,
+      "armour": 20,
+      "hullIntegrity": 70,
+      "turretRating": 2,
+      "space": 78,
       "weaponCapacity": {"prow": 1, "dorsal": 1, "port": 2, "starboard": 2, "keel": 0},
-      "description": "Тяжёлый ударный флагман из Battlefleet Koronus с дальнобойными орудиями и спинным слотом."
+      "description": "Тяжёлый ударный флагман из Battlefleet Koronus (стр. 22) с дополнительным спинным орудийным слотом и большим запасом места (78)."
     },
     {
       "id": "hull_avenger",
@@ -261,16 +266,16 @@
       "nameEn": "Avenger-Class Grand Cruiser",
       "hullClass": "Гранд-крейсер",
       "source": "BFK",
-      "spCost": 80,
+      "spCost": 70,
       "speed": 5,
       "manoeuvrability": 5,
       "detection": 10,
-      "armour": 20,
+      "armour": 21,
       "hullIntegrity": 90,
       "turretRating": 3,
       "space": 90,
       "weaponCapacity": {"prow": 0, "dorsal": 0, "port": 3, "starboard": 3, "keel": 0},
-      "description": "Легендарный колосс эпохи Великого Крестового Похода (Battlefleet Koronus): 3 бортовых слота на каждый борт и 90 ед. корпуса."
+      "description": "Колосс эпохи Великого Крестового Похода из Battlefleet Koronus (стр. 20–21): Броня 21, 90 ед. корпуса и по 3 бортовых слота с каждого борта."
     }
   ],
   "components": [
@@ -288,7 +293,7 @@
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Стандартный плазменный реактор для транспортных судов (генерирует +35 Энергии)."
+      "description": "Стандартный плазменный реактор для транспортных судов (CRB, +35 Энергии)."
     },
     {
       "id": "comp_drive_jovian_2",
@@ -297,30 +302,30 @@
       "category": "Обязательный",
       "slotType": "Плазменный двигатель",
       "source": "CRB",
-      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат"],
+      "allowedClasses": ["Рейдер", "Фрегат"],
       "allowedWeaponSlots": [],
       "power": 45,
       "space": 10,
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Надёжный флотский реактор для эскортов, рейдеров и фрегатов (+45 Энергии)."
+      "description": "Надёжный флотский реактор для рейдеров и фрегатов (CRB, стр. 199, +45 Энергии)."
     },
     {
       "id": "comp_drive_modified_jovian",
-      "nameRu": "Форсированный двигатель Йовиан «Варп-шторм»",
+      "nameRu": "Архео-двигатель Йовиан Класс 2 (Модиф.)",
       "nameEn": "Modified Jovian Pattern Class 2 Drive",
       "category": "Обязательный",
       "slotType": "Плазменный двигатель",
-      "source": "ItS",
+      "source": "CRB",
       "allowedClasses": ["Рейдер", "Фрегат"],
       "allowedWeaponSlots": [],
-      "power": 50,
-      "space": 11,
-      "spCost": 2,
+      "power": 45,
+      "space": 6,
+      "spCost": 3,
       "modifiers": {"speed": 1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Усиленный реактор из Into the Storm: +50 Энергии и +1 к Скорости."
+      "description": "Компактный археотех-реактор (CRB, стр. 206): +45 Энергии всего за 6 Места и +1 к Скорости."
     },
     {
       "id": "comp_drive_jovian_3",
@@ -336,23 +341,39 @@
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Штатная энергоустановка лёгких крейсеров (+60 Энергии)."
+      "description": "Штатная энергоустановка лёгких крейсеров (CRB, +60 Энергии)."
     },
     {
-      "id": "comp_drive_lathe_3",
-      "nameRu": "Форсированный реактор Латэ Класс 3",
-      "nameEn": "Lathe Pattern Class 3 Plasma Drive",
+      "id": "comp_drive_modified_jovian_3",
+      "nameRu": "Архео-двигатель Йовиан Класс 3 (Модиф.)",
+      "nameEn": "Modified Jovian Pattern Class 3 Drive",
+      "category": "Обязательный",
+      "slotType": "Плазменный двигатель",
+      "source": "CRB",
+      "allowedClasses": ["Лёгкий крейсер"],
+      "allowedWeaponSlots": [],
+      "power": 60,
+      "space": 8,
+      "spCost": 3,
+      "modifiers": {"speed": 1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": null,
+      "description": "Археотех-реактор лёгкого крейсера (CRB, стр. 206): +60 Энергии, экономит 4 Места (всего 8) и даёт +1 к Скорости."
+    },
+    {
+      "id": "comp_drive_jovian_4_5_lc",
+      "nameRu": "Реактор Йовиан 4.5 «Боевой крейсер» (ЛК)",
+      "nameEn": "Jovian-Pattern Class 4.5 Warcruiser Drive (LC)",
       "category": "Обязательный",
       "slotType": "Плазменный двигатель",
       "source": "ItS",
       "allowedClasses": ["Лёгкий крейсер"],
       "allowedWeaponSlots": [],
-      "power": 68,
+      "power": 65,
       "space": 14,
       "spCost": 2,
-      "modifiers": {"speed": 1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Элитный плазменный реактор кузниц Латэ для лёгких крейсеров (+68 Энергии, +1 к Скорости)."
+      "description": "Усиленный военный реактор для лёгких крейсеров из Into the Storm (стр. 156): +65 Энергии за 14 Места."
     },
     {
       "id": "comp_drive_jovian_4",
@@ -361,30 +382,62 @@
       "category": "Обязательный",
       "slotType": "Плазменный двигатель",
       "source": "CRB",
-      "allowedClasses": ["Крейсер", "Линейный крейсер"],
+      "allowedClasses": ["Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": 75,
       "space": 14,
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Мощнейший крейсерский плазменный реактор (+75 Энергии)."
+      "description": "Стандартный крейсерский плазменный реактор (CRB / BFK, +75 Энергии)."
+    },
+    {
+      "id": "comp_drive_jovian_4_5_c",
+      "nameRu": "Реактор Йовиан 4.5 «Боевой крейсер» (Крейс.)",
+      "nameEn": "Jovian-Pattern Class 4.5 Warcruiser Drive (Cruiser)",
+      "category": "Обязательный",
+      "slotType": "Плазменный двигатель",
+      "source": "ItS",
+      "allowedClasses": ["Крейсер", "Линейный крейсер"],
+      "allowedWeaponSlots": [],
+      "power": 85,
+      "space": 17,
+      "spCost": 2,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": null,
+      "description": "Тяжёлая крейсерская модификация Warcruiser (Into the Storm, стр. 156): +85 Энергии за 17 Места."
+    },
+    {
+      "id": "comp_drive_saturnine_4a",
+      "nameRu": "Реактор Сатурнин Класс 4A «Ультра»",
+      "nameEn": "Saturnine Pattern Class 4A Ultra Drive",
+      "category": "Обязательный",
+      "slotType": "Плазменный двигатель",
+      "source": "BFK",
+      "allowedClasses": ["Линейный крейсер"],
+      "allowedWeaponSlots": [],
+      "power": 90,
+      "space": 14,
+      "spCost": 0,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": null,
+      "description": "Штатная энергоустановка линейных крейсеров из Battlefleet Koronus (стр. 31): +90 Энергии."
     },
     {
       "id": "comp_drive_saturnine_5",
-      "nameRu": "Реактор Сатурнин Класс 5 «Титан»",
+      "nameRu": "Реактор Сатурнин Класс 5",
       "nameEn": "Saturnine Pattern Class 5 Drive",
       "category": "Обязательный",
       "slotType": "Плазменный двигатель",
       "source": "BFK",
-      "allowedClasses": ["Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Гранд-крейсер"],
       "allowedWeaponSlots": [],
-      "power": 92,
+      "power": 95,
       "space": 18,
-      "spCost": 2,
+      "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Колоссальный реактор для линейных и гранд-крейсеров (+92 Энергии)."
+      "description": "Колоссальный плазменный реактор исключительно для гранд-крейсеров (Battlefleet Koronus, стр. 31, +95 Энергии)."
     },
     {
       "id": "comp_warp_strelov_1",
@@ -400,7 +453,7 @@
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Стандартный имперский варп-привод для эскортов и транспортов."
+      "description": "Стандартный имперский варп-привод для эскортов и транспортов (CRB)."
     },
     {
       "id": "comp_warp_strelov_2",
@@ -416,23 +469,39 @@
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Тяжёлый варп-двигатель для крейсерских корпусов."
+      "description": "Тяжёлый варп-двигатель для крейсерских корпусов (CRB)."
+    },
+    {
+      "id": "comp_warp_miloslav_g",
+      "nameRu": "Варп-двигатель Милослав G-616.b (Эскорт)",
+      "nameEn": "Miloslav G-616.b Warp Engine",
+      "category": "Обязательный",
+      "slotType": "Варп-двигатель",
+      "source": "BFK",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат"],
+      "allowedWeaponSlots": [],
+      "power": -8,
+      "space": 10,
+      "spCost": 0,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": null,
+      "description": "Экономичный скоростной варп-привод для эскортов (Battlefleet Koronus): вдвое сокращает время Варп-переходов, но чаще вызывает варп-встречи (каждые 3 дня)."
     },
     {
       "id": "comp_warp_miloslav",
-      "nameRu": "Архео-варп Милослав H-616.b",
+      "nameRu": "Варп-двигатель Милослав H-616.b (Крейс.)",
       "nameEn": "Miloslav H-616.b Warp Engine",
       "category": "Обязательный",
       "slotType": "Варп-двигатель",
-      "source": "NP",
-      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "source": "BFK",
+      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -10,
-      "space": 10,
-      "spCost": 2,
+      "space": 12,
+      "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Древний скоростной варп-привод (Navis Primer / CRB): вдвое сокращает время Варп-переходов, но чаще притягивает варп-встречи (каждые 3 дня)."
+      "description": "Крейсерский скоростной варп-привод (Battlefleet Koronus): вдвое сокращает время Варп-переходов, но чаще притягивает варп-встречи (каждые 3 дня)."
     },
     {
       "id": "comp_gellar_std",
@@ -448,15 +517,15 @@
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Базовый барьер реальности, защищающий корабль и экипаж от демонов Варпа."
+      "description": "Базовый барьер реальности, защищающий корабль и экипаж от демонов Варпа (CRB)."
     },
     {
       "id": "comp_gellar_warpsbane",
       "nameRu": "Поле Геллера «Погибель Варпа»",
-      "nameEn": "Warpsbane Hull (Gellar Field)",
+      "nameEn": "Warpsbane Hull",
       "category": "Обязательный",
       "slotType": "Поле Геллера",
-      "source": "NP",
+      "source": "CRB",
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
@@ -464,7 +533,7 @@
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Инкрустировано гексаграмматическими печатями: +10 к Навигации в Варпе и выбор одного из двух бросков при Варп-встречах."
+      "description": "Инкрустировано гексаграмматическими печатями (CRB, стр. 199): +10 к Навигации в Варпе и выбор одного из двух бросков при Варп-встречах."
     },
     {
       "id": "comp_shield_single",
@@ -473,14 +542,14 @@
       "category": "Обязательный",
       "slotType": "Пустотные щиты",
       "source": "CRB",
-      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер"],
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -5,
       "space": 1,
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 1, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Обеспечивает 1 Пустотный щит (поглощает 1 попадание за стратегический ход)."
+      "description": "Обеспечивает 1 Пустотный щит (поглощает 1 попадание за стратегический ход; подходит всем кораблям, CRB)."
     },
     {
       "id": "comp_shield_multiple",
@@ -489,30 +558,48 @@
       "category": "Обязательный",
       "slotType": "Пустотные щиты",
       "source": "CRB",
-      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedHullIds": ["hull_secutor"],
       "allowedWeaponSlots": [],
       "power": -7,
       "space": 2,
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 2, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Обеспечивает 2 Пустотных щита (крейсерский стандарт)."
+      "description": "Обеспечивает 2 Пустотных щита (CRB, стр. 199). Только Крейсеры и крупнее (а также «Секутор» благодаря черте Outfitted for War)."
     },
     {
       "id": "comp_shield_castellan",
-      "nameRu": "Архео-щит «Кастелян»",
+      "nameRu": "Щит «Кастелян» (Одинарный)",
+      "nameEn": "Castellan Shield",
+      "category": "Обязательный",
+      "slotType": "Пустотные щиты",
+      "source": "ItS",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": [],
+      "power": -5,
+      "space": 1,
+      "spCost": 2,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 1, "morale": 0, "crew": 0},
+      "weaponStats": null,
+      "description": "Археотех-щит из Into the Storm (стр. 161–162): базово 1 Пустотный щит; проверкой Техпользования (−10) можно удвоить до 2 щитов на 1 ход."
+    },
+    {
+      "id": "comp_shield_castellan_array",
+      "nameRu": "Массив щитов «Кастелян» (Крейс.)",
       "nameEn": "Castellan Shield Array",
       "category": "Обязательный",
       "slotType": "Пустотные щиты",
-      "source": "BFK",
-      "allowedClasses": ["Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "source": "ItS",
+      "allowedClasses": ["Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedHullIds": ["hull_secutor"],
       "allowedWeaponSlots": [],
-      "power": -8,
+      "power": -7,
       "space": 2,
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 2, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Даёт 2 Пустотных щита даже на фрегате (+1 к щитам на крейсере, с возможностью перенаправлять мощность в броню/щиты проверкой Техпользования)."
+      "description": "Крейсерский массив «Кастелян» (Into the Storm, стр. 161–162): 2 Пустотных щита, проверкой Техпользования (−10) удваивается до 4 щитов на 1 ход."
     },
     {
       "id": "comp_bridge_combat",
@@ -524,27 +611,31 @@
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
+      "capitalPower": -2,
       "space": 1,
+      "capitalSpace": 2,
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Усиленные гололиты и тактические терминалы: +10 к проверкам Техпользования при ремонте в бою."
+      "description": "Усиленные тактические терминалы (CRB, стр. 199): +10 к проверкам Техпользования при ремонте в бою. На ЛК/крейсерах требует −2 Эн., 2 Места."
     },
     {
       "id": "comp_bridge_command",
-      "nameRu": "Командный мостик Вольного Торговца",
+      "nameRu": "Командный мостик",
       "nameEn": "Command Bridge",
       "category": "Обязательный",
       "slotType": "Мостик",
       "source": "CRB",
-      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -2,
+      "capitalPower": -3,
       "space": 1,
+      "capitalSpace": 2,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Бронированный трон капитана и расширенная вокс-сеть: +5 ко всем проверкам Командования и +5 к НС орудий."
+      "description": "Военный командный мостик (CRB, стр. 199; не для Транспортов): +5 к Командованию и +5 к НС орудий (при крите на 3+ на 1d10 обесточивается)."
     },
     {
       "id": "comp_bridge_armoured",
@@ -552,15 +643,17 @@
       "nameEn": "Armoured Command Bridge",
       "category": "Обязательный",
       "slotType": "Мостик",
-      "source": "ItS",
-      "allowedClasses": ["Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "source": "CRB",
+      "allowedClasses": ["Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -2,
+      "capitalPower": -3,
       "space": 2,
-      "spCost": 1,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 1, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "capitalSpace": 2,
+      "spCost": 0,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Защищён дополнительными плитами (+1 к Броне) и имеет 40% шанс полностью игнорировать критическое попадание в мостик."
+      "description": "Усиленный бункер мостика (CRB, стр. 199, 0 SP): при критическом попадании в мостик на 4+ на 1d10 (70% шанс) полностью игнорирует урон мостику."
     },
     {
       "id": "comp_life_vitae",
@@ -572,27 +665,31 @@
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -4,
+      "capitalPower": -5,
       "space": 2,
+      "capitalSpace": 3,
       "spCost": 0,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 2, "crew": 0},
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Надёжная система регенерации воздуха и воды, слегка повышающая Мораль (+2)."
+      "description": "Стандартная система регенерации воздуха и воды (CRB, стр. 200). На ЛК/крейсерах требует −5 Эн., 3 Места."
     },
     {
       "id": "comp_life_clemency",
-      "nameRu": "СЖО «Милосердие» (Секционированная)",
+      "nameRu": "СЖО «Милосердие»",
       "nameEn": "Clemency-Pattern Life Sustainer",
       "category": "Обязательный",
       "slotType": "Жизнеобеспечение",
-      "source": "ItS",
+      "source": "BFK",
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -4,
+      "capitalPower": -5,
       "space": 4,
-      "spCost": 1,
+      "capitalSpace": 5,
+      "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 1, "crew": 0},
       "weaponStats": null,
-      "description": "Изолирует разгерметизированные палубы, сокращая потери экипажа от декомпрессии и пожаров вдвое."
+      "description": "Секционированная СЖО из Battlefleet Koronus (стр. 32, 0 SP): +1 к Морали и снижает потери Экипажа и Морали от разгерметизации на 4 (мин. 1)."
     },
     {
       "id": "comp_quarters_voidsmen",
@@ -604,11 +701,13 @@
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
+      "capitalPower": -2,
       "space": 3,
+      "capitalSpace": 4,
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Стандартные кубрики для десятков тысяч членов экипажа."
+      "description": "Стандартные кубрики для десятков тысяч членов экипажа (CRB, стр. 200). На ЛК/крейсерах: −2 Эн., 4 Места."
     },
     {
       "id": "comp_quarters_clan",
@@ -620,11 +719,13 @@
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
+      "capitalPower": -2,
       "space": 4,
+      "capitalSpace": 5,
       "spCost": 1,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 3, "crew": 0},
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Наследственные семейные отсеки пустотных кланов: +3 к Морали и +5 к защите от абордажа."
+      "description": "Наследственные отсеки пустотных кланов (Into the Storm, стр. 157): снижает все потери Морали на 1 (мин. 1) и даёт +5 к Командованию при отражении абордажа/Hit & Run."
     },
     {
       "id": "comp_auger_m100",
@@ -640,7 +741,7 @@
       "spCost": 0,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Надёжный стандартный комплект флотских сканеров."
+      "description": "Надёжный стандартный комплект флотских сканеров (CRB)."
     },
     {
       "id": "comp_auger_deep_void",
@@ -656,23 +757,23 @@
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 10, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Элитный исследовательский массив: +10 к Обнаружению, пробивает помехи астероидов."
+      "description": "Элитный исследовательский массив (CRB): +10 к Обнаружению, позволяет эффективнее сканировать сквозь астероиды и помехи."
     },
     {
       "id": "comp_auger_x200",
-      "nameRu": "Боевой когитатор-авгур X-470 «Ультима»",
+      "nameRu": "Авгур-массив X-470 «Ультима»",
       "nameEn": "X-470 Ultimo Array",
       "category": "Обязательный",
       "slotType": "Авгур-массив",
       "source": "BFK",
-      "allowedClasses": ["Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -6,
       "space": 0,
-      "spCost": 2,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 15, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "spCost": 0,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 10, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Военный целеуказатель (+15 Обнаружение, +5 к Захвату цели, но сам заметен врагам)."
+      "description": "Военный целеуказатель из Battlefleet Koronus (стр. 33, 0 SP): +10 к Обнаружению (+15 против Тихого хода), +5 к Захвату цели, но враги получают +5 к НС при стрельбе по вашему кораблю."
     },
     {
       "id": "comp_wpn_mars_macro",
@@ -688,44 +789,76 @@
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": {"strength": 3, "damage": "1d10+2", "critRating": 5, "range": 6},
-      "description": "Классические тяжёлые пушки на бортовых палубах: экономичны по энергии и отлично снимают щиты."
+      "description": "Классические тяжёлые пушки (CRB, стр. 202): экономичны по энергии и отлично снимают Пустотные щиты."
     },
     {
-      "id": "comp_wpn_sunsear",
-      "nameRu": "Лазерная батарея «Солнечный ожог»",
-      "nameEn": "Sunsear Las-Broadside",
+      "id": "comp_wpn_mars_broadside",
+      "nameRu": "Бортовые макропушки Марс",
+      "nameEn": "Mars Pattern Macrocannon Broadside",
       "category": "Вооружение",
       "slotType": "Макробатарея",
       "source": "CRB",
       "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": ["port", "starboard"],
+      "power": -4,
+      "space": 5,
+      "spCost": 1,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": {"strength": 6, "damage": "1d10+2", "critRating": 5, "range": 6},
+      "description": "Удвоенная бортовая макробатарея крейсерского класса (CRB, стр. 202): Сила 6 всего за −4 Энергии."
+    },
+    {
+      "id": "comp_wpn_sunsear_battery",
+      "nameRu": "Лазерная батарея «Солнечный ожог»",
+      "nameEn": "Sunsear Laser Battery",
+      "category": "Вооружение",
+      "slotType": "Макробатарея",
+      "source": "CRB",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": ["prow", "dorsal", "port", "starboard", "keel"],
       "power": -6,
       "space": 4,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": {"strength": 4, "damage": "1d10+2", "critRating": 4, "range": 9},
-      "description": "Дальнобойная бортовая лазерная батарея крейсерского класса с отличным Крит-рейтингом 4."
+      "description": "Дальнобойная лазерная макробатарея для любых кораблей и слотов (CRB, стр. 202): Сила 4, Дальность 9 VU, Крит 4."
     },
     {
-      "id": "comp_wpn_plasma_macro",
-      "nameRu": "Плазменная макробатарея «Гнев Ризы»",
-      "nameEn": "Ryza Pattern Plasma Battery",
+      "id": "comp_wpn_sunsear",
+      "nameRu": "Бортовой лазерный залп «Солнечный ожог»",
+      "nameEn": "Sunsear Las-Broadside",
       "category": "Вооружение",
       "slotType": "Макробатарея",
       "source": "ItS",
-      "allowedClasses": ["Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": ["port", "starboard"],
+      "power": -9,
+      "space": 6,
+      "spCost": 1,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": {"strength": 6, "damage": "1d10+2", "critRating": 4, "range": 9},
+      "description": "Тяжёлый крейсерский бортовой лазерный залп из Into the Storm (стр. 158): Сила 6, Дальность 9 VU, Крит 4."
+    },
+    {
+      "id": "comp_wpn_plasma_macro",
+      "nameRu": "Плазменная макробатарея «Риза»",
+      "nameEn": "Ryza Pattern Plasma Battery",
+      "category": "Вооружение",
+      "slotType": "Макробатарея",
+      "source": "CRB",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": ["prow", "dorsal", "port", "starboard"],
       "power": -8,
       "space": 4,
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": {"strength": 4, "damage": "1d10+4", "critRating": 4, "range": 5},
-      "description": "Разрушительная плазменная батарея ближнего боя из Into the Storm — легко прожигает тяжёлую броню."
+      "description": "Мощная плазменная батарея ближнего боя (CRB, стр. 202 + Errata v1.4). Испарение (Vapourisation): при крите 1–2 поражает сразу 2 модуля."
     },
     {
-      "id": "comp_wpn_stygies_lance",
-      "nameRu": "Лэнс-батарея «Огненная звезда» (Стигис)",
-      "nameEn": "Star-Flare Lance",
+      "id": "comp_wpn_starbreaker_lance",
+      "nameRu": "Лэнс-орудие «Звездобой»",
+      "nameEn": "Starbreaker Lance Weapon",
       "category": "Вооружение",
       "slotType": "Лэнс",
       "source": "CRB",
@@ -733,42 +866,106 @@
       "allowedWeaponSlots": ["prow", "dorsal", "port", "starboard"],
       "power": -6,
       "space": 4,
-      "spCost": 2,
+      "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
-      "weaponStats": {"strength": 1, "damage": "1d10+4", "critRating": 3, "range": 6},
-      "description": "Энергетический луч, полностью игнорирующий Броню цели. Идеален для добивания после снятия щитов."
+      "weaponStats": {"strength": 1, "damage": "1d10+2", "critRating": 3, "range": 6},
+      "description": "Экономичный эскортный Лэнс-излучатель (CRB, стр. 203): полностью игнорирует Броню цели."
     },
     {
-      "id": "comp_wpn_titanforge_lance",
-      "nameRu": "Двойной Лэнс «Кузница Титанов»",
-      "nameEn": "Titanforge Lance Battery",
+      "id": "comp_wpn_titanforge_single",
+      "nameRu": "Лэнс-орудие «Кузница Титанов»",
+      "nameEn": "Titanforge Lance Weapon",
       "category": "Вооружение",
       "slotType": "Лэнс",
-      "source": "BFK",
-      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "source": "CRB",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": ["prow", "dorsal", "port", "starboard"],
-      "power": -13,
+      "power": -9,
       "space": 4,
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": {"strength": 1, "damage": "1d10+4", "critRating": 3, "range": 6},
+      "description": "Усиленный одиночный Лэнс для любых кораблей (CRB, стр. 203): урон 1d10+4, игнорирует Броню цели."
+    },
+    {
+      "id": "comp_wpn_titanforge_lance",
+      "nameRu": "Лэнс-батарея «Кузница Титанов»",
+      "nameEn": "Titanforge Lance Battery",
+      "category": "Вооружение",
+      "slotType": "Лэнс",
+      "source": "CRB",
+      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": ["prow", "dorsal", "port", "starboard"],
+      "power": -13,
+      "space": 6,
+      "spCost": 2,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": {"strength": 2, "damage": "1d10+4", "critRating": 3, "range": 6},
-      "description": "Крейсерский сдвоенный Лэнс (Сила 2, Крит 3) — смертелен для любого корабля без щитов."
+      "description": "Крейсерский сдвоенный Лэнс (CRB, стр. 203 + Errata v1.4: 6 Места, Сила 2, Крит 3) — смертелен для любого корабля со снятыми щитами."
+    },
+    {
+      "id": "comp_wpn_star_flare_lance",
+      "nameRu": "Архео-Лэнс «Звёздная вспышка»",
+      "nameEn": "Star-Flare Lance",
+      "category": "Вооружение",
+      "slotType": "Лэнс",
+      "source": "ItS",
+      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": ["prow", "dorsal", "port", "starboard"],
+      "power": -12,
+      "space": 6,
+      "spCost": 3,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": {"strength": 3, "damage": "1d10+3", "critRating": 3, "range": 7},
+      "description": "Реликтовый археотех-Лэнс из Into the Storm (стр. 162): Сила 3, Дальность 7 VU; Точечное наведение (Pinpoint Accuracy) — доп. попадание за каждые 2 степени успеха."
+    },
+    {
+      "id": "comp_wpn_torpedo_voss",
+      "nameRu": "Носовые торпедные аппараты «Восс» (×2)",
+      "nameEn": "Voss-Pattern Torpedo Tubes",
+      "category": "Вооружение",
+      "slotType": "Торпеды",
+      "source": "BFK",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": ["prow"],
+      "power": -1,
+      "space": 5,
+      "spCost": 1,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": {"strength": 2, "damage": "2d10+14", "critRating": 10, "range": 60},
+      "description": "Компактные торпедные аппараты (BFK, стр. 37): залп 2 плазменных торпеды (запас 12 + 2 в аппаратах), игнорируют Пустотные щиты, скорость 10 VU/ход, макс. дальность 60 VU."
     },
     {
       "id": "comp_wpn_torpedo_tubes",
-      "nameRu": "Носовые торпедные аппараты (Voss)",
-      "nameEn": "Voss Pattern Torpedo Tubes",
+      "nameRu": "Носовые торпедные аппараты «Грифон» (×4)",
+      "nameEn": "Gryphonne-Pattern Torpedo Tubes",
       "category": "Вооружение",
       "slotType": "Торпеды",
       "source": "BFK",
       "allowedClasses": ["Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": ["prow"],
       "power": -2,
-      "space": 5,
+      "space": 6,
+      "spCost": 1,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": {"strength": 4, "damage": "2d10+14", "critRating": 10, "range": 60},
+      "description": "Средние торпедные аппараты (BFK, стр. 37): залп 4 торпеды (запас 24 + 4), игнорируют Пустотные щиты, Крит 10, макс. дальность 60 VU."
+    },
+    {
+      "id": "comp_wpn_torpedo_mars",
+      "nameRu": "Носовые торпедные аппараты «Марс» (×6)",
+      "nameEn": "Mars-Pattern Torpedo Tubes",
+      "category": "Вооружение",
+      "slotType": "Торпеды",
+      "source": "BFK",
+      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": ["prow"],
+      "power": -2,
+      "space": 8,
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
-      "weaponStats": {"strength": 4, "damage": "2d10+14", "critRating": 8, "range": 30},
-      "description": "Выпускают залп из 4 торпед (6 на крейсере), игнорирующих Пустотные щиты. Хранит 24 торпеды на борту."
+      "weaponStats": {"strength": 6, "damage": "2d10+14", "critRating": 10, "range": 60},
+      "description": "Тяжёлые крейсерские торпедные аппараты (BFK, стр. 37): залп 6 торпед (запас 42 + 6), игнорируют Пустотные щиты, Крит 10, скорость 10 VU/ход."
     },
     {
       "id": "comp_wpn_jovian_bay",
@@ -783,40 +980,41 @@
       "space": 6,
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
-      "weaponStats": {"strength": 2, "damage": "МКА", "critRating": 0, "range": 12},
-      "description": "Позволяет держать и запускать до 2 звеньев перехватчиков «Фурия», бомбардировщиков «Звёздный ястреб» или абордажных шлюпок «Акула»."
+      "weaponStats": {"strength": 2, "damage": "МКА", "critRating": 0, "range": 0},
+      "description": "Запускает до 2 эскадрилий МКА (BFK, стр. 35/41): перехватчики «Фурия» (скор. 10), бомбардировщики «Звёздный ястреб» (скор. 6) или шлюпки «Акула» (скор. 10)."
     },
     {
       "id": "comp_wpn_nova_cannon",
-      "nameRu": "Нова-пушка",
-      "nameEn": "Nova Cannon",
+      "nameRu": "Нова-пушка (модель Марс)",
+      "nameEn": "Mars-Pattern Nova Cannon",
       "category": "Вооружение",
       "slotType": "Нова-пушка",
       "source": "BFK",
-      "allowedClasses": ["Крейсер", "Линейный крейсер"],
+      "allowedClasses": ["Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": ["prow"],
       "power": -3,
       "space": 7,
-      "spCost": 4,
+      "spCost": 3,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
-      "weaponStats": {"strength": 1, "damage": "2d10+4 (площадь)", "critRating": 4, "range": 36},
-      "description": "Сверхдальнобойное гравитационное орудие (мин. дистанция 6 VU, макс. 36 VU): снаряд взрывается в радиусе 1 VU, игнорируя часть щитов."
+      "weaponStats": {"strength": 1, "damage": "2d5+4 (площадь)", "critRating": 0, "range": 40},
+      "description": "Сверхдальнобойное гравитационное орудие (BFK, стр. 36; дистанция 6–40 VU): взрывается в области, нанося 2d5+4 урона и особые критические эффекты."
     },
     {
       "id": "comp_sup_armoured_prow",
-      "nameRu": "Бронированный таранный нос",
+      "nameRu": "Бронированный таранный нос (†)",
       "nameEn": "Armoured Prow",
       "category": "Дополнительный",
       "slotType": "Боевой",
       "source": "CRB",
-      "allowedClasses": ["Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": 0,
-      "space": 3,
-      "spCost": 1,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 4, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "space": 4,
+      "spCost": 2,
+      "uniqueOnShip": true,
+      "modifiers": {"speed": 0, "manoeuvrability": -2, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "+4 к носовой Броне (+4 в сводке при лобовых атаках) и +1d10 к урону при Таране (уменьшает урон себе)."
+      "description": "Уникальный модуль (†, CRB, стр. 204; только Крейсеры+): +4 к носовой Броне (Fore arc ONLY), −2 к Манёвренности, +1d10 урона при Таране. Запрещает носовые макробатареи и лэнсы (торпеды/Нова разрешены)."
     },
     {
       "id": "comp_sup_bulkheads",
@@ -824,15 +1022,16 @@
       "nameEn": "Reinforced Interior Bulkheads",
       "category": "Дополнительный",
       "slotType": "Боевой",
-      "source": "ItS",
+      "source": "CRB",
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": 0,
       "space": 2,
+      "capitalSpace": 3,
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 3, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Повышает Целостность корпуса (+3; +5 на крейсерах) и препятствует распространению пожаров и разгерметизации."
+      "description": "Повышает максимальную Целостность корпуса на +3 на любом корабле (CRB, стр. 203; 2 Места на эскортах, 3 Места на ЛК/крейсерах)."
     },
     {
       "id": "comp_sup_barracks",
@@ -848,7 +1047,7 @@
       "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Вмещает полки корабельной пехоты: +20 к проверкам Командования при абордаже и +100 Очков Достижений в Военных начинаниях."
+      "description": "Вмещает полки корабельной пехоты (CRB): +20 к проверкам Командования при абордаже и +100 Очков Достижений в Военных начинаниях."
     },
     {
       "id": "comp_sup_munitorium",
@@ -860,15 +1059,17 @@
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -2,
+      "capitalPower": -3,
       "space": 3,
-      "spCost": 1,
+      "capitalSpace": 4,
+      "spCost": 2,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "+1 к урону всех макробатарей корабля (но критическое попадание сюда вызывает опасную детонацию)."
+      "description": "+1 к урону всех макробатарей корабля (CRB, стр. 203, 2 SP; ЛК/крейсеры: −3 Эн., 4 Места). Критическое попадание сюда вызывает опасную детонацию."
     },
     {
       "id": "comp_sup_murder_servitors",
-      "nameRu": "Ударные сервоубийцы",
+      "nameRu": "Ударные сервоубийцы (†)",
       "nameEn": "Murder-Servitors",
       "category": "Дополнительный",
       "slotType": "Боевой",
@@ -878,13 +1079,14 @@
       "power": -1,
       "space": 1,
       "spCost": 2,
+      "uniqueOnShip": true,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Стая кибернетических убийц в стазис-капсулах: +20 к диверсионным рейдам (Hit & Run) и позволяет выбрать конкретный модуль для подрыва."
+      "description": "Уникальный модуль (†, CRB): +20 к диверсионным рейдам (Hit & Run) и выбор любого результата 1–6 по Таблице 8-12 вместо броска 1d5."
     },
     {
       "id": "comp_sup_tenebro_maze",
-      "nameRu": "Лабиринт Тенебро",
+      "nameRu": "Лабиринт Тенебро (†)",
       "nameEn": "Tenebro-Maze",
       "category": "Дополнительный",
       "slotType": "Скрытый",
@@ -892,11 +1094,14 @@
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
+      "capitalPower": -2,
       "space": 2,
+      "capitalSpace": 3,
       "spCost": 2,
+      "uniqueOnShip": true,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Сеть скрытых ходов, ловушек и ложных коридоров: вражеские абордажники получают −20, а вы сами выбираете, какой модуль пострадает от диверсии."
+      "description": "Уникальный модуль (†, CRB, стр. 204): +10 к Командованию при отражении Абордажа и Hit & Run; вы сами выбираете поражаемый при диверсии модуль (ЛК/крейс.: −2 Эн., 3 Места)."
     },
     {
       "id": "comp_sup_cargo_hold",
@@ -905,30 +1110,46 @@
       "category": "Дополнительный",
       "slotType": "Грузовой",
       "source": "CRB",
-      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Транспорт"],
       "allowedWeaponSlots": [],
       "power": -2,
       "space": 4,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Огромные герметичные трюмы: +125 Очков Достижений к Торговым начинаниям (Trade Endeavours)."
+      "description": "Огромные герметичные трюмы исключительно для Транспортов (CRB, стр. 203): +125 Очков Достижений к Торговым начинаниям."
+    },
+    {
+      "id": "comp_sup_comp_cargo_hold",
+      "nameRu": "Секционированный грузовой трюм",
+      "nameEn": "Compartmentalised Cargo Hold",
+      "category": "Дополнительный",
+      "slotType": "Грузовой",
+      "source": "CRB",
+      "allowedClasses": ["Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedWeaponSlots": [],
+      "power": -2,
+      "space": 5,
+      "spCost": 1,
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "weaponStats": null,
+      "description": "Грузовые трюмы для боевых кораблей и рейдеров (CRB, стр. 203): +100 Очков Достижений к Торговым начинаниям."
     },
     {
       "id": "comp_sup_smuggler_hold",
-      "nameRu": "Потайной трюм контрабандиста",
-      "nameEn": "Compartmentalised Cargo Hold (Hidden)",
+      "nameRu": "Потайной трюм",
+      "nameEn": "Hidden Cargo Hold",
       "category": "Дополнительный",
       "slotType": "Скрытый",
       "source": "HA",
-      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер"],
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат"],
       "allowedWeaponSlots": [],
       "power": -1,
       "space": 2,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Экранирован от сканеров Инквизиции и таможни (−30 к поиску контрабанды); +100 Очков Достижений в Криминальных начинаниях."
+      "description": "Экранированный трюм для малых судов (Hostile Acquisitions): требует 4+ ст. успеха Фокусированного сканирования для обнаружения, неуязвим для критов; +50 ОД в Криминальных начинаниях."
     },
     {
       "id": "comp_sup_luxury_quarters",
@@ -936,15 +1157,15 @@
       "nameEn": "Luxury Passenger Quarters",
       "category": "Дополнительный",
       "slotType": "Вспомогательный",
-      "source": "ItS",
-      "allowedClasses": ["Транспорт", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "source": "CRB",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -2,
-      "space": 2,
+      "space": 1,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": -3, "crew": 0},
       "weaponStats": null,
-      "description": "Высококлассные каюты для знати: +100 Очков Достижений к Торговым/Дипломатическим начинаниям (простые матросы завидуют: −3 Морали)."
+      "description": "Высококлассные каюты для знати (CRB, стр. 201/203, 1 Место): +100 ОД к Торговым, Криминальным или Миссионерским целям (−3 Морали экипажа)."
     },
     {
       "id": "comp_sup_observation_dome",
@@ -960,7 +1181,7 @@
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 1, "crew": 0},
       "weaponStats": null,
-      "description": "Панорамный алмазно-кристаллический купол: +1 к Морали и +50 Очков Достижений к Исследовательским начинаниям."
+      "description": "Панорамный алмазно-кристаллический купол (CRB): +1 к Морали и +50 Очков Достижений к Исследовательским начинаниям."
     },
     {
       "id": "comp_sup_librarium",
@@ -976,7 +1197,7 @@
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Обширная библиотека инфопланшетов и свитков: +10 ко всем проверкам Знаний (Lore) на борту."
+      "description": "Обширная библиотека инфопланшетов и свитков (CRB): +10 ко всем проверкам Знаний (Lore) на борту."
     },
     {
       "id": "comp_sup_medicae_deck",
@@ -984,15 +1205,15 @@
       "nameEn": "Medicae Deck",
       "category": "Дополнительный",
       "slotType": "Вспомогательный",
-      "source": "ItS",
+      "source": "BFK",
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -2,
       "space": 1,
       "spCost": 1,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 1, "crew": 0},
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Оборудованный госпиталь и лаборатория киберпротезирования: +20 к Медицине и +1 к Морали."
+      "description": "Корабельный госпиталь из Battlefleet Koronus (стр. 39): +20 к проверкам Медицины и возможность одновременно лечить до 3×БИ пациентов."
     },
     {
       "id": "comp_sup_temple_shrine",
@@ -1000,15 +1221,15 @@
       "nameEn": "Temple-Shrine to the God-Emperor",
       "category": "Дополнительный",
       "slotType": "Религиозный",
-      "source": "FC",
-      "allowedClasses": ["Транспорт", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "source": "CRB",
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
       "space": 1,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 3, "crew": 0},
       "weaponStats": null,
-      "description": "Величественный корабельный собор: +3 к Морали, +100 Очков Достижений к Миссионерским начинаниям и поддержка веры против Варпа."
+      "description": "Величественный корабельный собор (CRB, стр. 205): +3 к Морали и +100 Очков Достижений к Миссионерским начинаниям."
     },
     {
       "id": "comp_sup_choir_chambers",
@@ -1016,47 +1237,32 @@
       "nameEn": "Astropathic Choir-Chambers",
       "category": "Дополнительный",
       "slotType": "Варп и Пси",
-      "source": "NP",
+      "source": "ItS",
       "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
-      "power": -2,
+      "power": -1,
       "space": 1,
       "spCost": 1,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Резонаторные покои из The Navis Primer: позволяют использовать полные правила Астропатического Хора (+10..+20 к Астральной телепатии и боевым пси-действиям корабля)."
-    },
-    {
-      "id": "comp_sup_survey_array",
-      "nameRu": "Планетарный разведывательный массив",
-      "nameEn": "Deep-Space Survey & Mining Facility",
-      "category": "Дополнительный",
-      "slotType": "Грузовой",
-      "source": "SoI",
-      "allowedClasses": ["Транспорт", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
-      "allowedWeaponSlots": [],
-      "power": -3,
-      "space": 3,
-      "spCost": 2,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 5, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
-      "weaponStats": null,
-      "description": "Комплекс орбитального сканирования и добычи из Stars of Inequity: +5 к Обнаружению и +150 Очков Достижений в колониальных и геологоразведочных Начинаниях."
+      "description": "Резонаторные покои из Into the Storm (стр. 160, −1 Энергия): +10 к Фокусировке Астротелепатии и +5 VU к дальности космических психосил."
     },
     {
       "id": "comp_sup_teleportarium",
-      "nameRu": "Архео-Телепортариум",
+      "nameRu": "Архео-Телепортариум (†)",
       "nameEn": "Teleportarium",
       "category": "Дополнительный",
       "slotType": "Археотех",
       "source": "CRB",
-      "allowedClasses": ["Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
+      "allowedClasses": ["Транспорт", "Рейдер", "Фрегат", "Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер"],
       "allowedWeaponSlots": [],
       "power": -1,
       "space": 1,
-      "spCost": 2,
+      "spCost": 1,
+      "uniqueOnShip": true,
       "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
       "weaponStats": null,
-      "description": "Позволяет мгновенно перебрасывать диверсионную группу (Hit & Run) на вражеский корабль (если его щиты сняты) без шаттлов, с +20 к абордажному рейду."
+      "description": "Уникальный археотех-модуль (†, CRB, стр. 207, 1 SP, для всех кораблей): телепортация группы Hit & Run сквозь снятые щиты с бонусом +20 к рейду."
     },
     {
       "id": "comp_sup_supply_vaults",
@@ -1070,41 +1276,41 @@
       "power": -1,
       "space": 4,
       "spCost": 2,
-      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 1, "turretRating": 0, "voidShields": 0, "morale": 0, "crew": 0},
+      "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "turretRating": 0, "voidShields": 0, "morale": 1, "crew": 0},
       "weaponStats": null,
-      "description": "Удваивает автономность корабля без пополнения запасов (до 12+ месяцев) и позволяет чинить +1 Целостность корпуса вдали от верфей."
+      "description": "Удваивает автономность корабля (CRB, стр. 205), даёт +1 к постоянной Морали (Plenty for All) и позволяет восстанавливать +1 доп. Целостность корпуса при Длительном ремонте."
     }
   ],
   "machineSpirits": [
-    {"id": "ms_none", "nameRu": "Спокойный (Стандартный)", "nameEn": "Standard / Balanced", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "Сбалансированный и предсказуемый Дух Машины без особых причуд."},
-    {"id": "ms_martial_hubris", "nameRu": "Воинственная гордыня", "nameEn": "Martial Hubris", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+5 ко всем проверкам НС орудий корабля, но −15 к проверкам Пилотирования при попытке бежать (Disengage) из боя."},
-    {"id": "ms_resolute", "nameRu": "Несгибаемый", "nameEn": "Resolute", "source": "CRB", "modifiers": {"speed": -1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 3, "power": 0}, "effect": "−1 к Скорости, но +3 к Целостности корпуса и +10 к ремонту повреждённых модулей."},
-    {"id": "ms_skittish", "nameRu": "Пугливый / Резвый", "nameEn": "Skittish", "source": "CRB", "modifiers": {"speed": 1, "manoeuvrability": 5, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+1 к Скорости и +5 к Манёвренности, но −5 к проверкам НС, если цель ближе 5 VU."},
-    {"id": "ms_nose_trouble", "nameRu": "Чуткий к опасности", "nameEn": "A Nose for Trouble", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 5, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+5 к Обнаружению и +5 к проверкам против засад, но реактор гудит громче (−5 к Тихому ходу)."},
-    {"id": "ms_ancient_wise", "nameRu": "Древний и мудрый", "nameEn": "Ancient and Wise", "source": "ItS", "modifiers": {"speed": 0, "manoeuvrability": 5, "detection": 5, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+5 к Манёвренности и +5 к Обнаружению; корабль охотно подчиняется опытным рулевым (+5 при проверке Умилостивления Духа Машины)."},
-    {"id": "ms_adventurous", "nameRu": "Жаждущий открытий", "nameEn": "Adventurous", "source": "ItS", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 10, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+10 к Обнаружению в неизведанных системах; +10 к Навигации в новых маршрутах."},
-    {"id": "ms_wrathful", "nameRu": "Гневный ветеран", "nameEn": "Wrathful", "source": "BFK", "modifiers": {"speed": 1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 2}, "effect": "+1 к Скорости и +2 к Энергии, но требует +10% больше усилий при тушении пожаров в машинном отделении."}
+    {"id": "ms_none", "nameRu": "Спокойный (Стандартный)", "nameEn": "Standard / Balanced", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "Сбалансированный и предсказуемый Дух Машины без особых причуд (CRB)."},
+    {"id": "ms_martial_hubris", "nameRu": "Воинственная гордыня", "nameEn": "Martial Hubris", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+5 ко всем проверкам НС орудий корабля, но −15 к проверкам Пилотирования при попытке бежать (Disengage) из боя (CRB, Табл. 8-1)."},
+    {"id": "ms_resolute", "nameRu": "Несгибаемый", "nameEn": "Resolute", "source": "CRB", "modifiers": {"speed": -1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 3, "power": 0}, "effect": "−1 к Скорости, но +3 к Целостности корпуса и +10 к проверкам ремонта повреждённых модулей (CRB, Табл. 8-1)."},
+    {"id": "ms_skittish", "nameRu": "Пугливый", "nameEn": "Skittish", "source": "CRB", "modifiers": {"speed": -1, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "−1 к Скорости в космическом бою, но вне боя сокращает время дальних перелётов на 1d5 недель, мин. 1 (CRB, Табл. 8-1)."},
+    {"id": "ms_nose_trouble", "nameRu": "Чуткий к опасности", "nameEn": "A Nose for Trouble", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 5, "armour": -1, "hullIntegrity": 0, "power": 0}, "effect": "+5 к Обнаружению, но −1 к Броне из-за чрезмерно чувствительных внешних сенсорных решёток (CRB, Табл. 8-1)."},
+    {"id": "ms_ancient_wise", "nameRu": "Древний и мудрый", "nameEn": "Ancient and Wise", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": -4, "power": 0}, "effect": "−4 к Целостности корпуса из-за ветхости, но +10 ко всем Проверкам манёвренных действий (Manoeuvre Actions, CRB, Табл. 8-1)."},
+    {"id": "ms_adventurous", "nameRu": "Жаждущий открытий", "nameEn": "Adventurous", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "+10 к Обнаружению во время активного Начинания (Endeavour), но −10 к Обнаружению вне Начинаний (CRB, Табл. 8-1)."},
+    {"id": "ms_wrathful", "nameRu": "Гневный", "nameEn": "Wrothful", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "power": 0}, "effect": "В бою: +1 к Скорости и +7 к Манёвренности; вне боя: −1 к Скорости, −5 к Манёвренности и −5 к Обнаружению (CRB, Табл. 8-1)."}
   ],
   "pastHistories": [
-    {"id": "ph_none", "nameRu": "Свежая постройка (Без шрамов)", "nameEn": "New Commission", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0}, "effect": "Корабль без особых исторических модификаторов."},
-    {"id": "ph_wolf_sheep", "nameRu": "Волк в овечьей шкуре", "nameEn": "Wolf in Sheep's Clothing", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0}, "effect": "Скрывает реальную боевую сигнатуру под видом безобидного торговца (−20 врагам на Фокусированное сканирование до первого выстрела)."},
-    {"id": "ph_temperamental_warp", "nameRu": "Закалённый Варпом", "nameEn": "Emissary of the Warp", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": -2, "crew": 0}, "effect": "−2 к стартовой Морали, но +10 к Навигации в Варпе и устойчивость корпуса к варп-штормам."},
-    {"id": "ph_relic_age", "nameRu": "Реликвия минувшей эпохи", "nameEn": "Relic of the Dark Age", "source": "ItS", "modifiers": {"speed": 0, "manoeuvrability": 5, "detection": 5, "armour": 1, "hullIntegrity": 0, "morale": 0, "crew": 0}, "effect": "+1 к Броне, +5 к Манёвренности и +5 к Обнаружению — верфи Адептус Механикус почитают этот корпус."},
-    {"id": "ph_haunted", "nameRu": "Проклятый / Населённый призраками", "nameEn": "Haunted", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": -5, "crew": 0}, "effect": "−5 к Морали экипажа, но вражеские абордажники получают −10 к Командованию из-за жуткой репутации судна."},
-    {"id": "ph_turbulent_past", "nameRu": "Ветеран Крестового похода", "nameEn": "Crusade Veteran", "source": "BFK", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 4, "morale": 4, "crew": 0}, "effect": "+4 к Целостности корпуса и +4 к Морали благодаря легендарной боевой славе."},
-    {"id": "ph_smuggler_runs", "nameRu": "Призрак Поступи", "nameEn": "Ghost of Footfall", "source": "HA", "modifiers": {"speed": 1, "manoeuvrability": 5, "detection": 0, "armour": 0, "hullIntegrity": -2, "morale": 0, "crew": 0}, "effect": "+1 к Скорости и +5 к Манёвренности, но облегчённая обшивка (−2 к Целостности корпуса)."}
+    {"id": "ph_none", "nameRu": "Свежая постройка (Без шрамов)", "nameEn": "New Commission", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0, "power": 0}, "effect": "Корабль без особых исторических модификаторов (CRB)."},
+    {"id": "ph_wolf_sheep", "nameRu": "Волк в овечьей шкуре", "nameEn": "Wolf in Sheep's Clothing", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0, "power": -2}, "effect": "Маскирует до 3 выбранных модулей корабля на чужих сканерах под мирные отсеки, но постоянно потребляет −2 Энергии (CRB, Табл. 8-2)."},
+    {"id": "ph_temperamental_warp", "nameRu": "Капризный варп-двигатель", "nameEn": "Temperamental Warp Engine", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0, "power": 0}, "effect": "При каждом Варп-переходе бросьте 1d10: 1–6 = время пути увеличивается на 1d5 недель, 7–10 = сокращается на 1d5 недель (CRB, Табл. 8-2)."},
+    {"id": "ph_emissary", "nameRu": "Посланник Императора", "nameEn": "Emissary of the Imperator", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0, "power": 0}, "effect": "+15 к проверкам Запугивания, но −5 ко всем прочим социальным проверкам благодаря грозной репутации судна (CRB, Табл. 8-2)."},
+    {"id": "ph_relic_age", "nameRu": "Реликварий Марса", "nameEn": "Reliquary of Mars", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0, "power": 0}, "effect": "Корабль бесплатно получает 1 Археотех-модуль, но все проверки Техпользования для ремонта корпуса и модулей получают −20 (CRB, Табл. 8-2)."},
+    {"id": "ph_haunted", "nameRu": "Населённый призраками", "nameEn": "Haunted", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": -10, "crew": 0, "power": 0}, "effect": "−10 к Морали экипажа, но +1 категория дальности сканеров и −10 ко всем проверкам чужаков и вражеских абордажников на борту (CRB, Табл. 8-2)."},
+    {"id": "ph_turbulent_past", "nameRu": "Бурное прошлое", "nameEn": "Turbulent Past", "source": "CRB", "modifiers": {"speed": 0, "manoeuvrability": 0, "detection": 0, "armour": 0, "hullIntegrity": 0, "morale": 0, "crew": 0, "power": 0}, "effect": "Корабль известен в Просторе: +20 к социальным проверкам с одной выбранной фракцией и −20 с её противниками (CRB, Табл. 8-2)."}
   ],
   "criticalHits": [
-    {"roll": "1", "nameRu": "Сбой сенсоров и связи", "nameEn": "Thruster / Sensor Glitches", "effect": "Авгур-массив повреждён (или −10 к Обнаружению до ремонта); экипаж теряет 1d5 Морали."},
-    {"roll": "2", "nameRu": "Удар по щитам", "nameEn": "Shield Overload", "effect": "Все Пустотные щиты немедленно падают и не восстанавливаются в следующем ходу; 1d5 потерь Экипажа."},
-    {"roll": "3", "nameRu": "Повреждение орудийной палубы", "nameEn": "Weapon Damaged", "effect": "Одно случайное орудие получает статус Повреждено (Damaged) и не может стрелять до ремонта; 1d5 потерь Экипажа."},
-    {"roll": "4", "nameRu": "Пробоина и разгерметизация", "nameEn": "Hull Breach & Depressurisation", "effect": "Один случайный отсек разгерметизирован! 1d5 потерь Экипажа и 1d5 Морали, +1 доп. урон корпусу."},
-    {"roll": "5", "nameRu": "Пожар на палубах!", "nameEn": "Fire!", "effect": "Вспыхивает сильный Пожар (активируйте статус «Пожар» на мостике): 1d5 урона корпусу и 1d5 потерь Экипажа/Морали каждый ход, пока не потушен."},
-    {"roll": "6", "nameRu": "Повреждение двигателей", "nameEn": "Engines Damaged", "effect": "Скорость падает вдвое (или −2 VU), −10 к Манёвренности до Аварийного ремонта."},
-    {"roll": "7", "nameRu": "Попадание в мостик", "nameEn": "Bridge Smashed", "effect": "Мостик повреждён! Все проверки Командования и Пилотирования получают −20, 1d10 потерь Морали; Исследователи на мостике проходят проверку Ловкости или получают урон."},
-    {"roll": "8", "nameRu": "Скачок плазменного реактора", "nameEn": "Plasma Conduit Rupture", "effect": "Отказ энергомагистралей: −5 к доступной Энергии (отключите модули) + вспыхивает Пожар + 1d10 потерь Экипажа."},
-    {"roll": "9", "nameRu": "Внутренняя детонация", "nameEn": "Internal Explosion", "effect": "Катастрофический взрыв внутри корпуса: +1d5 урона Целостности корпуса, 2d5 потерь Экипажа, Пожар и 1 случайный модуль Уничтожен."},
-    {"roll": "10", "nameRu": "Критическое разрушение корпуса / Реактор!", "nameEn": "Warp / Plasma Core Breach", "effect": "Колоссальная пробоина: +1d10 урона корпусу, 2d10 потерь Экипажа и Морали. Если корпус ≤ 0 — корабль взрывается или превращается в дрейфующий остов!"}
+    {"roll": "1", "nameRu": "Пробоина", "nameEn": "Holed", "effect": "Атакующий выбирает известный модуль (кроме Мостика, Плазм./Варп-двигателей и внешних) — отсек разгерметизирован (Depressurised). Если модули неизвестны: +1 урон Целостности корпуса (CRB, Табл. 8-12)."},
+    {"roll": "2", "nameRu": "Внутренние повреждения", "nameEn": "Internal Damage", "effect": "Атакующий выбирает известный модуль (кроме Мостика, двигателей и внешних) — модуль получает статус Повреждён (Damaged). Если модули неизвестны: +2 урона Целостности корпуса."},
+    {"roll": "3", "nameRu": "Повреждение сенсоров", "nameEn": "Sensors Damaged", "effect": "Авгур-массивы выведены из строя: −30 к НС стрельбы, сенсорные проверки дальше ближней дистанции проваливаются автоматически. Ремонт возможен только снаружи в вакууме."},
+    {"roll": "4", "nameRu": "Повреждение маневровых двигателей", "nameEn": "Thrusters Damaged", "effect": "Бросьте 1d10: 1–7 = −20 к Манёвренности; 8–10 = маневровые разрушены, корабль не может поворачивать. Повреждение подлежит ремонту."},
+    {"roll": "5", "nameRu": "Пожар!", "nameEn": "Fire!", "effect": "Выбранный известный модуль (кроме Мостика и двигателей) охвачен огнём: −1d5 Экипажа и −1d10 Морали в каждый стратегический ход (НЕ урон корпусу!). Непотушенный за ход огонь повреждает модуль и распространяется."},
+    {"roll": "6", "nameRu": "Повреждение плазменных двигателей", "nameEn": "Engines Crippled", "effect": "Бросьте 1d10: 1–7 = Скорость падает вдвое (без штрафа к Манёвренности); 8–10 = Скорость снижается до 1 VU. Подлежит ремонту."},
+    {"roll": "7", "nameRu": "Отказ пустотных щитов", "nameEn": "Shields Collapse", "effect": "Генераторы щитов перегорают: все Пустотные щиты падают до 0 на следующие 1d5 стратегических ходов."},
+    {"roll": "8", "nameRu": "Попадание в мостик", "nameEn": "Bridge Smashed", "effect": "Все на мостике проходят Тяжёлую (−20) проверку Уклонения или получают 2d10 Взрывного урона осколками. Бросьте урон даже без ИП на мостике: 12+ = мостик разгерметизирован; 16+ = мостик повреждён."},
+    {"roll": "9", "nameRu": "Обширная пробоина", "nameEn": "Hull Breach", "effect": "Массивный разрыв корпуса: разгерметизация и повреждение/уничтожение внутренних отсеков, тяжёлые потери Экипажа и Морали."},
+    {"roll": "10+", "nameRu": "Дрейфующий остов / Детонация реактора", "nameEn": "Drifting Hulk / Drive Explosion", "effect": "Катастрофическая гибель корабля при 0 HI: судно превращается в мёртвый дрейфующий остов либо детонирует плазменный/варп-реактор, поражая ближайшие корабли."}
   ],
   "presets": [
     {
@@ -1125,7 +1331,7 @@
       },
       "weapons": [
         {"slot": "dorsal", "componentId": "comp_wpn_mars_macro"},
-        {"slot": "dorsal", "componentId": "comp_wpn_stygies_lance"}
+        {"slot": "dorsal", "componentId": "comp_wpn_starbreaker_lance"}
       ],
       "supplementalIds": ["comp_sup_observation_dome", "comp_sup_librarium", "comp_sup_medicae_deck", "comp_sup_choir_chambers"]
     },
@@ -1136,19 +1342,19 @@
       "machineSpiritId": "ms_martial_hubris",
       "pastHistoryId": "ph_turbulent_past",
       "essentialIds": {
-        "Плазменный двигатель": "comp_drive_lathe_3",
+        "Плазменный двигатель": "comp_drive_jovian_4_5_lc",
         "Варп-двигатель": "comp_warp_strelov_2",
         "Поле Геллера": "comp_gellar_warpsbane",
-        "Пустотные щиты": "comp_shield_multiple",
+        "Пустотные щиты": "comp_shield_castellan",
         "Мостик": "comp_bridge_armoured",
-        "Жизнеобеспечение": "comp_life_clemency",
-        "Жилые палубы": "comp_quarters_clan",
+        "Жизнеобеспечение": "comp_life_vitae",
+        "Жилые палубы": "comp_quarters_voidsmen",
         "Авгур-массив": "comp_auger_x200"
       },
       "weapons": [
         {"slot": "prow", "componentId": "comp_wpn_titanforge_lance"},
-        {"slot": "port", "componentId": "comp_wpn_sunsear"},
-        {"slot": "starboard", "componentId": "comp_wpn_sunsear"}
+        {"slot": "port", "componentId": "comp_wpn_sunsear_battery"},
+        {"slot": "starboard", "componentId": "comp_wpn_sunsear_battery"}
       ],
       "supplementalIds": ["comp_sup_barracks", "comp_sup_temple_shrine", "comp_sup_tenebro_maze", "comp_sup_teleportarium"]
     },
@@ -1169,13 +1375,13 @@
         "Авгур-массив": "comp_auger_deep_void"
       },
       "weapons": [
-        {"slot": "prow", "componentId": "comp_wpn_torpedo_tubes"},
+        {"slot": "prow", "componentId": "comp_wpn_torpedo_mars"},
         {"slot": "port", "componentId": "comp_wpn_sunsear"},
         {"slot": "port", "componentId": "comp_wpn_mars_macro"},
         {"slot": "starboard", "componentId": "comp_wpn_sunsear"},
         {"slot": "starboard", "componentId": "comp_wpn_mars_macro"}
       ],
-      "supplementalIds": ["comp_sup_armoured_prow", "comp_sup_cargo_hold", "comp_sup_survey_array", "comp_sup_bulkheads"]
+      "supplementalIds": ["comp_sup_armoured_prow", "comp_sup_comp_cargo_hold", "comp_sup_bulkheads"]
     }
   ]
 }

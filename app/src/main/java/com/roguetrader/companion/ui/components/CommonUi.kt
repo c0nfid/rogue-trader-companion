@@ -415,6 +415,7 @@ fun SourceBadge(
         "HA" -> Color(0xFFD97736)
         "FC" -> rtColors.emerald
         "SoI" -> Color(0xFF3FA6A6)
+        "SR" -> Color(0xFFA855F7)
         else -> MaterialTheme.colorScheme.secondary
     }
     Surface(

@@ -288,7 +288,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun installFromCatalog(component: ShipComponent): String {
         val ship = activeShip()
         val stats = ShipEngine.computeStats(ship, compendium)
-        if (stats.hull.hullClass !in component.allowedClasses) {
+        if (!component.isCompatibleWith(stats.hull)) {
             return "Несовместимо с классом «${stats.hull.hullClass}»"
         }
         return when (component.category) {

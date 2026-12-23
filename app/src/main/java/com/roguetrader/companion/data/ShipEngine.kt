@@ -23,6 +23,7 @@ data class ComputedShipStats(
     val manoeuvrability: Int,
     val detection: Int,
     val armour: Int,
+    val foreArmourBonus: Int = 0,
     val maxHullIntegrity: Int,
     val turretRating: Int,
     val maxVoidShields: Int,
@@ -40,6 +41,15 @@ data class ComputedShipStats(
 }
 
 object ShipEngine {
+
+    /** CRB Table 8-4 Crew Rating SP adjustments. */
+    fun crewRatingSpCost(crewRating: Int): Int = when {
+        crewRating <= 20 -> -5
+        crewRating <= 30 -> 0
+        crewRating <= 40 -> 5
+        crewRating <= 50 -> 15
+        else -> 25
+    }
 
     fun createShipFromPreset(
         preset: ShipPreset,
@@ -66,10 +76,11 @@ object ShipEngine {
         )
         val computed = computeStats(draft, data)
         val startMorale = (100 + computed.moraleModifier).coerceIn(0, 110)
+        val startCrew = (100 + computed.crewModifier).coerceIn(0, 100)
         return draft.copy(
             currentHull = computed.maxHullIntegrity,
             currentVoidShields = computed.maxVoidShields,
-            crewPopulation = 100,
+            crewPopulation = startCrew,
             morale = startMorale
         )
     }
@@ -85,7 +96,7 @@ object ShipEngine {
             val compatible = data.components.firstOrNull {
                 it.category == "Обязательный" &&
                     it.slotType == slot &&
-                    hull.hullClass in it.allowedClasses
+                    it.isCompatibleWith(hull)
             }
             if (compatible != null) {
                 defaultEssentials[slot] = compatible.id
@@ -104,7 +115,7 @@ object ShipEngine {
         return draft.copy(
             currentHull = computed.maxHullIntegrity,
             currentVoidShields = computed.maxVoidShields,
-            crewPopulation = 100,
+            crewPopulation = (100 + computed.crewModifier).coerceIn(0, 100),
             morale = (100 + computed.moraleModifier).coerceIn(0, 110)
         )
     }
@@ -118,13 +129,13 @@ object ShipEngine {
         for (slot in ShipSlotNames.essentialSlots) {
             val currentId = ship.essentialIds[slot]
             val currentComp = currentId?.let { data.componentsById[it] }
-            if (currentComp != null && newHull.hullClass in currentComp.allowedClasses) {
+            if (currentComp != null && currentComp.isCompatibleWith(newHull)) {
                 updatedEssentials[slot] = currentComp.id
             } else {
                 val fallback = data.components.firstOrNull {
                     it.category == "Обязательный" &&
                         it.slotType == slot &&
-                        newHull.hullClass in it.allowedClasses
+                        it.isCompatibleWith(newHull)
                 }
                 if (fallback != null) {
                     updatedEssentials[slot] = fallback.id
@@ -138,7 +149,7 @@ object ShipEngine {
             val comp = data.componentsById[w.componentId] ?: continue
             val cap = newHull.weaponCapacity.capacityFor(w.slot)
             val used = slotUsed[w.slot] ?: 0
-            if (newHull.hullClass in comp.allowedClasses &&
+            if (comp.isCompatibleWith(newHull) &&
                 w.slot in comp.allowedWeaponSlots &&
                 used < cap
             ) {
@@ -149,7 +160,7 @@ object ShipEngine {
 
         val keptSupplementals = ship.supplementalIds.filter { id ->
             val comp = data.componentsById[id]
-            comp != null && newHull.hullClass in comp.allowedClasses
+            comp != null && comp.isCompatibleWith(newHull)
         }
 
         val updated = ship.copy(
@@ -170,10 +181,16 @@ object ShipEngine {
         val spirit = data.spiritsById[ship.machineSpiritId] ?: data.machineSpirits.first()
         val history = data.historiesById[ship.pastHistoryId] ?: data.pastHistories.first()
 
-        var sp = hull.spCost
-        var powerGen = max(0, spirit.modifiers.power)
+        var sp = max(0, hull.spCost + crewRatingSpCost(ship.crewRating))
+        var powerGen = 0
         var powerUsed = 0
         var spaceUsed = 0
+
+        if (hull.builtInPowerDelta > 0) {
+            powerGen += hull.builtInPowerDelta
+        } else if (hull.builtInPowerDelta < 0) {
+            powerUsed += -hull.builtInPowerDelta
+        }
 
         var speed = hull.speed + spirit.modifiers.speed + history.modifiers.speed
         var manoeuvrability = hull.manoeuvrability + spirit.modifiers.manoeuvrability + history.modifiers.manoeuvrability
@@ -182,19 +199,21 @@ object ShipEngine {
         var maxHull = hull.hullIntegrity + spirit.modifiers.hullIntegrity + history.modifiers.hullIntegrity
         var turrets = hull.turretRating
         var shields = 0
-        var moraleMod = history.modifiers.morale
-        var crewMod = history.modifiers.crew
+        var moraleMod = spirit.modifiers.morale + history.modifiers.morale
+        var crewMod = spirit.modifiers.crew + history.modifiers.crew
 
         val warnings = mutableListOf<String>()
 
         fun applyComponent(comp: ShipComponent, checkCompatibility: Boolean = true) {
+            val effPower = comp.effectivePower(hull)
+            val effSpace = comp.effectiveSpace(hull)
             sp += comp.spCost
-            if (comp.power >= 0) {
-                powerGen += comp.power
+            if (effPower >= 0) {
+                powerGen += effPower
             } else {
-                powerUsed += -comp.power
+                powerUsed += -effPower
             }
-            spaceUsed += comp.space
+            spaceUsed += effSpace
             speed += comp.modifiers.speed
             manoeuvrability += comp.modifiers.manoeuvrability
             detection += comp.modifiers.detection
@@ -205,7 +224,7 @@ object ShipEngine {
             moraleMod += comp.modifiers.morale
             crewMod += comp.modifiers.crew
 
-            if (checkCompatibility && hull.hullClass !in comp.allowedClasses) {
+            if (checkCompatibility && !comp.isCompatibleWith(hull)) {
                 warnings.add("Модуль «${comp.nameRu}» несовместим с классом «${hull.hullClass}»")
             }
         }
@@ -220,16 +239,23 @@ object ShipEngine {
             }
         }
 
+        // Spirit and Past History power modifiers adjust total generated reactor output (e.g. Wolf in Sheep's Clothing -2 Power)
+        powerGen = max(0, powerGen + spirit.modifiers.power + history.modifiers.power)
+
         val weaponSlotUsage = mutableMapOf<String, Int>()
         for (slot in ShipSlotNames.weaponSlots) {
             weaponSlotUsage[slot] = 0
         }
+        var hasProwMacroOrLance = false
         for (w in ship.weapons) {
             val comp = data.componentsById[w.componentId] ?: continue
             applyComponent(comp)
             weaponSlotUsage[w.slot] = (weaponSlotUsage[w.slot] ?: 0) + 1
             if (w.slot !in comp.allowedWeaponSlots) {
                 warnings.add("Орудие «${comp.nameRu}» не предназначено для слота ${ShipSlotNames.weaponSlotRu(w.slot)}")
+            }
+            if (w.slot == "prow" && comp.slotType in setOf("Макробатарея", "Лэнс")) {
+                hasProwMacroOrLance = true
             }
         }
         for (slot in ShipSlotNames.weaponSlots) {
@@ -240,9 +266,19 @@ object ShipEngine {
             }
         }
 
+        val seenUniqueIds = mutableSetOf<String>()
         for (supId in ship.supplementalIds) {
             val comp = data.componentsById[supId] ?: continue
             applyComponent(comp)
+            if (comp.uniqueOnShip && !seenUniqueIds.add(comp.id)) {
+                warnings.add("Уникальный модуль «${comp.nameRu}» (†) нельзя устанавливать повторно")
+            }
+        }
+
+        val hasArmouredProw = "comp_sup_armoured_prow" in ship.supplementalIds
+        val foreArmourBonus = if (hasArmouredProw) 4 else 0
+        if (hasArmouredProw && hasProwMacroOrLance) {
+            warnings.add("Бронированный нос несовместим с носовыми макробатареями и лэнсами")
         }
 
         if (powerUsed > powerGen) {
@@ -252,42 +288,63 @@ object ShipEngine {
             warnings.add("ПЕРЕПОЛНЕНИЕ МЕСТА: занято $spaceUsed, доступно ${hull.space}!")
         }
 
-        val effectiveSpeed = if (ship.statusEnginesDamaged) max(1, speed / 2) else max(1, speed)
-        val bridgePenalty = if (ship.statusBridgeDamaged) -20 else 0
-        val engineManoeuvrePenalty = if (ship.statusEnginesDamaged) -10 else 0
-        val effectiveManoeuvre = manoeuvrability + bridgePenalty + engineManoeuvrePenalty
-        val silentPenaltyNote = if (ship.statusSilentRunning) "Тихий ход: щиты выкл., врагам −20 к Обнаружению" else "Активные системы"
+        // CRB p.222 Engines Crippled halves Speed (no -10 Man penalty); CRB p.214 Silent Running halves Speed.
+        val speedAfterEngines = if (ship.statusEnginesDamaged) max(1, speed / 2) else max(1, speed)
+        val effectiveSpeed = if (ship.statusSilentRunning) max(1, speedAfterEngines / 2) else speedAfterEngines
+        val effectiveManoeuvre = manoeuvrability
+
+        val speedNotes = buildList {
+            add("Скорость: $effectiveSpeed VU")
+            if (ship.statusEnginesDamaged) add("двигатели повреждены (½)")
+            if (ship.statusSilentRunning) add("Тихий ход (½, проверки на шаг сложнее)")
+        }.joinToString(" • ")
+
+        val silentSensorNote = if (ship.statusSilentRunning) {
+            "Тихий ход: щиты выкл., врагам −20 к Обнаружению, проверки на шаг сложнее"
+        } else {
+            "Активные системы"
+        }
+
+        val bridgeNote = if (ship.statusBridgeDamaged) {
+            "Мостик повреждён (бонусы модуля мостика отключены)"
+        } else {
+            "Текущая Мораль: ${ship.morale}%, Экипаж: ${ship.crewPopulation}%"
+        }
 
         val bridgeChecks = listOf(
             BridgeCheckReference(
                 title = "Манёвр / Пилотирование",
                 skill = "Пилотирование (Корабль)",
                 modifierText = formatSigned(effectiveManoeuvre),
-                note = "Скорость: $effectiveSpeed VU" + if (ship.statusEnginesDamaged) " (двигатели повреждены)" else ""
+                note = speedNotes
             ),
             BridgeCheckReference(
                 title = "Сенсоры / Захват цели",
                 skill = "Проницательность (Scrutiny)",
                 modifierText = formatSigned(detection),
-                note = silentPenaltyNote
+                note = silentSensorNote
             ),
             BridgeCheckReference(
                 title = "Орудийный залп (экипаж)",
                 skill = "Навык Стрельбы (НС)",
-                modifierText = "База ${ship.crewRating}" + if (ship.statusSilentRunning) " (Тихий ход!)" else "",
+                modifierText = "База ${ship.crewRating}" + if (ship.statusSilentRunning) " (−10)" else "",
                 note = "Рейтинг экипажа ${ship.crewRating} (или НС канонира)"
             ),
             BridgeCheckReference(
                 title = "Командование / Мораль",
                 skill = "Командование (Command)",
-                modifierText = if (bridgePenalty != 0) "$bridgePenalty (мостик повреждён)" else "+0 (Экипаж ${ship.crewRating})",
-                note = "Текущая Мораль: ${ship.morale}%, Экипаж: ${ship.crewPopulation}%"
+                modifierText = if (ship.statusBridgeDamaged) "Мостик поврежд." else "+0 (Экипаж ${ship.crewRating})",
+                note = bridgeNote
             ),
             BridgeCheckReference(
-                title = "Аварийный ремонт",
-                skill = "Техпользование (Tech-Use)",
-                modifierText = "−10 (повреждён) / −20 (пожар)",
-                note = if (ship.statusFire) "АКТИВЕН ПОЖАР (−1d5 корпус/экипаж в ход!)" else "Критич. пожаров нет"
+                title = "Аварийный ремонт / Пожар",
+                skill = "Техпользование (+0) / Командование (−10)",
+                modifierText = if (ship.statusFire) "Пожар: Ком. −10" else "Ремонт: Тех. +0",
+                note = if (ship.statusFire) {
+                    "АКТИВЕН ПОЖАР (−1d5 Экипаж и −1d10 Мораль в ход!)"
+                } else {
+                    "Критич. пожаров нет"
+                }
             )
         )
 
@@ -304,6 +361,7 @@ object ShipEngine {
             manoeuvrability = effectiveManoeuvre,
             detection = detection,
             armour = max(0, armour),
+            foreArmourBonus = foreArmourBonus,
             maxHullIntegrity = max(1, maxHull),
             turretRating = max(0, turrets),
             maxVoidShields = max(0, shields),

@@ -3,32 +3,23 @@
     {
       "id": "item_chainsword",
       "nameRu": "Цепной меч",
-      "nameEn": "Chainsword",
+      "nameEn": "Chainsword (Hecate Pattern)",
       "category": "Ближний бой",
       "subCategory": "Цепное",
       "source": "CRB",
       "availability": "Средний",
-      "availabilityMod": 0,
+      "availabilityMod": 10,
       "weight": "6 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+2 Р"
-        },
-        {
-          "label": "БП",
-          "value": "2"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10+2 Р"},
+        {"label": "БП", "value": "2"}
       ],
       "qualities": [
         "Сбалансированное (Balanced)",
         "Разрывающее (Tearing)"
       ],
-      "description": "Классическое оружие офицеров Империума и Вольных Торговцев с мономолекулярными зубьями.",
+      "description": "Классическое оружие офицеров Империума и Вольных Торговцев с мономолекулярными зубьями (CRB, Таблица 5-8).",
       "artKey": "art_chainsword"
     },
     {
@@ -39,28 +30,41 @@
       "subCategory": "Силовое",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "3 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+5 Э"
-        },
-        {
-          "label": "БП",
-          "value": "5"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10+5 Э"},
+        {"label": "БП", "value": "5"}
       ],
       "qualities": [
         "Сбалансированное (Balanced)",
         "Силовое поле (Power Field)"
       ],
-      "description": "Клинок, окружённый разрушительным полем материи, легко рассекающий керамит и сталь.",
+      "description": "Клинок, окружённый разрушительным энергетическим полем, легко рассекающий керамит и сталь (CRB, Таблица 5-8).",
       "artKey": "art_power_sword"
+    },
+    {
+      "id": "item_power_axe",
+      "nameRu": "Силовой топор (модель Мезоа)",
+      "nameEn": "Power Axe (Mezoa Pattern)",
+      "category": "Ближний бой",
+      "subCategory": "Силовое",
+      "source": "CRB",
+      "availability": "Очень редкий",
+      "availabilityMod": -20,
+      "weight": "6 кг",
+      "stats": [
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10+7 Э"},
+        {"label": "БП", "value": "7"}
+      ],
+      "qualities": [
+        "Силовое поле (Power Field)",
+        "Несбалансированное (Unbalanced)"
+      ],
+      "description": "Тяжёлый силовой топор кузниц Мезоа: жертвует удобством парирования ради сокрушительного урона и пробивания тяжёлой брони (CRB, Таблица 5-8).",
+      "artKey": "art_axe_hammer"
     },
     {
       "id": "item_power_fist",
@@ -70,27 +74,18 @@
       "subCategory": "Силовое",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "13 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "2d10 Э"
-        },
-        {
-          "label": "БП",
-          "value": "9"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "2d10 Э"},
+        {"label": "БП", "value": "9"}
       ],
       "qualities": [
         "Силовое поле (Power Field)",
         "Громоздкое (Unwieldy)"
       ],
-      "description": "Удваивает Бонус Силы владельца к урону. Способен вскрывать переборки и броню техники.",
+      "description": "Удваивает Бонус Силы владельца к урону. Способен вскрывать герметичные переборки и броню техники (CRB).",
       "artKey": "art_power_fist"
     },
     {
@@ -99,60 +94,42 @@
       "nameEn": "Force Sword",
       "category": "Ближний бой",
       "subCategory": "Психосиловое",
-      "source": "CRB",
-      "availability": "Крайне редкий",
-      "availabilityMod": -40,
+      "source": "ItS",
+      "availability": "Почти уникальный",
+      "availabilityMod": -50,
       "weight": "5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+1 Р"
-        },
-        {
-          "label": "БП",
-          "value": "2"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10+1 Р"},
+        {"label": "БП", "value": "2"}
       ],
       "qualities": [
         "Сбалансированное (Balanced)",
-        "Особое (Force)"
+        "Психосиловое (Force)"
       ],
-      "description": "В руках псайкера получает +Пси-рейтинг к Урону и БП. После нанесения урона псайкер может Свободным действием провести встречную проверку СВ: за каждую ст. успеха цель получает +1d10 Энерг. урона (игнор брони и БВ).",
+      "description": "В руках псайкера (ItS) получает +Пси-рейтинг к Урону и БП (урон становится Энергетическим). После нанесения ≥1 Раны псайкер Свободным действием проводит встречную проверку СВ: за каждую ст. успеха цель получает +1d10 Энерг. урона (игнор брони и БВ).",
       "artKey": "art_force_weapon"
     },
     {
       "id": "item_omnissian_axe",
-      "nameRu": "Топор Омниссии",
-      "nameEn": "Omnissian Axe",
+      "nameRu": "Топор Омниссии (модель Соллекс)",
+      "nameEn": "Omnissian Axe (Sollex Pattern)",
       "category": "Ближний бой",
       "subCategory": "Силовое",
       "source": "CRB",
-      "availability": "Очень редкий",
+      "availability": "Крайне редкий",
       "availabilityMod": -30,
       "weight": "8 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой (Двуручное)"
-        },
-        {
-          "label": "Урон",
-          "value": "2d10+4 Э"
-        },
-        {
-          "label": "БП",
-          "value": "6"
-        }
+        {"label": "Класс", "value": "Ближний бой (Двуручное)"},
+        {"label": "Урон", "value": "2d10+4 Э"},
+        {"label": "БП", "value": "6"}
       ],
       "qualities": [
         "Силовое поле (Power Field)",
         "Несбалансированное (Unbalanced)"
       ],
-      "description": "Символ власти Адептус Механикус и грозная силовая алебарда, также служащая священным инструментом техножреца.",
+      "description": "Символ власти Адептус Механикус и грозная силовая алебарда, также служащая священным многофункциональным инструментом техножреца (CRB).",
       "artKey": "art_axe_hammer"
     },
     {
@@ -160,29 +137,20 @@
       "nameRu": "Мономолекулярный меч",
       "nameEn": "Mono-Sword",
       "category": "Ближний бой",
-      "subCategory": "Примитивное / Улучш.",
+      "subCategory": "Улучшенное",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "3 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10 Р"
-        },
-        {
-          "label": "БП",
-          "value": "2"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10 Р"},
+        {"label": "БП", "value": "2"}
       ],
       "qualities": [
         "Сбалансированное (Balanced)"
       ],
-      "description": "Сверхтонкая заточка снимает свойство Примитивное и добавляет +2 к Бронебойности.",
+      "description": "Меч с мономолекулярной заточкой: снимает свойство Примитивное и добавляет +2 к Бронебойности (CRB).",
       "artKey": "art_power_sword"
     },
     {
@@ -193,26 +161,38 @@
       "subCategory": "Шоковое",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "2.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+3 У"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10 У"},
+        {"label": "БП", "value": "0"}
       ],
       "qualities": [
         "Шоковое (Shocking)"
       ],
-      "description": "Излюбленное оружие корабельной полиции и Арбитес для захвата пленных живьём.",
+      "description": "Излюбленное оружие корабельной стражи и Адептус Арбитес для подавления мятежей и захвата пленных живьём (CRB, Таблица 5-8).",
+      "artKey": "art_axe_hammer"
+    },
+    {
+      "id": "item_shock_staff",
+      "nameRu": "Шоковый посох",
+      "nameEn": "Shock-Staff",
+      "category": "Ближний бой",
+      "subCategory": "Шоковое",
+      "source": "CRB",
+      "availability": "Средний",
+      "availabilityMod": 10,
+      "weight": "2 кг",
+      "stats": [
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d5+3 У"},
+        {"label": "БП", "value": "0"}
+      ],
+      "qualities": [
+        "Шоковое (Shocking)"
+      ],
+      "description": "Лёгкий ритуальный или сторожевой посох с электрошоковым навершием, часто используемый астропатами и офицерами безопасности (CRB, Таблица 5-8).",
       "artKey": "art_axe_hammer"
     },
     {
@@ -222,29 +202,20 @@
       "category": "Ближний бой",
       "subCategory": "Силовое",
       "source": "ItS",
-      "availability": "Почти уникальный",
-      "availabilityMod": -50,
-      "weight": "18 кг",
+      "availability": "Очень редкий",
+      "availabilityMod": -20,
+      "weight": "15 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой (Двуручное)"
-        },
-        {
-          "label": "Урон",
-          "value": "2d10+4 Э"
-        },
-        {
-          "label": "БП",
-          "value": "8"
-        }
+        {"label": "Класс", "value": "Ближний бой (Двуручное)"},
+        {"label": "Урон", "value": "2d10+4 Э"},
+        {"label": "БП", "value": "10"}
       ],
       "qualities": [
-        "Оглушающее (Concussive)",
         "Силовое поле (Power Field)",
+        "Шоковое (Shocking)",
         "Громоздкое (Unwieldy)"
       ],
-      "description": "При ударе выпускает сокрушительный ударный разряд, сотрясающий даже тяжёлых ксеносов и дредноуты.",
+      "description": "Удваивает Бонус Силы владельца к урону (ItS + Errata). При ударе высвобождает оглушающий импульс силового поля, пробивая броню БП 10.",
       "artKey": "art_axe_hammer"
     },
     {
@@ -254,60 +225,42 @@
       "category": "Ближний бой",
       "subCategory": "Цепное",
       "source": "ItS",
-      "availability": "Редкий",
-      "availabilityMod": -20,
-      "weight": "10 кг",
+      "availability": "Дефицитный",
+      "availabilityMod": 0,
+      "weight": "12 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой (Двуручное)"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+9 Р"
-        },
-        {
-          "label": "БП",
-          "value": "5"
-        }
+        {"label": "Класс", "value": "Ближний бой (Двуручное)"},
+        {"label": "Урон", "value": "1d10+10 Р"},
+        {"label": "БП", "value": "5"}
       ],
       "qualities": [
         "Разрывающее (Tearing)",
-        "Громоздкое (Unwieldy)"
+        "Громоздкое (Unwieldy)",
+        "Особое (Special)"
       ],
-      "description": "Огромный двуручный цепной меч со встроенным полем разрыва. Излюбленное оружие ревностных миссионеров.",
+      "description": "Гигантский двуручный цепной меч со встроенным полем разрыва (ItS). Особое: при натуральной 9–10 на атаке может заклинить; сокрушает броню и лёгкие укрытия.",
       "artKey": "art_chainsword"
     },
     {
-      "id": "item_lathes_power_glaive",
-      "nameRu": "Силовая глефа Латэ",
-      "nameEn": "Lathes-Pattern Power Glaive",
+      "id": "item_eldar_power_blade",
+      "nameRu": "Силовой клинок Эльдар",
+      "nameEn": "Eldar Power Blade",
       "category": "Ближний бой",
-      "subCategory": "Силовое",
+      "subCategory": "Ксенотех",
       "source": "ItS",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "6 кг",
+      "availabilityMod": -20,
+      "weight": "1.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой (Двуручное)"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+7 Э"
-        },
-        {
-          "label": "БП",
-          "value": "6"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10+3 Э"},
+        {"label": "БП", "value": "6"}
       ],
       "qualities": [
-        "Силовое поле (Power Field)",
-        "Бритвенное (Razor Sharp)"
+        "Силовое поле (Power Field)"
       ],
-      "description": "Древковое силовое оружие кузниц Латэ, позволяющее удерживать противника на дистанции.",
-      "artKey": "art_power_sword"
+      "description": "Невероятно лёгкое наручное силовое оружие аэльдари, способное прорезать даже прочную силовую броню без потери подвижности (ItS).",
+      "artKey": "art_xenos_blade"
     },
     {
       "id": "item_venom_blade",
@@ -315,93 +268,21 @@
       "nameEn": "Dark Eldar Venom Blade",
       "category": "Ближний бой",
       "subCategory": "Ксенотех",
-      "source": "HA",
+      "source": "SR",
       "availability": "Крайне редкий",
-      "availabilityMod": -40,
-      "weight": "1.5 кг",
-      "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+2 Р"
-        },
-        {
-          "label": "БП",
-          "value": "3"
-        }
-      ],
-      "qualities": [
-        "Токсичное (Toxic)",
-        "Бритвенное (Razor Sharp)"
-      ],
-      "description": "Запретное оружие Тёмных Эльдар, источающее смертоносный нейротоксин.",
-      "artKey": "art_xenos_blade"
-    },
-    {
-      "id": "item_sanctified_blade",
-      "nameRu": "Освящённый реликварный клинок",
-      "nameEn": "Sanctified Relic Blade",
-      "category": "Ближний бой",
-      "subCategory": "Реликвия",
-      "source": "FC",
-      "availability": "Крайне редкий",
-      "availabilityMod": -40,
-      "weight": "4 кг",
-      "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+4 Э"
-        },
-        {
-          "label": "БП",
-          "value": "5"
-        }
-      ],
-      "qualities": [
-        "Священное (Sanctified)",
-        "Силовое поле (Power Field)",
-        "Сбалансированное (Balanced)"
-      ],
-      "description": "Древнее силовое оружие Экклезиархии с выгравированными литаниями очищения против порождений Варпа.",
-      "artKey": "art_power_sword"
-    },
-    {
-      "id": "item_archeotech_mirror_blade",
-      "nameRu": "Зеркальный архео-клинок",
-      "nameEn": "Archeotech Mirror-Blade",
-      "category": "Ближний бой",
-      "subCategory": "Археотех",
-      "source": "SoI",
-      "availability": "Почти уникальный",
-      "availabilityMod": -50,
+      "availabilityMod": -30,
       "weight": "2 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Ближний бой"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+6 Э"
-        },
-        {
-          "label": "БП",
-          "value": "7"
-        }
+        {"label": "Класс", "value": "Ближний бой"},
+        {"label": "Урон", "value": "1d10+4 Р"},
+        {"label": "БП", "value": "2"}
       ],
       "qualities": [
         "Сбалансированное (Balanced)",
-        "Проверенное (4)",
-        "Бритвенное (Razor Sharp)"
+        "Сокрушающее (Felling)",
+        "Токсичное (Toxic)"
       ],
-      "description": "Невероятно лёгкий клинок Тёмной Эры Технологий, отражающий энергетические разряды.",
+      "description": "Запретное оружие Тёмных Эльдар из The Soul Reaver, пористая сталь которого непрерывно сочится смертоносным гипертоксином.",
       "artKey": "art_xenos_blade"
     },
     {
@@ -412,42 +293,21 @@
       "subCategory": "Болтерное",
       "source": "CRB",
       "availability": "Редкий",
-      "availabilityMod": -20,
+      "availabilityMod": -10,
       "weight": "3.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Пистолет"
-        },
-        {
-          "label": "Дальность",
-          "value": "30 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/2/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+5 В"
-        },
-        {
-          "label": "БП",
-          "value": "4"
-        },
-        {
-          "label": "Магазин",
-          "value": "8"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Пистолет"},
+        {"label": "Дальность", "value": "30 м"},
+        {"label": "Режим", "value": "О/2/–"},
+        {"label": "Урон", "value": "1d10+5 В"},
+        {"label": "БП", "value": "4"},
+        {"label": "Магазин", "value": "8"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Разрывающее (Tearing)"
       ],
-      "description": "Компактное офицерское оружие, стреляющее реактивными разрывными болтами малого калибра.",
+      "description": "Компактное офицерское оружие, стреляющее реактивными разрывными болтами малого калибра (CRB).",
       "artKey": "art_bolter"
     },
     {
@@ -458,42 +318,21 @@
       "subCategory": "Болтерное",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "7 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "90 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/2/4"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+5 В"
-        },
-        {
-          "label": "БП",
-          "value": "4"
-        },
-        {
-          "label": "Магазин",
-          "value": "24"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "90 м"},
+        {"label": "Режим", "value": "О/2/4"},
+        {"label": "Урон", "value": "1d10+5 В"},
+        {"label": "БП", "value": "4"},
+        {"label": "Магазин", "value": "24"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Разрывающее (Tearing)"
       ],
-      "description": "Знаковое оружие Империума с .75 реактивными снарядами. Стандартная модель для людей в Просторе Коронус.",
+      "description": "Знаковое оружие Империума с .75 реактивными разрывными снарядами. Стандартная модель для людей в Просторе Коронус (CRB).",
       "artKey": "art_bolter"
     },
     {
@@ -504,43 +343,22 @@
       "subCategory": "Болтерное",
       "source": "CRB",
       "availability": "Крайне редкий",
-      "availabilityMod": -40,
+      "availabilityMod": -30,
       "weight": "9 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "90 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/2/4"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+5 В"
-        },
-        {
-          "label": "БП",
-          "value": "4"
-        },
-        {
-          "label": "Магазин",
-          "value": "60"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "90 м"},
+        {"label": "Режим", "value": "О/2/4"},
+        {"label": "Урон", "value": "1d10+5 В"},
+        {"label": "БП", "value": "4"},
+        {"label": "Магазин", "value": "60"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Шквал (Storm)",
         "Разрывающее (Tearing)"
       ],
-      "description": "Спаренный болтер с барабанным магазином, обрушивающий на врага ураган разрывных снарядов.",
+      "description": "Спаренный болтер с барабанным магазином, обрушивающий на врага удвоенное количество попаданий (CRB).",
       "artKey": "art_bolter"
     },
     {
@@ -551,42 +369,21 @@
       "subCategory": "Болтерное",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "40 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Тяжёлое"
-        },
-        {
-          "label": "Дальность",
-          "value": "120 м"
-        },
-        {
-          "label": "Режим",
-          "value": "–/–/10"
-        },
-        {
-          "label": "Урон",
-          "value": "2d10+2 В"
-        },
-        {
-          "label": "БП",
-          "value": "5"
-        },
-        {
-          "label": "Магазин",
-          "value": "60"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Тяжёлое"},
+        {"label": "Дальность", "value": "120 м"},
+        {"label": "Режим", "value": "–/–/10"},
+        {"label": "Урон", "value": "2d10+2 В"},
+        {"label": "БП", "value": "5"},
+        {"label": "Магазин", "value": "60"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Разрывающее (Tearing)"
       ],
-      "description": "Пехотное оружие поддержки, с лёгкостью разрывающее лёгкую технику и плотные орды ксеносов.",
+      "description": "Пехотное оружие поддержки, с лёгкостью разрывающее лёгкую технику и плотные орды ксеносов (CRB).",
       "artKey": "art_bolter"
     },
     {
@@ -597,42 +394,47 @@
       "subCategory": "Лазерное",
       "source": "CRB",
       "availability": "Обычный",
-      "availabilityMod": 10,
+      "availabilityMod": 20,
       "weight": "4 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "100 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/3/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+3 Э"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        },
-        {
-          "label": "Магазин",
-          "value": "60"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "100 м"},
+        {"label": "Режим", "value": "О/3/–"},
+        {"label": "Урон", "value": "1d10+3 Э"},
+        {"label": "БП", "value": "0"},
+        {"label": "Магазин", "value": "60"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Надёжное (Reliable)"
       ],
-      "description": "Рабочая лошадка Имперской Гвардии и корабельных вооружённых отрядов. Поддерживает режимы перегрузки (+1 урон за 2 заряда) и максимальной мощности (+2 урон, БП 2, теряет Надёжное).",
+      "description": "Рабочая лошадка Имперской Гвардии и корабельных отрядов (CRB). Режимы мощности: Перегрузка (Overcharge: +1 урон, расход 2 заряда) и Перенапряжение (Overload: +2 урон, БП 2, расход 4 заряда, теряет Надёжное и получает Ненадёжное).",
+      "artKey": "art_lasgun"
+    },
+    {
+      "id": "item_long_las",
+      "nameRu": "Длинный лазган",
+      "nameEn": "Long-Las",
+      "category": "Стрелковое",
+      "subCategory": "Лазерное",
+      "source": "CRB",
+      "availability": "Дефицитный",
+      "availabilityMod": 0,
+      "weight": "4 кг",
+      "stats": [
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "150 м"},
+        {"label": "Режим", "value": "О/–/–"},
+        {"label": "Урон", "value": "1d10+3 Э"},
+        {"label": "БП", "value": "1"},
+        {"label": "Магазин", "value": "40"},
+        {"label": "Перезарядка", "value": "Полн."}
+      ],
+      "qualities": [
+        "Точное (Accurate)",
+        "Надёжное (Reliable)"
+      ],
+      "description": "Снайперская модификация лазгана с удлинённым стволом и усиленным фокусирующим кристаллом. Совместима с глушителем по Errata v1.4 (CRB).",
       "artKey": "art_lasgun"
     },
     {
@@ -643,40 +445,19 @@
       "subCategory": "Лазерное",
       "source": "CRB",
       "availability": "Редкий",
-      "availabilityMod": -20,
+      "availabilityMod": -10,
       "weight": "6 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "110 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/3/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+4 Э"
-        },
-        {
-          "label": "БП",
-          "value": "7"
-        },
-        {
-          "label": "Магазин",
-          "value": "30"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "110 м"},
+        {"label": "Режим", "value": "О/3/–"},
+        {"label": "Урон", "value": "1d10+4 Э"},
+        {"label": "БП", "value": "7"},
+        {"label": "Магазин", "value": "30"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
       "qualities": [],
-      "description": "Элитное штурмовое лазерное оружие с высокой пробивной способностью, питаемое от ранцевой батареи.",
+      "description": "Элитное штурмовое лазерное оружие с высокой пробивной способностью (БП 7), питаемое от высокоёмкой батареи (CRB).",
       "artKey": "art_lasgun"
     },
     {
@@ -690,40 +471,19 @@
       "availabilityMod": -50,
       "weight": "4 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Пистолет"
-        },
-        {
-          "label": "Дальность",
-          "value": "90 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/3/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+3 Э"
-        },
-        {
-          "label": "БП",
-          "value": "2"
-        },
-        {
-          "label": "Магазин",
-          "value": "70"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Пистолет"},
+        {"label": "Дальность", "value": "90 м"},
+        {"label": "Режим", "value": "О/3/–"},
+        {"label": "Урон", "value": "1d10+3 Э"},
+        {"label": "БП", "value": "2"},
+        {"label": "Магазин", "value": "70"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Точное (Accurate)",
         "Надёжное (Reliable)"
       ],
-      "description": "Шедевр Тёмной Эры Технологий, по дальнобойности и точности превосходящий современные винтовки.",
+      "description": "Шедевр Тёмной Эры Технологий, по дальнобойности и точности превосходящий современные винтовки (CRB).",
       "artKey": "art_lasgun"
     },
     {
@@ -734,89 +494,76 @@
       "subCategory": "Плазменное",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "4 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Пистолет"
-        },
-        {
-          "label": "Дальность",
-          "value": "30 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/2/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+6 Э"
-        },
-        {
-          "label": "БП",
-          "value": "6"
-        },
-        {
-          "label": "Магазин",
-          "value": "10"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "3 Полн."
-        }
+        {"label": "Класс", "value": "Пистолет"},
+        {"label": "Дальность", "value": "30 м"},
+        {"label": "Режим", "value": "О/2/–"},
+        {"label": "Урон", "value": "1d10+6 Э"},
+        {"label": "БП", "value": "6"},
+        {"label": "Магазин", "value": "10"},
+        {"label": "Перезарядка", "value": "3 Полн."}
       ],
       "qualities": [
         "Перегрев (Overheats)"
       ],
-      "description": "Выпускает сгустки звёздной плазмы, с лёгкостью плавящие панцирную и силовую броню.",
-      "artKey": "art_lasgun"
+      "description": "Выпускает сгустки звёздной плазмы, с лёгкостью плавящие панцирную и силовую броню (CRB).",
+      "artKey": "art_plasma"
     },
     {
       "id": "item_plasma_gun",
-      "nameRu": "Плазмаган",
-      "nameEn": "Plasma Gun",
+      "nameRu": "Плазмаган (модель Мезоа)",
+      "nameEn": "Plasma Gun (Mezoa Pattern)",
       "category": "Стрелковое",
       "subCategory": "Плазменное",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "18 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "90 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/2/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+7 Э"
-        },
-        {
-          "label": "БП",
-          "value": "6"
-        },
-        {
-          "label": "Магазин",
-          "value": "40"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "5 Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "90 м"},
+        {"label": "Режим", "value": "О/2/–"},
+        {"label": "Урон", "value": "1d10+7 Э"},
+        {"label": "БП", "value": "6"},
+        {"label": "Магазин", "value": "40"},
+        {"label": "Перезарядка", "value": "5 Полн."}
       ],
       "qualities": [
+        "Максимальная мощность (Maximal)",
         "Перегрев (Overheats)"
       ],
-      "description": "В режиме Максимальной мощности (Maximal) получает +10 м дальности, +2d10 урона, +2 БП, Взрыв (2) и Перезарядку импульса, тратя 3 заряда.",
-      "artKey": "art_lasgun"
+      "description": "В режиме Максимальной мощности (Maximal, CRB) тратит 3 заряда и получает +10 м дальности, +1d10 урона, +2 БП, Взрыв (2) и Перезарядку импульса (Recharge).",
+      "artKey": "art_plasma"
+    },
+    {
+      "id": "item_plasma_cannon",
+      "nameRu": "Плазменная пушка (модель Риза)",
+      "nameEn": "Plasma Cannon (Ryza Pattern)",
+      "category": "Стрелковое",
+      "subCategory": "Плазменное",
+      "source": "ItS",
+      "availability": "Очень редкий",
+      "availabilityMod": -20,
+      "weight": "40 кг",
+      "stats": [
+        {"label": "Класс", "value": "Тяжёлое"},
+        {"label": "Дальность", "value": "120 м"},
+        {"label": "Режим", "value": "О/–/–"},
+        {"label": "Урон", "value": "2d10+10 Э"},
+        {"label": "БП", "value": "8"},
+        {"label": "Магазин", "value": "16"},
+        {"label": "Перезарядка", "value": "5 Полн."}
+      ],
+      "qualities": [
+        "Взрыв (1)",
+        "Максимальная мощность (Maximal)",
+        "Перегрев (Overheats)",
+        "Ненадёжное (Unreliable)"
+      ],
+      "description": "Тяжёлое противотанковое плазменное орудие (ItS), сметающее отделения и лёгкую бронетехнику одним сгустком звёздного огня.",
+      "artKey": "art_plasma"
     },
     {
       "id": "item_inferno_pistol",
@@ -825,89 +572,43 @@
       "category": "Стрелковое",
       "subCategory": "Мельта",
       "source": "CRB",
-      "availability": "Почти уникальный",
-      "availabilityMod": -50,
+      "availability": "Очень редкий",
+      "availabilityMod": -20,
       "weight": "2.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Пистолет"
-        },
-        {
-          "label": "Дальность",
-          "value": "10 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "2d10+8 Э"
-        },
-        {
-          "label": "БП",
-          "value": "13"
-        },
-        {
-          "label": "Магазин",
-          "value": "3"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Пистолет"},
+        {"label": "Дальность", "value": "10 м"},
+        {"label": "Режим", "value": "О/–/–"},
+        {"label": "Урон", "value": "2d10+8 Э"},
+        {"label": "БП", "value": "13"},
+        {"label": "Магазин", "value": "3"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
-      "qualities": [
-        "Мельта (Melta)"
-      ],
-      "description": "Миниатюрное антитанковое термальное оружие, ценнейшая реликвия династий Вольных Торговцев.",
+      "qualities": [],
+      "description": "Миниатюрное антитанковое термальное оружие, ценнейшая реликвия династий Вольных Торговцев (CRB).",
       "artKey": "art_melta"
     },
     {
       "id": "item_meltagun",
-      "nameRu": "Мельтаган",
-      "nameEn": "Meltagun",
+      "nameRu": "Мельтаган (модель Марс)",
+      "nameEn": "Meltagun (Mars Pattern)",
       "category": "Стрелковое",
       "subCategory": "Мельта",
       "source": "CRB",
-      "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "9.5 кг",
+      "availability": "Редкий",
+      "availabilityMod": -10,
+      "weight": "7.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "20 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "2d10+8 Э"
-        },
-        {
-          "label": "БП",
-          "value": "13"
-        },
-        {
-          "label": "Магазин",
-          "value": "5"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "20 м"},
+        {"label": "Режим", "value": "О/–/–"},
+        {"label": "Урон", "value": "2d10+8 Э"},
+        {"label": "БП", "value": "13"},
+        {"label": "Магазин", "value": "5"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
-      "qualities": [
-        "Мельта (Melta)"
-      ],
-      "description": "Субатомный тепловой луч, за секунду прорезающий герметичные переборки кораблей и броню танков.",
+      "qualities": [],
+      "description": "Субатомный тепловой луч, за секунду прорезающий герметичные переборки кораблей и броню танков (CRB + Errata v1.4: вес 7.5 кг).",
       "artKey": "art_melta"
     },
     {
@@ -918,42 +619,21 @@
       "subCategory": "Огнемётное",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "6 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "20 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+4 Э"
-        },
-        {
-          "label": "БП",
-          "value": "2"
-        },
-        {
-          "label": "Магазин",
-          "value": "6"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "20 м"},
+        {"label": "Режим", "value": "О/–/–"},
+        {"label": "Урон", "value": "1d10+4 Э"},
+        {"label": "БП", "value": "2"},
+        {"label": "Магазин", "value": "6"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
       "qualities": [
         "Огнемётное (Flame)"
       ],
-      "description": "Выжигает укрытия и тесные корабельные коридоры потоком прометия.",
+      "description": "Выжигает укрытия и тесные корабельные коридоры потоком горящего прометия (CRB).",
       "artKey": "art_flamer"
     },
     {
@@ -964,88 +644,67 @@
       "subCategory": "Твёрдотельное",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "6.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "30 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/3/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+4 У"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        },
-        {
-          "label": "Магазин",
-          "value": "18"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "30 м"},
+        {"label": "Режим", "value": "О/3/–"},
+        {"label": "Урон", "value": "1d10+4 У"},
+        {"label": "БП", "value": "0"},
+        {"label": "Магазин", "value": "18"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
         "Дробь (Scatter)"
       ],
-      "description": "Незаменим при абордажных боях в узких палубах — без риска пробить внешнюю обшивку судна.",
+      "description": "Незаменим при абордажных боях в узких палубах — без риска пробить внешнюю обшивку судна (CRB).",
       "artKey": "art_shotgun_stub"
     },
     {
-      "id": "item_hecuter_pistol",
-      "nameRu": "Пистолет Хекьютер 9/5",
-      "nameEn": "Hecuter 9/5 Autopistol",
+      "id": "item_hand_cannon",
+      "nameRu": "Ручная пушка",
+      "nameEn": "Hand Cannon",
       "category": "Стрелковое",
       "subCategory": "Твёрдотельное",
-      "source": "ItS",
-      "availability": "Дефицитный",
-      "availabilityMod": -10,
-      "weight": "2 кг",
+      "source": "CRB",
+      "availability": "Средний",
+      "availabilityMod": 10,
+      "weight": "3 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Пистолет"
-        },
-        {
-          "label": "Дальность",
-          "value": "30 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/3/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+3 У"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        },
-        {
-          "label": "Магазин",
-          "value": "12"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
+        {"label": "Класс", "value": "Пистолет"},
+        {"label": "Дальность", "value": "35 м"},
+        {"label": "Режим", "value": "О/–/–"},
+        {"label": "Урон", "value": "1d10+4 У"},
+        {"label": "БП", "value": "2"},
+        {"label": "Магазин", "value": "5"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
-      "qualities": [
-        "Надёжное (Reliable)"
+      "qualities": [],
+      "description": "Крупнокалиберный револьвер с чудовищной останавливающей силой; при стрельбе одной рукой без высокой Силы даёт −10 к НС (CRB).",
+      "artKey": "art_shotgun_stub"
+    },
+    {
+      "id": "item_autogun",
+      "nameRu": "Автоган",
+      "nameEn": "Autogun",
+      "category": "Стрелковое",
+      "subCategory": "Твёрдотельное",
+      "source": "CRB",
+      "availability": "Средний",
+      "availabilityMod": 10,
+      "weight": "3.5 кг",
+      "stats": [
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "90 м"},
+        {"label": "Режим", "value": "О/3/10"},
+        {"label": "Урон", "value": "1d10+3 У"},
+        {"label": "БП", "value": "0"},
+        {"label": "Магазин", "value": "30"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
-      "description": "Точный крупнокалиберный автопистолет, популярный среди аристократов сектора Каликсида и Коронуса.",
+      "qualities": [],
+      "description": "Скорострельная автоматическая винтовка, массово применяемая наёмниками, пиратами и корабельными командами безопасности (CRB).",
       "artKey": "art_shotgun_stub"
     },
     {
@@ -1054,44 +713,23 @@
       "nameEn": "Kroot Rifle",
       "category": "Стрелковое",
       "subCategory": "Ксенотех",
-      "source": "ItS",
-      "availability": "Редкий",
-      "availabilityMod": -20,
+      "source": "CRB",
+      "availability": "Крайне редкий",
+      "availabilityMod": -30,
       "weight": "6 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое / Ближний бой"
-        },
-        {
-          "label": "Дальность",
-          "value": "110 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/2/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+5 Э / 1d10+2 Р"
-        },
-        {
-          "label": "БП",
-          "value": "1 / 2"
-        },
-        {
-          "label": "Магазин",
-          "value": "6"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
+        {"label": "Класс", "value": "Базовое / Ближний бой"},
+        {"label": "Дальность", "value": "110 м"},
+        {"label": "Режим", "value": "О/2/–"},
+        {"label": "Урон", "value": "1d10+5 Э / 1d10 Р"},
+        {"label": "БП", "value": "1 / 0"},
+        {"label": "Магазин", "value": "6"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
       "qualities": [
         "Сбалансированное (Balanced) в ближнем бою"
       ],
-      "description": "Оснащена клинками с обоих концов для смертоносного ближнего боя; снаряды заряжены импульсной энергией.",
+      "description": "Двухрежимное оружие наёмников-крутов (CRB): стреляет импульсными зарядами, а в рукопашной используется как сбалансированное древковое оружие (1d10 Р, БП 0).",
       "artKey": "art_lasgun"
     },
     {
@@ -1100,235 +738,50 @@
       "nameEn": "Eldar Shuriken Catapult",
       "category": "Стрелковое",
       "subCategory": "Ксенотех",
-      "source": "ItS",
-      "availability": "Крайне редкий",
-      "availabilityMod": -40,
-      "weight": "2.2 кг",
+      "source": "CRB",
+      "availability": "Очень редкий",
+      "availabilityMod": -20,
+      "weight": "2.5 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "60 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/3/10"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+4 Р"
-        },
-        {
-          "label": "БП",
-          "value": "4"
-        },
-        {
-          "label": "Магазин",
-          "value": "100"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "60 м"},
+        {"label": "Режим", "value": "О/3/10"},
+        {"label": "Урон", "value": "1d10+4 Р"},
+        {"label": "БП", "value": "6"},
+        {"label": "Магазин", "value": "100"},
+        {"label": "Перезарядка", "value": "2 Полн."}
       ],
       "qualities": [
-        "Бритвенное (Razor Sharp)",
         "Надёжное (Reliable)"
       ],
-      "description": "Магнитно-гравитационное оружие Эльдар, выпускающее мономолекулярные диски с чудовищной скорострельностью.",
+      "description": "Гравитационно-импульсное оружие Эльдар, выпускающее град мономолекулярных дисков с высокой бронебойностью БП 6 (CRB).",
       "artKey": "art_exotic_needle"
     },
     {
-      "id": "item_graviton_gun",
-      "nameRu": "Гравитонная пушка",
-      "nameEn": "Graviton Gun",
+      "id": "item_ork_shoota",
+      "nameRu": "Орочья стреляла (Шута)",
+      "nameEn": "Ork Shoota",
       "category": "Стрелковое",
-      "subCategory": "Археотех",
+      "subCategory": "Ксенотех",
       "source": "ItS",
-      "availability": "Почти уникальный",
-      "availabilityMod": -50,
-      "weight": "7 кг",
+      "availability": "Дефицитный",
+      "availabilityMod": 0,
+      "weight": "4 кг",
       "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "30 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+3 У (особый)"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        },
-        {
-          "label": "Магазин",
-          "value": "3"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
+        {"label": "Класс", "value": "Базовое"},
+        {"label": "Дальность", "value": "60 м"},
+        {"label": "Режим", "value": "О/3/10"},
+        {"label": "Урон", "value": "1d10+4 У"},
+        {"label": "БП", "value": "0"},
+        {"label": "Магазин", "value": "30"},
+        {"label": "Перезарядка", "value": "Полн."}
       ],
       "qualities": [
-        "Взрыв (3)",
-        "Оглушающее (Concussive)",
-        "Перезарядка импульса (Recharge)"
+        "Неточное (Inaccurate)",
+        "Ненадёжное (Unreliable)"
       ],
-      "description": "Создаёт локальный всплеск гравитации: чем тяжелее броня цели, тем сильнее она сдавливается (игнорирует броню, доп. урон по тяжёлой технике).",
-      "artKey": "art_plasma"
-    },
-    {
-      "id": "item_needle_rifle",
-      "nameRu": "Игольная винтовка",
-      "nameEn": "Needle Rifle",
-      "category": "Стрелковое",
-      "subCategory": "Экзотическое",
-      "source": "HA",
-      "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "2 кг",
-      "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "180 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10 Р"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        },
-        {
-          "label": "Магазин",
-          "value": "6"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
-      ],
-      "qualities": [
-        "Точное (Accurate)",
-        "Токсичное (Toxic)"
-      ],
-      "description": "Бесшумное оружие ассасинов, использующее маломощный лазер для пробития кожи и доставки замороженной иглы с ядом.",
-      "artKey": "art_exotic_needle"
-    },
-    {
-      "id": "item_webber",
-      "nameRu": "Сетемёт",
-      "nameEn": "Webber",
-      "category": "Стрелковое",
-      "subCategory": "Экзотическое",
-      "source": "HA",
-      "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "8 кг",
-      "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "50 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "–"
-        },
-        {
-          "label": "БП",
-          "value": "0"
-        },
-        {
-          "label": "Магазин",
-          "value": "6"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "Полн."
-        }
-      ],
-      "qualities": [
-        "Взрыв (2)",
-        "Опутывающее (Snare)"
-      ],
-      "description": "Выстреливает мгновенно застывающей полимерной сетью для живого захвата ценных пленников.",
-      "artKey": "art_exotic_needle"
-    },
-    {
-      "id": "item_holy_flamer",
-      "nameRu": "Очиститель (Святой огнемёт)",
-      "nameEn": "Exorcist Holy Flamer",
-      "category": "Стрелковое",
-      "subCategory": "Огнемётное",
-      "source": "FC",
-      "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "7 кг",
-      "stats": [
-        {
-          "label": "Класс",
-          "value": "Базовое"
-        },
-        {
-          "label": "Дальность",
-          "value": "25 м"
-        },
-        {
-          "label": "Режим",
-          "value": "О/–/–"
-        },
-        {
-          "label": "Урон",
-          "value": "1d10+5 Э"
-        },
-        {
-          "label": "БП",
-          "value": "3"
-        },
-        {
-          "label": "Магазин",
-          "value": "6"
-        },
-        {
-          "label": "Перезарядка",
-          "value": "2 Полн."
-        }
-      ],
-      "qualities": [
-        "Огнемётное (Flame)",
-        "Священное (Sanctified)"
-      ],
-      "description": "Заправляется освящённым прометием, выжигающим не только плоть, но и варп-сущность демонов.",
-      "artKey": "art_flamer"
+      "description": "Грохочущий крупнокалиберный автомат зеленокожих (ItS). В руках орка игнорирует свойство Ненадёжное (Unreliable).",
+      "artKey": "art_shotgun_stub"
     },
     {
       "id": "item_grenades_pack",
@@ -1337,32 +790,20 @@
       "category": "Стрелковое",
       "subCategory": "Метательное",
       "source": "CRB",
-      "availability": "Средний",
-      "availabilityMod": 0,
+      "availability": "Обычный",
+      "availabilityMod": 20,
       "weight": "0.5 кг",
       "stats": [
-        {
-          "label": "Дальность",
-          "value": "БС × 3 м"
-        },
-        {
-          "label": "Осколочная",
-          "value": "2d10 В, БП 0, Взрыв (4)"
-        },
-        {
-          "label": "Крак",
-          "value": "2d10+4 В, БП 6"
-        },
-        {
-          "label": "ЭМИ (ItS)",
-          "value": "Haywire (3), Редкий (−20)"
-        }
+        {"label": "Дальность", "value": "БС × 3 м"},
+        {"label": "Осколочная (CRB)", "value": "2d10 В, БП 0, Взрыв (4), Обычный (+20)"},
+        {"label": "Крак (CRB)", "value": "2d10+4 В, БП 6, Редкий (−10)"},
+        {"label": "ЭМИ (ItS)", "value": "БП 1, Взрыв (2), Haywire, Почти уник. (−50)"}
       ],
       "qualities": [
         "Взрыв (4)",
         "Электромагнитное (Haywire)"
       ],
-      "description": "Базовый арсенал штурмовых групп для зачистки помещений, подрыва брони и отключения турелей.",
+      "description": "Базовый арсенал штурмовых групп для зачистки помещений, подрыва брони и выведения из строя электроники и аугметики (CRB / ItS).",
       "artKey": "art_grenade"
     },
     {
@@ -1373,24 +814,14 @@
       "subCategory": "Флак",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "11 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "4 (Все зоны)"
-        },
-        {
-          "label": "Макс. Ловкость",
-          "value": "50"
-        },
-        {
-          "label": "Против Взрыва",
-          "value": "+1 AP"
-        }
+        {"label": "Защита (AP)", "value": "4 (Все зоны)"},
+        {"label": "Против Взрыва", "value": "+1 AP (непрямой)"}
       ],
       "qualities": [],
-      "description": "Многослойный термоабсорбент, обеспечивающий дополнительную +1 AP против непрямого урона со свойством Взрыв.",
+      "description": "Многослойный термоабсорбент, дающий дополнительную +1 AP против непрямого урона со свойством Взрыв (CRB; в Rogue Trader броня не ограничивает Ловкость).",
       "artKey": "art_flak_carapace"
     },
     {
@@ -1401,20 +832,13 @@
       "subCategory": "Панцирная",
       "source": "CRB",
       "availability": "Редкий",
-      "availabilityMod": -20,
+      "availabilityMod": -10,
       "weight": "15 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "5 (Все зоны)"
-        },
-        {
-          "label": "Макс. Ловкость",
-          "value": "45"
-        }
+        {"label": "Защита (AP)", "value": "5 (Все зоны)"}
       ],
       "qualities": [],
-      "description": "Надёжные армапластовые и керамитовые пластины, стандарт элитной корабельной охраны.",
+      "description": "Надёжные армапластовые и керамитовые пластины, стандарт элитной корабельной охраны и абордажных команд (CRB).",
       "artKey": "art_flak_carapace"
     },
     {
@@ -1425,20 +849,13 @@
       "subCategory": "Панцирная",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "15 кг",
+      "availabilityMod": -20,
+      "weight": "17 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "6 (Все зоны)"
-        },
-        {
-          "label": "Макс. Ловкость",
-          "value": "45"
-        }
+        {"label": "Защита (AP)", "value": "6 (Все зоны)"}
       ],
       "qualities": [],
-      "description": "Тяжёлые керамитовые пластины со встроенным шлемом, дающие лучшую несиловую защиту.",
+      "description": "Тяжёлые керамитовые пластины со встроенным шлемом, дающие лучшую несиловую защиту (CRB: вес 17 кг).",
       "artKey": "art_flak_carapace"
     },
     {
@@ -1449,20 +866,13 @@
       "subCategory": "Сетчатая",
       "source": "CRB",
       "availability": "Редкий",
-      "availabilityMod": -20,
+      "availabilityMod": -10,
       "weight": "2 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "3 (Руки, Тело, Ноги)"
-        },
-        {
-          "label": "Макс. Ловкость",
-          "value": "Нет ограничений"
-        }
+        {"label": "Защита (AP)", "value": "4 (Руки, Тело, Ноги)"}
       ],
       "qualities": [],
-      "description": "Невесомая термопластичная ткань ксеносов, которую можно скрытно носить под дворянским камзолом.",
+      "description": "Невесомая термопластичная ткань ксеносов (AP 4 в CRB), которую можно скрытно носить под дворянским камзолом.",
       "artKey": "art_flak_carapace"
     },
     {
@@ -1472,88 +882,61 @@
       "category": "Броня и поля",
       "subCategory": "Силовая броня",
       "source": "CRB",
-      "availability": "Очень редкий",
+      "availability": "Крайне редкий",
       "availabilityMod": -30,
       "weight": "40 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "7 (Все зоны)"
-        },
-        {
-          "label": "Бонус Силы",
-          "value": "+10 Сила"
-        },
-        {
-          "label": "Питание",
-          "value": "1d5 часов автономно"
-        }
+        {"label": "Защита (AP)", "value": "7 (Все зоны)"},
+        {"label": "Бонус Силы", "value": "+10 Сила"},
+        {"label": "Питание", "value": "1d5 часов автономно"}
       ],
       "qualities": [
         "Герметична (при наличии шлема)"
       ],
-      "description": "Элитный доспех офицеров и Вольных Торговцев, усиливающий движения владельца.",
+      "description": "Элитный силовой доспех офицеров и Вольных Торговцев, усиливающий движения владельца (CRB + Errata: Крайне редкий −30).",
       "artKey": "art_power_armour"
     },
     {
       "id": "item_power_armour",
-      "nameRu": "Силовая броня (Инквизиторская / Игнатус)",
-      "nameEn": "Ignatus Power Armour",
+      "nameRu": "Силовая броня",
+      "nameEn": "Power Armour",
       "category": "Броня и поля",
       "subCategory": "Силовая броня",
-      "source": "ItS",
+      "source": "CRB",
       "availability": "Крайне редкий",
-      "availabilityMod": -40,
+      "availabilityMod": -30,
       "weight": "65 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "8 (Все зоны)"
-        },
-        {
-          "label": "Бонус Силы",
-          "value": "+20 Сила"
-        },
-        {
-          "label": "Размер",
-          "value": "Увеличенный (+10 врагам попасть)"
-        }
+        {"label": "Защита (AP)", "value": "8 (Все зоны)"},
+        {"label": "Бонус Силы", "value": "+20 Сила"},
+        {"label": "Питание", "value": "1d5 часов автономно"}
       ],
       "qualities": [
         "Полная герметичность",
-        "Авто-чувства"
+        "Увеличенный размер (+10 врагам попасть)"
       ],
-      "description": "Тяжёлая человеческая силовая броня с замкнутой системой жизнеобеспечения для вакуума и токсичных миров.",
+      "description": "Тяжёлая человеческая силовая броня (CRB) с замкнутой системой жизнеобеспечения для вакуума и экстремальных миров.",
       "artKey": "art_power_armour"
     },
     {
       "id": "item_armoured_void_suit",
-      "nameRu": "Бронированный пустотный скафандр (Солор)",
-      "nameEn": "Selenite Void-Suit",
+      "nameRu": "Пустотный скафандр (обычный / тяжёлый)",
+      "nameEn": "Void Suit / Selenite-Pattern Heavy Void Suit",
       "category": "Броня и поля",
       "subCategory": "Скафандр",
-      "source": "ItS",
-      "availability": "Редкий",
-      "availabilityMod": -20,
-      "weight": "16 кг",
+      "source": "CRB",
+      "availability": "Обильный",
+      "availabilityMod": 30,
+      "weight": "8 кг",
       "stats": [
-        {
-          "label": "Защита (AP)",
-          "value": "4 (Все зоны)"
-        },
-        {
-          "label": "Запас воздуха",
-          "value": "12 часов"
-        },
-        {
-          "label": "Маг-ботинки",
-          "value": "Встроены"
-        }
+        {"label": "Обычный (CRB)", "value": "0 AP, 8 кг, 12 ч воздуха, Обильный (+30)"},
+        {"label": "Тяжёлый (CRB)", "value": "AP 3 (Голова 4), 25 кг, −10 Ловк., Дефицитный (0)"},
+        {"label": "Оснащение", "value": "Ребризер, маг-ботинки, вокс"}
       ],
       "qualities": [
         "Защита от вакуума и радиации"
       ],
-      "description": "Абордажный пустотный скафандр с самозатягивающимся подслоем при пробитии.",
+      "description": "Стандартный скафандр для работы в пустоте (CRB, Обильный +30, 8 кг). Усиленный вариант (Selenite Heavy Void Suit, Дефицитный 0, 25 кг) даёт AP 3/4, но накладывает −10 к Ловкости.",
       "artKey": "art_void_suit"
     },
     {
@@ -1564,22 +947,16 @@
       "subCategory": "Силовое поле",
       "source": "CRB",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "2 кг",
       "stats": [
-        {
-          "label": "Рейтинг защиты",
-          "value": "30 (01–30 блок)"
-        },
-        {
-          "label": "Перегрузка",
-          "value": "01–10"
-        }
+        {"label": "Рейтинг защиты", "value": "30 (01–30 блок)"},
+        {"label": "Перегрузка", "value": "01–10"}
       ],
       "qualities": [
         "Заметное свечение (−20 к Скрытности)"
       ],
-      "description": "Рассеивает энергию любого попадания (и ближнего, и дальнего). При выпадении 01–10 перегружается на 1d10 раундов.",
+      "description": "Рассеивает энергию любого попадания (CRB). При перегрузке (01–10) поле отключается до ремонта/перезарядки (Техпользование −30 или Luminen Charge).",
       "artKey": "art_force_field"
     },
     {
@@ -1590,22 +967,16 @@
       "subCategory": "Силовое поле",
       "source": "CRB",
       "availability": "Крайне редкий",
-      "availabilityMod": -40,
+      "availabilityMod": -30,
       "weight": "1 кг",
       "stats": [
-        {
-          "label": "Рейтинг защиты",
-          "value": "50 (01–50 блок)"
-        },
-        {
-          "label": "Перегрузка",
-          "value": "01–10"
-        }
+        {"label": "Рейтинг защиты", "value": "50 (01–50 блок)"},
+        {"label": "Перегрузка", "value": "01–10"}
       ],
       "qualities": [
         "Вспышка при блоке (>12 урона — слепит рядом)"
       ],
-      "description": "Превращает кинетическую и тепловую энергию попадания в ослепительную световую вспышку.",
+      "description": "Превращает кинетическую и тепловую энергию попадания в ослепительную световую вспышку. При перегрузке (01–10) требует ремонта (CRB).",
       "artKey": "art_force_field"
     },
     {
@@ -1615,27 +986,18 @@
       "category": "Броня и поля",
       "subCategory": "Силовое поле",
       "source": "FC",
-      "availability": "Почти уникальный",
-      "availabilityMod": -50,
-      "weight": "0.5 кг",
+      "availability": "Очень редкий",
+      "availabilityMod": -20,
+      "weight": "1 кг",
       "stats": [
-        {
-          "label": "Рейтинг защиты",
-          "value": "50 (01–50 блок)"
-        },
-        {
-          "label": "Перегрузка",
-          "value": "01–10"
-        },
-        {
-          "label": "Бонус Взаимодействия",
-          "value": "+10 с верными Империуму"
-        }
+        {"label": "Рейтинг защиты", "value": "45 (01–45 блок)"},
+        {"label": "Перегрузка", "value": "01–10"},
+        {"label": "Бонус Взаимодействия", "value": "+10 с верными Империуму"}
       ],
       "qualities": [
         "Священный знак Экклезиархии"
       ],
-      "description": "Амулет со встроенным конверсионным полем, вручаемый высшим служителям веры и верным торговцам.",
+      "description": "Религиозный амулет со встроенным защитным полем (PR 45, 1 кг, Очень редкий −20 в Faith and Coin), вручаемый служителям веры и прославленным Вольным Торговцам.",
       "artKey": "art_force_field"
     },
     {
@@ -1644,24 +1006,18 @@
       "nameEn": "Displacer Field",
       "category": "Броня и поля",
       "subCategory": "Силовое поле",
-      "source": "ItS",
+      "source": "CRB",
       "availability": "Почти уникальный",
       "availabilityMod": -50,
       "weight": "2 кг",
       "stats": [
-        {
-          "label": "Рейтинг защиты",
-          "value": "55 (01–55 блок)"
-        },
-        {
-          "label": "Перегрузка",
-          "value": "01–10"
-        }
+        {"label": "Рейтинг защиты", "value": "55 (01–55 блок)"},
+        {"label": "Перегрузка", "value": "01–10"}
       ],
       "qualities": [
-        "Телепортация на 1d5 м при срабатывании"
+        "Телепортация на 2d10 м при срабатывании"
       ],
-      "description": "Мгновенно смещает владельца в пространстве за долю секунды до попадания (риск попасть в стену или обрыв).",
+      "description": "Мгновенно смещает владельца через Варп на 2d10 м в случайном направлении до попадания (CRB); при дубле возможны опасные варп-сбои или попадание в препятствие.",
       "artKey": "art_force_field"
     },
     {
@@ -1670,25 +1026,19 @@
       "nameEn": "Dark Eldar Shadowfield",
       "category": "Броня и поля",
       "subCategory": "Силовое поле",
-      "source": "HA",
+      "source": "SR",
       "availability": "Уникальный",
-      "availabilityMod": -60,
-      "weight": "1 кг",
+      "availabilityMod": -70,
+      "weight": "0.5 кг",
       "stats": [
-        {
-          "label": "Рейтинг защиты",
-          "value": "80 (01–80 блок)"
-        },
-        {
-          "label": "Перегрузка",
-          "value": "Любой провал отключает до конца боя"
-        }
+        {"label": "Рейтинг защиты", "value": "80 (01–80 блок)"},
+        {"label": "Перегрузка", "value": "Первый провал сжигает генератор"}
       ],
       "qualities": [
         "Ксенотех",
         "Скрывает контуры владельца"
       ],
-      "description": "Создаёт непроницаемый кокон тёмной энергии. Невероятно мощное, но отключается полностью после первого пропущенного удара.",
+      "description": "Генератор тёмной энергии из The Soul Reaver (стр. 115, 0.5 кг). После первого пропущенного удара выгорает до ремонта (Техпользование −30, 1 час).",
       "artKey": "art_force_field"
     },
     {
@@ -1699,20 +1049,14 @@
       "subCategory": "Инструменты",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "0.5 кг",
       "stats": [
-        {
-          "label": "Дальность",
-          "value": "50 м (стены до 50 см)"
-        },
-        {
-          "label": "Бонус",
-          "value": "+20 к Осведомлённости"
-        }
+        {"label": "Дальность", "value": "50 м (стены до 50 см)"},
+        {"label": "Бонус", "value": "+20 к Осведомлённости"}
       ],
       "qualities": [],
-      "description": "Портативный сканер движения, радиации, биосигналов и химического состава.",
+      "description": "Портативный сканер движения, радиации, биосигналов и химического состава (CRB).",
       "artKey": "art_auspex"
     },
     {
@@ -1723,38 +1067,33 @@
       "subCategory": "Связь",
       "source": "CRB",
       "availability": "Средний",
-      "availabilityMod": 0,
+      "availabilityMod": 10,
       "weight": "–",
       "stats": [
-        {
-          "label": "Дальность",
-          "value": "1 км (зависит от погоды)"
-        }
+        {"label": "Дальность", "value": "1 км (зависит от погоды)"}
       ],
       "qualities": [
         "Скрытая в ухе"
       ],
-      "description": "Компактный вокс-передатчик для тактической связи внутри команды.",
+      "description": "Компактный вокс-передатчик для тактической связи внутри команды (CRB).",
       "artKey": "art_auspex"
     },
     {
       "id": "item_medikit",
       "nameRu": "Полевая аптечка (Медикит)",
-      "nameEn": "Medikit",
+      "nameEn": "Medikit / Advanced Medikit",
       "category": "Снаряжение",
       "subCategory": "Медицина",
       "source": "CRB",
-      "availability": "Средний",
-      "availabilityMod": 0,
+      "availability": "Обычный",
+      "availabilityMod": 20,
       "weight": "2 кг",
       "stats": [
-        {
-          "label": "Бонус",
-          "value": "+20 к Медицине (Медик-серво +30)"
-        }
+        {"label": "Обычная (CRB)", "value": "+10 к Медицине, 2 кг, Обычный (+20)"},
+        {"label": "Улучшенная (CRB)", "value": "+20 к Медицине, 5 кг, Редкий (−10)"}
       ],
       "qualities": [],
-      "description": "Набор синтекожи, стимуляторов, антисептиков и диагностических зондов.",
+      "description": "Набор синтекожи, стимуляторов, антисептиков и диагностических зондов (CRB). Улучшенный медикит (5 кг, Редкий −10) даёт +20 к Медицине и позволяет лечить без навыка на базовом уровне.",
       "artKey": "art_medikit"
     },
     {
@@ -1765,20 +1104,14 @@
       "subCategory": "Скрытность",
       "source": "CRB",
       "availability": "Редкий",
-      "availabilityMod": -20,
+      "availabilityMod": -10,
       "weight": "0.5 кг",
       "stats": [
-        {
-          "label": "Скрытность",
-          "value": "+20 к Маскировке"
-        },
-        {
-          "label": "В неподвижности",
-          "value": "−30 врагам к НС"
-        }
+        {"label": "Скрытность", "value": "+20 к Маскировке"},
+        {"label": "В неподвижности", "value": "+1 категория дальности для стрелков"}
       ],
       "qualities": [],
-      "description": "Реактивная ткань, подстраивающая цвет и текстуру под окружающую обстановку.",
+      "description": "Реактивная ткань, подстраивающаяся под окружение (CRB): +20 к Маскировке, а если владелец неподвижен, стрелки считают цель на 1 категорию дистанции дальше.",
       "artKey": "art_auspex"
     },
     {
@@ -1787,44 +1120,36 @@
       "nameEn": "Servo-Skull",
       "category": "Снаряжение",
       "subCategory": "Дрон",
-      "source": "ItS",
+      "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
-      "weight": "2 кг",
+      "availabilityMod": 0,
+      "weight": "–",
       "stats": [
-        {
-          "label": "Полёт",
-          "value": "6 м (антиграв)"
-        },
-        {
-          "label": "Роли",
-          "value": "Ауспекс / Вокс / Мед-дрон / Осветитель"
-        }
+        {"label": "Полёт", "value": "6 м (антиграв)"},
+        {"label": "Роли", "value": "Ауспекс / Вокс / Мед-дрон / Осветитель"}
       ],
       "qualities": [],
-      "description": "Антигравитационный дрон из черепа верного слуги Империума. Варианты: разведчик с ауспексом, медик, хранитель записей.",
+      "description": "Антигравитационный дрон из черепа верного слуги Империума (CRB). Самостоятельно левитирует за хозяином и не учитывается в переносимом весе.",
       "artKey": "art_servo_skull"
     },
     {
       "id": "item_psy_focus",
-      "nameRu": "Пси-фокус / Колода Таро Императора",
+      "nameRu": "Пси-фокус / Таро Императора",
       "nameEn": "Psy-Focus / Emperor's Tarot",
       "category": "Снаряжение",
       "subCategory": "Психическое",
-      "source": "NP",
-      "availability": "Дефицитный",
+      "source": "CRB",
+      "availability": "Редкий",
       "availabilityMod": -10,
       "weight": "0.5 кг",
       "stats": [
-        {
-          "label": "Бонус",
-          "value": "+10 к проверке Фокусировки (Focus Power)"
-        }
+        {"label": "Пси-фокус (CRB)", "value": "+10 к проверкам Фокусировки (Редкий −10)"},
+        {"label": "Таро (FC)", "value": "Гадания/Прорицание (Очень редкий −20)"}
       ],
       "qualities": [
         "Требует настройки владельцем"
       ],
-      "description": "Личный талисман, кристалл или колода Императорского Таро, помогающая астропату стабилизировать поток Варпа.",
+      "description": "Личный талисман или кристалл псайкера (+10 к Focus Power, CRB, Редкий −10). Колода Таро Императора (Faith & Coin, Очень редкий −20) — отдельный священный инструмент предсказаний.",
       "artKey": "art_relic_warp"
     },
     {
@@ -1835,18 +1160,15 @@
       "subCategory": "Навигация",
       "source": "NP",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "3 кг",
       "stats": [
-        {
-          "label": "Бонус",
-          "value": "+10..+20 к Навигации (Варп) на отмеченных маршрутах"
-        }
+        {"label": "Бонус", "value": "+10..+20 к Навигации (Варп) на отмеченных маршрутах"}
       ],
       "qualities": [
         "Бесценны для династии"
       ],
-      "description": "Реликвии Навис Нобилите, сокращающие время переходов и снижающие риск варп-штормов.",
+      "description": "Реликвии и астрографические архивы Навис Нобилите (NP), сокращающие время переходов и снижающие риск варп-штормов.",
       "artKey": "art_relic_warp"
     },
     {
@@ -1855,24 +1177,19 @@
       "nameEn": "Null Rod",
       "category": "Снаряжение",
       "subCategory": "Анти-Варп",
-      "source": "FC",
+      "source": "ItS",
       "availability": "Почти уникальный",
       "availabilityMod": -50,
-      "weight": "1 кг",
+      "weight": "3 кг",
       "stats": [
-        {
-          "label": "Радиус",
-          "value": "2d10 м"
-        },
-        {
-          "label": "Штраф псайкерам",
-          "value": "−30 к проверкам Психосил"
-        }
+        {"label": "Радиус", "value": "10 м"},
+        {"label": "Эффект", "value": "−30 к Психосилам в 10 м; +30 владельцу к сопротивлению"},
+        {"label": "Ближний бой", "value": "1d10+5 Э, БП 4, Силовое поле"}
       ],
       "qualities": [
-        "Ближний бой: 1d10+3 У, БП 0"
+        "Силовое поле (Power Field)"
       ],
-      "description": "Археотех-стержень, подавляющий присутствие Варпа и защищающий носителя от прямых ментальных атак.",
+      "description": "Археотех-стержень из Into the Storm (3 кг), подавляющий Варп в радиусе 10 м (−30 к проверкам Фокусировки) и дающий носителю +30 к сопротивлению направленным на него психосилам.",
       "artKey": "art_relic_warp"
     },
     {
@@ -1881,28 +1198,19 @@
       "nameEn": "Stimm / Frenzon / Spur",
       "category": "Снаряжение",
       "subCategory": "Препараты",
-      "source": "HA",
+      "source": "CRB",
       "availability": "Средний",
-      "availabilityMod": 0,
+      "availabilityMod": 10,
       "weight": "–",
       "stats": [
-        {
-          "label": "Стим (Stimm)",
-          "value": "Игнор боли/Усталости 3d10 раундов, затем −20 СВ/БВ"
-        },
-        {
-          "label": "Френзон (Frenzon)",
-          "value": "Бешенство (+10 НР/С, иммун к Страху) на 1d10 мин"
-        },
-        {
-          "label": "Шпора (Spur)",
-          "value": "+10 Ловкость/Восприятие, +10 инициатива"
-        }
+        {"label": "Стим (CRB)", "value": "3d10 раундов игнор боли/Усталости; откат −20 С/Вын/Ловк на 1 ч"},
+        {"label": "Френзон (CRB)", "value": "Бешенство (+10 НР/С, иммун к Страху) на 1d10 мин"},
+        {"label": "Шпора (ItS)", "value": "2d10 мин иммун к Оглушению/Усталости; откат −20 Вын/Ловк + 1 Уст."}
       ],
       "qualities": [
-        "Риск зависимости и побочных эффектов"
+        "Риск зависимости и передозировки"
       ],
-      "description": "Боевые коктейли чёрного рынка и аптечек, дающие взрывное преимущество ценой отката.",
+      "description": "Боевые коктейли аптечек и чёрного рынка (CRB / ItS), дающие кратковременное преимущество ценой тяжёлого отката после окончания действия.",
       "artKey": "art_drug_stimm"
     },
     {
@@ -1913,16 +1221,13 @@
       "subCategory": "Прицел",
       "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "+0.5 кг",
       "stats": [
-        {
-          "label": "Бонус",
-          "value": "+10 к НС на одиночных выстрелах"
-        }
+        {"label": "Бонус", "value": "+10 к НС на одиночных выстрелах"}
       ],
       "qualities": [],
-      "description": "Проецирует видимую красную точку, упрощая быструю наводку.",
+      "description": "Проецирует видимую красную точку, упрощая быструю наводку (CRB, Дефицитный 0).",
       "artKey": "art_upgrade_optic"
     },
     {
@@ -1933,16 +1238,13 @@
       "subCategory": "Прицел",
       "source": "CRB",
       "availability": "Средний",
-      "availabilityMod": 0,
+      "availabilityMod": 10,
       "weight": "+1 кг",
       "stats": [
-        {
-          "label": "Эффект",
-          "value": "Игнорирует штрафы за дальнюю/экстрем. дистанцию при Полном прицеливании"
-        }
+        {"label": "Эффект", "value": "Игнорирует штрафы за дальнюю/экстрем. дистанцию при Полном прицеливании"}
       ],
       "qualities": [],
-      "description": "Необходим для снайперской стрельбы на больших дистанциях.",
+      "description": "Необходим для снайперской стрельбы на больших дистанциях (CRB, Средний +10).",
       "artKey": "art_upgrade_optic"
     },
     {
@@ -1952,19 +1254,16 @@
       "category": "Апгрейды",
       "subCategory": "Ствол",
       "source": "CRB",
-      "availability": "Обычный",
-      "availabilityMod": 10,
+      "availability": "Обильный",
+      "availabilityMod": 30,
       "weight": "+0.5 кг",
       "stats": [
-        {
-          "label": "Эффект",
-          "value": "−20 к проверкам Осведомлённости на слух, вдвое меньше слышимость"
-        }
+        {"label": "Эффект", "value": "−20 к проверкам Осведомлённости на слух, вдвое меньше слышимость"}
       ],
       "qualities": [
-        "Только для твёрдотельного оружия (не болтеры)"
+        "СП-пистолеты/автоганы, Длинный лазган, Игольное (Errata)"
       ],
-      "description": "Снижает вспышку и звук выстрела при скрытых операциях.",
+      "description": "Снижает звук и вспышку выстрела при скрытых операциях (CRB + Errata v1.4, Обильный +30).",
       "artKey": "art_upgrade_optic"
     },
     {
@@ -1974,19 +1273,16 @@
       "category": "Апгрейды",
       "subCategory": "Магазин",
       "source": "CRB",
-      "availability": "Редкий",
-      "availabilityMod": -20,
+      "availability": "Дефицитный",
+      "availabilityMod": 0,
       "weight": "+1 кг",
       "stats": [
-        {
-          "label": "Эффект",
-          "value": "До 3 разных магазинов; переключение Свободным действием"
-        }
+        {"label": "Эффект", "value": "До 3 типов патронов в одном магазине; смена Свободным действием"}
       ],
       "qualities": [
-        "Болтеры, дробовики, автоматы"
+        "Пистолет / Базовое СП или Болтерное"
       ],
-      "description": "Позволяет мгновенно переключаться между обычными, бронебойными и спец-боеприпасами.",
+      "description": "Позволяет зарядить до 3 видов боеприпасов в один многосекционный магазин и мгновенно переключаться между ними (CRB, Дефицитный 0).",
       "artKey": "art_upgrade_optic"
     },
     {
@@ -1995,21 +1291,18 @@
       "nameEn": "Exterminator Cartridge",
       "category": "Апгрейды",
       "subCategory": "Подствольник",
-      "source": "ItS",
-      "availability": "Средний",
-      "availabilityMod": 0,
+      "source": "CRB",
+      "availability": "Обычный",
+      "availabilityMod": 20,
       "weight": "+1 кг",
       "stats": [
-        {
-          "label": "Выстрел",
-          "value": "Одноразовый Огнемёт (1d10+4 Э, БП 2, Дальн. 10 м)"
-        }
+        {"label": "Выстрел", "value": "Одноразовый Огнемёт (1d10+4 Э, БП 2, Дальн. 10 м)"}
       ],
       "qualities": [
         "Огнемётное (Flame)",
         "Одноразовый"
       ],
-      "description": "Компактный однозарядный прометиевый модуль, крепящийся под любое базовое или двуручное оружие.",
+      "description": "Компактный однозарядный прометиевый модуль, крепящийся под любой Пистолет или Базовое оружие, кроме метательного (CRB, Обычный +20).",
       "artKey": "art_upgrade_optic"
     },
     {
@@ -2018,50 +1311,37 @@
       "nameEn": "Backpack Ammo Supply",
       "category": "Апгрейды",
       "subCategory": "Питание",
-      "source": "ItS",
+      "source": "CRB",
       "availability": "Дефицитный",
-      "availabilityMod": -10,
+      "availabilityMod": 0,
       "weight": "+15 кг",
       "stats": [
-        {
-          "label": "Эффект",
-          "value": "Заменяет магазин единой лентой/батареей (до 200 выстрелов)"
-        }
+        {"label": "Ёмкость (Errata)", "value": "80 (Плазма/Мельта/Хеллган) • 300 (Лаз) • 200 (СП/Болт)"}
       ],
       "qualities": [
-        "Для базового и тяжёлого оружия"
+        "Тяжёлое: только Тяж. стаббер, Тяж. болтер, Тяж. огнемёт"
       ],
-      "description": "Избавляет стрелка от необходимости перезаряжать тяжёлый болтер или огнемёт посреди боя.",
+      "description": "Заменяет магазин единой лентой или ранцевым энергоблоком (CRB + Errata v1.4). Избавляет стрелка от частых перезарядок посреди боя.",
       "artKey": "art_upgrade_optic"
     },
     {
       "id": "item_upg_hellfire_bolts",
-      "nameRu": "Спецболты: Адский огонь / Металл-шторм / Кракен",
-      "nameEn": "Special Bolt Rounds (Hellfire / Kraken / Metal Storm)",
+      "nameRu": "Спецболты: Адский огонь / Кракен",
+      "nameEn": "Special Bolt Rounds (Hellfire / Kraken)",
       "category": "Апгрейды",
       "subCategory": "Боеприпасы",
-      "source": "HA",
-      "availability": "Очень редкий",
+      "source": "FC",
+      "availability": "Крайне редкий",
       "availabilityMod": -30,
       "weight": "–",
       "stats": [
-        {
-          "label": "Адский огонь",
-          "value": "Заменяет Разрывающее на Токсичное (+2 урон биоцелям)"
-        },
-        {
-          "label": "Кракен",
-          "value": "+50% дальности, +4 к БП (итого БП 8)"
-        },
-        {
-          "label": "Металл-шторм",
-          "value": "−2 к урону и БП, добавляет Взрыв (2)"
-        }
+        {"label": "Адский огонь", "value": "+Токсичное (проверка Вын −30), −2 БП (сохраняет Разрывающее)"},
+        {"label": "Кракен", "value": "+4 к БП, −1 к урону (стандартная дальность)"}
       ],
       "qualities": [
         "Один магазин на покупку"
       ],
-      "description": "Элитные боеприпасы для болтеров, добываемые через связи в Адептус Механикус или на чёрном рынке.",
+      "description": "Элитные боеприпасы для болтеров (Faith & Coin, Крайне редкий −30): мутагенные болты Адского огня и бронебойные адамантиевые болты Кракен.",
       "artKey": "art_upgrade_optic"
     },
     {
@@ -2071,37 +1351,22 @@
       "category": "Транспорт",
       "subCategory": "Орбитальный шаттл",
       "source": "ItS",
-      "availability": "Редкий",
-      "availabilityMod": -20,
+      "availability": "Дефицитный",
+      "availabilityMod": 0,
       "weight": "Транспорт",
       "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "20 / 18 / 16"
-        },
-        {
-          "label": "Структура",
-          "value": "30"
-        },
-        {
-          "label": "Скорость",
-          "value": "12 м / 900 км/ч (орбита)"
-        },
-        {
-          "label": "Манёвренность",
-          "value": "+5"
-        },
-        {
-          "label": "Экипаж / Пассажиры",
-          "value": "1 / 12 (или груз)"
-        }
+        {"label": "Броня (Нос/Борт/Корма)", "value": "24 / 22 / 22"},
+        {"label": "Структура", "value": "30"},
+        {"label": "Скорость", "value": "20 м (10 AU) / 1600 км/ч (5 VU)"},
+        {"label": "Манёвренность", "value": "−15"},
+        {"label": "Экипаж / Пассажиры", "value": "1 / 12 (или груз)"}
       ],
       "qualities": [
         "Орбитальный",
         "Герметичный",
         "Без штатного оружия"
       ],
-      "description": "Надёжная грузовая «рабочая лошадка» имперских кораблей для переброски экипажа и грузов на планеты.",
+      "description": "Надёжная грузовая «рабочая лошадка» имперских кораблей для переброски экипажа и грузов с орбиты на планеты (Into the Storm, Дефицитный 0).",
       "artKey": "art_shuttle_craft"
     },
     {
@@ -2112,39 +1377,21 @@
       "subCategory": "Орбитальный шаттл",
       "source": "ItS",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "Транспорт",
       "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "25 / 22 / 18"
-        },
-        {
-          "label": "Структура",
-          "value": "35"
-        },
-        {
-          "label": "Скорость",
-          "value": "16 м / 1600 км/ч (орбита)"
-        },
-        {
-          "label": "Манёвренность",
-          "value": "+10"
-        },
-        {
-          "label": "Вооружение",
-          "value": "Тяжёлый болтер или автопушка в носу"
-        },
-        {
-          "label": "Экипаж / Пассажиры",
-          "value": "2 / 7 (VIP-салон)"
-        }
+        {"label": "Броня (Нос/Борт/Корма)", "value": "21 / 21 / 20"},
+        {"label": "Структура", "value": "25"},
+        {"label": "Скорость", "value": "24 м (12 AU) / 2200 км/ч (7 VU)"},
+        {"label": "Манёвренность", "value": "+10"},
+        {"label": "Вооружение", "value": "1 носовая автопушка (или VIP без оружия)"},
+        {"label": "Экипаж / Пассажиры", "value": "1 / до 12"}
       ],
       "qualities": [
         "Орбитальный",
-        "Роскошная отделка"
+        "Скоростной челнок"
       ],
-      "description": "Престижный имперский челнок Вольных Торговцев и высших сановников.",
+      "description": "Престижный скоростной имперский челнок Вольных Торговцев и высших сановников (Into the Storm).",
       "artKey": "art_shuttle_craft"
     },
     {
@@ -2155,83 +1402,72 @@
       "subCategory": "Штурмовой челнок",
       "source": "ItS",
       "availability": "Крайне редкий",
-      "availabilityMod": -40,
+      "availabilityMod": -30,
       "weight": "Транспорт",
       "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "32 / 28 / 24"
-        },
-        {
-          "label": "Структура",
-          "value": "50"
-        },
-        {
-          "label": "Скорость",
-          "value": "14 м / 1400 км/ч (орбита)"
-        },
-        {
-          "label": "Манёвренность",
-          "value": "+0"
-        },
-        {
-          "label": "Вооружение",
-          "value": "Спаренные тяж. болтеры + 2 лазпушки / ракеты"
-        },
-        {
-          "label": "Экипаж / Пассажиры",
-          "value": "2–3 / 24 десантника"
-        }
+        {"label": "Броня (Нос/Борт/Корма)", "value": "40 / 35 / 30"},
+        {"label": "Структура", "value": "45"},
+        {"label": "Скорость", "value": "25 м (14 AU) / 2000 км/ч (5 VU)"},
+        {"label": "Манёвренность", "value": "+0"},
+        {"label": "Вооружение", "value": "2 длинноств. автопушки + 2 спаренных тяж. болтера"},
+        {"label": "Экипаж / Пассажиры", "value": "3 / 12 (каюты на 6)"}
       ],
       "qualities": [
         "Орбитальный",
         "Пустотная автономность",
-        "Десантная рампа"
+        "Массивный (Massive)"
       ],
-      "description": "Тяжеловооружённый личный катер Вольного Торговца — летающая крепость для высадки на враждебные миры.",
+      "description": "Тяжеловооружённый личный катер Вольного Торговца — бронированная летающая крепость для высадки на враждебные миры (Into the Storm).",
       "artKey": "art_shuttle_craft"
     },
     {
-      "id": "item_veh_valkyrie",
-      "nameRu": "Штурмовой транспорт «Валькирия»",
-      "nameEn": "Valkyrie Assault Carrier",
+      "id": "item_veh_fury",
+      "nameRu": "Перехватчик «Фурия» (Каликсидский)",
+      "nameEn": "Calixis-Pattern Fury Interceptor",
       "category": "Транспорт",
-      "subCategory": "Атмосферный вертолёт/СВВП",
+      "subCategory": "Пустотный истребитель",
       "source": "ItS",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
+      "availabilityMod": -20,
       "weight": "Транспорт",
       "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "28 / 24 / 18"
-        },
-        {
-          "label": "Структура",
-          "value": "40"
-        },
-        {
-          "label": "Скорость",
-          "value": "20 м / 1100 км/ч"
-        },
-        {
-          "label": "Манёвренность",
-          "value": "+10"
-        },
-        {
-          "label": "Вооружение",
-          "value": "Мультилазер + 2 ракетных блока + 2 борт. тяж. болтера"
-        },
-        {
-          "label": "Экипаж / Пассажиры",
-          "value": "2+2 стрелка / 12"
-        }
+        {"label": "Броня (Нос/Борт/Корма)", "value": "36 / 36 / 30"},
+        {"label": "Структура", "value": "35"},
+        {"label": "Скорость", "value": "30 м (20 AU) / 2500 км/ч (10 VU)"},
+        {"label": "Манёвренность", "value": "+5"},
+        {"label": "Вооружение", "value": "2 спаренные лазпушки + 2 спаренные автопушки"},
+        {"label": "Экипаж", "value": "3 (пилот, навигатор, стрелок)"}
       ],
       "qualities": [
-        "СВВП (Hover)",
-        "Только атмосфера"
+        "Орбитальный / Пустотный",
+        "Массивный (Massive)"
       ],
-      "description": "Быстроходная машина огневой поддержки и воздушного десанта.",
+      "description": "Тяжёлый пустотный перехватчик Имперского Флота (Into the Storm, стр. 181), способный вести воздушный и космический бой на сверхвысоких скоростях.",
+      "artKey": "art_shuttle_craft"
+    },
+    {
+      "id": "item_veh_halo_barge",
+      "nameRu": "Гало-баржа (Тяжёлый грузовик)",
+      "nameEn": "Halo Barge",
+      "category": "Транспорт",
+      "subCategory": "Орбитальный шаттл",
+      "source": "ItS",
+      "availability": "Редкий",
+      "availabilityMod": -10,
+      "weight": "Транспорт",
+      "stats": [
+        {"label": "Броня (Нос/Борт/Корма)", "value": "28 / 24 / 24"},
+        {"label": "Структура", "value": "40"},
+        {"label": "Скорость", "value": "20 м (9 AU) / 1400 км/ч (4 VU)"},
+        {"label": "Манёвренность", "value": "−20"},
+        {"label": "Экипаж / Груз", "value": "2 / до 40 пассажиров или тяжёлая техника"}
+      ],
+      "qualities": [
+        "Орбитальный",
+        "Массивный (Massive)",
+        "Тяжёлый грузовой отсек"
+      ],
+      "description": "Огромная орбитальная транспортная баржа (Into the Storm, стр. 183), способная доставлять на поверхность целые роты пехоты и бронетехнику.",
       "artKey": "art_shuttle_craft"
     },
     {
@@ -2242,79 +1478,22 @@
       "subCategory": "Бронетехника",
       "source": "ItS",
       "availability": "Очень редкий",
-      "availabilityMod": -30,
-      "weight": "Транспорт",
-      "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "30 / 30 / 24"
-        },
-        {
-          "label": "Структура",
-          "value": "45"
-        },
-        {
-          "label": "Скорость",
-          "value": "14 м / 70 км/ч"
-        },
-        {
-          "label": "Манёвренность",
-          "value": "+0"
-        },
-        {
-          "label": "Вооружение",
-          "value": "Шторм-болтер на турели"
-        },
-        {
-          "label": "Экипаж / Пассажиры",
-          "value": "1 / 10"
-        }
-      ],
-      "qualities": [
-        "Гусеничный",
-        "Самовосстановление (ремонт в поле)",
-        "Герметичный"
-      ],
-      "description": "Легендарный надёжный вездеходный бронетранспортёр на всеядном двигателе.",
-      "artKey": "art_armoured_vehicle"
-    },
-    {
-      "id": "item_veh_chimera",
-      "nameRu": "БМП «Химера»",
-      "nameEn": "Chimera Armoured Transport",
-      "category": "Транспорт",
-      "subCategory": "Бронетехника",
-      "source": "ItS",
-      "availability": "Редкий",
       "availabilityMod": -20,
       "weight": "Транспорт",
       "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "32 / 26 / 20"
-        },
-        {
-          "label": "Структура",
-          "value": "40"
-        },
-        {
-          "label": "Скорость",
-          "value": "14 м / 70 км/ч"
-        },
-        {
-          "label": "Вооружение",
-          "value": "Мультилазер в башне + тяж. болтер в корпусе + 6 бойниц"
-        },
-        {
-          "label": "Экипаж / Пассажиры",
-          "value": "2 / 12"
-        }
+        {"label": "Броня (Нос/Борт/Корма)", "value": "30 / 30 / 24"},
+        {"label": "Структура", "value": "35"},
+        {"label": "Скорость", "value": "15 м / 70 км/ч"},
+        {"label": "Манёвренность", "value": "+0"},
+        {"label": "Вооружение", "value": "Шторм-болтер на турели"},
+        {"label": "Экипаж / Пассажиры", "value": "2 / 10"}
       ],
       "qualities": [
-        "Амфибия",
-        "Гусеничный"
+        "Герметичный (Enclosed)",
+        "Надёжный (Rugged)",
+        "Гусеничный (Tracked)"
       ],
-      "description": "Основная боевая машина пехоты, способная форсировать водные преграды и поддерживать десант огнём.",
+      "description": "Легендарный вездеходный бронетранспортёр на всеядном двигателе (Into the Storm): герметичен, неприхотлив и надёжен в любых планетарных условиях.",
       "artKey": "art_armoured_vehicle"
     },
     {
@@ -2325,38 +1504,20 @@
       "subCategory": "Шагоход",
       "source": "ItS",
       "availability": "Редкий",
-      "availabilityMod": -20,
+      "availabilityMod": -10,
       "weight": "Транспорт",
       "stats": [
-        {
-          "label": "Броня (Нос/Борт/Корма)",
-          "value": "22 / 18 / 14"
-        },
-        {
-          "label": "Структура",
-          "value": "25"
-        },
-        {
-          "label": "Скорость",
-          "value": "12 м / 45 км/ч"
-        },
-        {
-          "label": "Манёвренность",
-          "value": "+10"
-        },
-        {
-          "label": "Вооружение",
-          "value": "Мультилазер / Автопушка / Огнемёт / Лазпушка"
-        },
-        {
-          "label": "Экипаж",
-          "value": "1 пилот"
-        }
+        {"label": "Броня (Нос/Борт/Корма)", "value": "20 / 20 / 20"},
+        {"label": "Структура", "value": "16"},
+        {"label": "Скорость", "value": "8 м / 45 км/ч"},
+        {"label": "Манёвренность", "value": "+10"},
+        {"label": "Вооружение", "value": "Мультилазер / Автопушка / Тяж. огнемёт / Лазпушка"},
+        {"label": "Экипаж", "value": "1 пилот"}
       ],
       "qualities": [
-        "Шагоход (игнор пересечённой местности)"
+        "Шагоход (Walker)"
       ],
-      "description": "Двуногий разведывательный шагоход, идеально подходящий для джунглей, руин и диких миров Простора.",
+      "description": "Двуногий разведывательный шагоход (Into the Storm), идеально подходящий для джунглей, руин и диких миров Простора.",
       "artKey": "art_walker"
     }
   ]

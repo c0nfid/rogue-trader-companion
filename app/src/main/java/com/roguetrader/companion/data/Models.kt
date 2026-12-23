@@ -3,7 +3,7 @@ package com.roguetrader.companion.data
 object SourceBooks {
     const val ALL = "Все"
 
-    val codes = listOf("CRB", "ItS", "BFK", "NP", "HA", "FC", "SoI")
+    val codes = listOf("CRB", "ItS", "BFK", "NP", "HA", "FC", "SoI", "SR")
 
     fun compactCode(code: String): String = code
 
@@ -15,6 +15,7 @@ object SourceBooks {
         "HA" -> "Hostile Acquisitions"
         "FC" -> "Faith & Coin"
         "SoI" -> "Stars of Inequity"
+        "SR" -> "Soul Reaver"
         else -> code
     }
 }
@@ -219,8 +220,12 @@ data class ShipHull(
     val turretRating: Int,
     val space: Int,
     val weaponCapacity: WeaponCapacity,
-    val description: String
-)
+    val description: String,
+    val builtInPowerDelta: Int = 0
+) {
+    val isCapitalClass: Boolean
+        get() = hullClass in setOf("Лёгкий крейсер", "Крейсер", "Линейный крейсер", "Гранд-крейсер")
+}
 
 data class ShipModifiers(
     val speed: Int = 0,
@@ -256,8 +261,25 @@ data class ShipComponent(
     val spCost: Int,
     val modifiers: ShipModifiers,
     val weaponStats: ShipWeaponStats?,
-    val description: String
-)
+    val description: String,
+    val capitalPower: Int? = null,
+    val capitalSpace: Int? = null,
+    val uniqueOnShip: Boolean = false,
+    val allowedHullIds: List<String> = emptyList()
+) {
+    fun effectivePower(hull: ShipHull): Int =
+        if (hull.isCapitalClass) (capitalPower ?: power) else power
+
+    fun effectiveSpace(hull: ShipHull): Int =
+        if (hull.isCapitalClass) (capitalSpace ?: space) else space
+
+    fun isCompatibleWith(hull: ShipHull): Boolean =
+        hull.hullClass in allowedClasses || hull.id in allowedHullIds
+
+    fun hasCapitalScaling(): Boolean =
+        (capitalPower != null && capitalPower != power) ||
+            (capitalSpace != null && capitalSpace != space)
+}
 
 data class MachineSpirit(
     val id: String,

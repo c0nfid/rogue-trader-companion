@@ -745,7 +745,7 @@ private fun ShipWorkspaceWithSideMenu(
 
                     ShipDrawerSection.CATALOG -> CatalogTabContent(
                         compendium = compendium,
-                        activeHullClass = stats.hull.hullClass,
+                        activeHull = stats.hull,
                         bookmarks = bookmarks,
                         query = catalogQuery,
                         onQueryChange = onCatalogQueryChange,
@@ -818,7 +818,7 @@ private fun BridgeTabContent(
                             StatPair("Скорость", "${stats.speed} VU"),
                             StatPair("Манёвр.", ShipEngine.formatSigned(stats.manoeuvrability)),
                             StatPair("Обнаруж.", ShipEngine.formatSigned(stats.detection)),
-                            StatPair("Броня", "${stats.armour}"),
+                            StatPair("Броня", if (stats.foreArmourBonus > 0) "${stats.armour} (Нос ${stats.armour + stats.foreArmourBonus})" else "${stats.armour}"),
                             StatPair("ПВО", "${stats.turretRating}"),
                             StatPair("Экипаж", "${ship.crewRating}")
                         ),
@@ -1002,8 +1002,10 @@ private fun BridgeTabContent(
                                                 TagPill(ShipSlotNames.weaponSlotRu(installed.slot), rtColors.crimson)
                                             }
                                             comp.weaponStats?.let { ws ->
+                                                val critTxt = if (ws.critRating > 0) "Крит ${ws.critRating}" else "Крит: Особый"
+                                                val rangeTxt = if (ws.range > 0) "${ws.range} VU" else "МКА"
                                                 Text(
-                                                    text = "Сила ${ws.strength} • ${ws.damage} • Крит ${ws.critRating} • ${ws.range} VU",
+                                                    text = "Сила ${ws.strength} • ${ws.damage} • $critTxt • $rangeTxt",
                                                     style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
                                                     color = rtColors.gold
                                                 )
@@ -1061,8 +1063,8 @@ private fun BridgeTabContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Критические попадания корабля (1d10)", style = MaterialTheme.typography.titleMedium, color = rtColors.crimson)
-                            Text("Справочная таблица повреждений узлов", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Критические попадания (Табл. 8-12)", style = MaterialTheme.typography.titleMedium, color = rtColors.crimson)
+                            Text("Обычный крит: 1d5 • Crippled (0 HI): 1–10+", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = rtColors.crimson, modifier = Modifier.rotate(chevRot))
                     }
@@ -1209,11 +1211,11 @@ private fun HullIdentitySection(
                         onSelect = { viewModel.setCrewRating(it.toInt()) },
                         labelTransform = { r ->
                             when (r) {
-                                "20" -> "20 Некомп."
-                                "30" -> "30 Компет."
-                                "40" -> "40 Опытн."
-                                "50" -> "50 Ветер."
-                                else -> "60 Элита"
+                                "20" -> "20 Некомп. (−5 SP)"
+                                "30" -> "30 Компет. (0 SP)"
+                                "40" -> "40 Опытн. (+5 SP)"
+                                "50" -> "50 Ветер. (+15 SP)"
+                                else -> "60 Элита (+25 SP)"
                             }
                         }
                     )
@@ -1356,8 +1358,10 @@ private fun EssentialsSection(
                             overflow = TextOverflow.Ellipsis
                         )
                         if (comp != null) {
-                            val pwr = if (comp.power >= 0) "+${comp.power} Эн." else "${comp.power} Эн."
-                            Text("$pwr • ${comp.space} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = if (comp.power >= 0) rtColors.emerald else MaterialTheme.colorScheme.onSurfaceVariant)
+                            val effPwr = comp.effectivePower(stats.hull)
+                            val effSp = comp.effectiveSpace(stats.hull)
+                            val pwr = if (effPwr >= 0) "+$effPwr Эн." else "$effPwr Эн."
+                            Text("$pwr • $effSp Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = if (effPwr >= 0) rtColors.emerald else MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     Text("Изм.", style = MaterialTheme.typography.labelMedium, color = rtColors.voidBlue)
@@ -1367,10 +1371,10 @@ private fun EssentialsSection(
     }
 
     pickingEssentialSlot?.let { slot ->
-        val options = compendium.components.filter { it.category == "Обязательный" && it.slotType == slot && stats.hull.hullClass in it.allowedClasses }
+        val options = compendium.components.filter { it.category == "Обязательный" && it.slotType == slot && it.isCompatibleWith(stats.hull) }
         SimplePickerSheet("Модуль: $slot", { pickingEssentialSlot = null }) {
             options.forEach { comp ->
-                ComponentPickerCard(comp, ship.essentialIds[slot] == comp.id) {
+                ComponentPickerCard(comp, stats.hull, ship.essentialIds[slot] == comp.id) {
                     viewModel.setEssentialComponent(slot, comp.id)
                     pickingEssentialSlot = null
                 }
@@ -1433,7 +1437,7 @@ private fun WeaponsSection(
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(comp.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             Text(
-                                                "${comp.power} Эн. • ${comp.space} М. • ${comp.spCost} SP" + (comp.weaponStats?.let { " • С:${it.strength} ${it.damage}" } ?: ""),
+                                                "${comp.effectivePower(stats.hull)} Эн. • ${comp.effectiveSpace(stats.hull)} М. • ${comp.spCost} SP" + (comp.weaponStats?.let { " • С:${it.strength} ${it.damage}" } ?: ""),
                                                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
                                                 color = rtColors.gold
                                             )
@@ -1452,11 +1456,11 @@ private fun WeaponsSection(
     }
 
     pickingWeaponSlot?.let { slot ->
-        val options = compendium.components.filter { it.category == "Вооружение" && stats.hull.hullClass in it.allowedClasses && slot in it.allowedWeaponSlots }
+        val options = compendium.components.filter { it.category == "Вооружение" && it.isCompatibleWith(stats.hull) && slot in it.allowedWeaponSlots }
         SimplePickerSheet("Орудие: ${ShipSlotNames.weaponSlotRu(slot)}", { pickingWeaponSlot = null }) {
             if (options.isEmpty()) Text("Нет подходящих орудий для этого класса и слота.")
             else options.forEach { comp ->
-                ComponentPickerCard(comp, false) {
+                ComponentPickerCard(comp, stats.hull, false) {
                     viewModel.addWeapon(slot, comp.id)
                     pickingWeaponSlot = null
                 }
@@ -1513,7 +1517,7 @@ private fun SupplementalsSection(
                                     SourceBadge(comp.source)
                                     Text(comp.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                Text("${comp.power} Эн. • ${comp.space} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = rtColors.gold)
+                                Text("${comp.effectivePower(stats.hull)} Эн. • ${comp.effectiveSpace(stats.hull)} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = rtColors.gold)
                                 Text(comp.description, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             IconButton(onClick = { viewModel.toggleSupplemental(comp.id) }, modifier = Modifier.size(34.dp)) {
@@ -1527,10 +1531,10 @@ private fun SupplementalsSection(
     }
 
     if (showSupplementalPicker) {
-        val options = compendium.components.filter { it.category == "Дополнительный" && stats.hull.hullClass in it.allowedClasses }
+        val options = compendium.components.filter { it.category == "Дополнительный" && it.isCompatibleWith(stats.hull) }
         SimplePickerSheet("Дополнительные модули", { showSupplementalPicker = false }) {
             options.forEach { comp ->
-                ComponentPickerCard(comp, comp.id in ship.supplementalIds) {
+                ComponentPickerCard(comp, stats.hull, comp.id in ship.supplementalIds) {
                     viewModel.toggleSupplemental(comp.id)
                     showSupplementalPicker = false
                 }
@@ -1634,10 +1638,13 @@ private fun SimplePickerSheet(
 @Composable
 private fun ComponentPickerCard(
     comp: ShipComponent,
+    hull: ShipHull,
     isHighlighted: Boolean,
     onClick: () -> Unit
 ) {
     val rtColors = LocalRtColors.current
+    val effPwr = comp.effectivePower(hull)
+    val effSp = comp.effectiveSpace(hull)
     ImperialCard(onClick = onClick, accentBorder = if (isHighlighted) rtColors.gold else null) {
         Row(modifier = Modifier.padding(11.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
             ArtworkTile(resId = ArtRegistry.drawableForShipComponent(comp.category, comp.slotType), accent = rtColors.voidBlue, size = 40.dp)
@@ -1646,11 +1653,16 @@ private fun ComponentPickerCard(
                     SourceBadge(comp.source)
                     Text(comp.nameRu, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                val pwr = if (comp.power >= 0) "+${comp.power} Эн." else "${comp.power} Эн."
+                val pwr = if (effPwr >= 0) "+$effPwr Эн." else "$effPwr Эн."
+                val wpnSummary = comp.weaponStats?.let { ws ->
+                    val critStr = if (ws.critRating > 0) "Крит ${ws.critRating}" else "Особый"
+                    val rngStr = if (ws.range > 0) "${ws.range} VU" else "МКА"
+                    " • С:${ws.strength}, ${ws.damage}, $critStr, $rngStr"
+                } ?: ""
                 Text(
-                    "$pwr • ${comp.space} Места • ${comp.spCost} SP" + (comp.weaponStats?.let { " • С:${it.strength}, ${it.damage}, Крит ${it.critRating}, ${it.range} VU" } ?: ""),
+                    "$pwr • $effSp Места • ${comp.spCost} SP$wpnSummary",
                     style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                    color = if (comp.power >= 0) rtColors.emerald else rtColors.gold
+                    color = if (effPwr >= 0) rtColors.emerald else rtColors.gold
                 )
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(comp.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1662,7 +1674,7 @@ private fun ComponentPickerCard(
 @Composable
 private fun CatalogTabContent(
     compendium: CompendiumData,
-    activeHullClass: String,
+    activeHull: ShipHull,
     bookmarks: Set<String>,
     query: String,
     onQueryChange: (String) -> Unit,
@@ -1777,7 +1789,7 @@ private fun CatalogTabContent(
                 item { EmptySearchPlaceholder() }
             } else {
                 items(filteredComps, key = { it.id }) { comp ->
-                    val compatible = activeHullClass in comp.allowedClasses
+                    val compatible = comp.isCompatibleWith(activeHull)
                     val accent = when (comp.category) {
                         "Вооружение" -> rtColors.crimson
                         "Обязательный" -> rtColors.gold
@@ -1797,13 +1809,22 @@ private fun CatalogTabContent(
                                 onToggleBookmark = { onToggleBookmark(comp.id) }
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            val pwrStr = if (comp.power >= 0) "+${comp.power}" else "${comp.power}"
+                            val pwrBase = if (comp.power >= 0) "+${comp.power}" else "${comp.power}"
+                            val pwrStr = if (comp.capitalPower != null && comp.capitalPower != comp.power) {
+                                val pwrCap = if (comp.capitalPower >= 0) "+${comp.capitalPower}" else "${comp.capitalPower}"
+                                "$pwrBase / $pwrCap (крейс.)"
+                            } else pwrBase
+                            val spStr = if (comp.capitalSpace != null && comp.capitalSpace != comp.space) {
+                                "${comp.space} / ${comp.capitalSpace} (крейс.)"
+                            } else "${comp.space}"
                             val gridStats = buildList {
                                 add(StatPair("Энергия", pwrStr))
-                                add(StatPair("Место", "${comp.space}"))
+                                add(StatPair("Место", spStr))
                                 comp.weaponStats?.let { ws ->
                                     add(StatPair("Сила / Урон", "${ws.strength} / ${ws.damage}"))
-                                    add(StatPair("Крит / Дальн.", "${ws.critRating} / ${ws.range} VU"))
+                                    val critTxt = if (ws.critRating > 0) "${ws.critRating}" else "Особый"
+                                    val rngTxt = if (ws.range > 0) "${ws.range} VU" else "МКА"
+                                    add(StatPair("Крит / Дальн.", "$critTxt / $rngTxt"))
                                 }
                             }
                             AlignedStatGrid(stats = gridStats, columns = 2)
@@ -1811,7 +1832,7 @@ private fun CatalogTabContent(
                             Text(comp.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(modifier = Modifier.height(8.dp))
                             FilledTonalButton(onClick = { onInstallComponent(comp) }, enabled = compatible) {
-                                Text(if (compatible) "Установить на активный корабль" else "Несовместимо ($activeHullClass)")
+                                Text(if (compatible) "Установить на активный корабль" else "Несовместимо (${activeHull.hullClass})")
                             }
                         }
                     }

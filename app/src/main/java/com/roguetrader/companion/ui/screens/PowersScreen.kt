@@ -296,18 +296,18 @@ private fun PowerCard(
 private fun PsyCastCalculatorView() {
     val rtColors = LocalRtColors.current
     var basePr by remember { mutableIntStateOf(3) }
-    var willpower by remember { mutableIntStateOf(40) }
+    var focusStat by remember { mutableIntStateOf(40) }
     var sustained by remember { mutableIntStateOf(0) }
     var mode by remember { mutableStateOf(PsyCastMode.UNFETTERED) }
-    var pushBonus by remember { mutableIntStateOf(3) }
+    var isRenegade by remember { mutableStateOf(false) }
     var testMod by remember { mutableIntStateOf(0) }
 
     val result = ReferenceCalculators.calculatePsyCast(
         basePsyRating = basePr,
-        willpower = willpower,
+        focusStat = focusStat,
         sustainedCount = sustained,
         mode = mode,
-        pushBonus = pushBonus,
+        pushBonus = if (isRenegade) 4 else 3,
         powerTestMod = testMod
     )
 
@@ -323,7 +323,7 @@ private fun PsyCastCalculatorView() {
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("Режим сотворения (Fettered / Unfettered / Push)", style = MaterialTheme.typography.labelMedium, color = rtColors.warpViolet, fontWeight = FontWeight.SemiBold)
+                Text("Режим сотворения (CRB / Errata v1.4)", style = MaterialTheme.typography.labelMedium, color = rtColors.warpViolet, fontWeight = FontWeight.SemiBold)
                 CompactChipRow(
                     options = PsyCastMode.entries.map { "${it.labelRu} (${it.labelEn})" },
                     selected = "${mode.labelRu} (${mode.labelEn})",
@@ -332,16 +332,21 @@ private fun PsyCastCalculatorView() {
                     }
                 )
                 StepperRow("Базовый Пси-рейтинг (PR)", "$basePr", { basePr = (basePr - 1).coerceAtLeast(1) }, { basePr = (basePr + 1).coerceAtMost(10) })
-                StepperRow("Сила Воли (Willpower)", "$willpower", { willpower = (willpower - 5).coerceAtLeast(10) }, { willpower = (willpower + 5).coerceAtMost(100) })
-                StepperRow("Поддерживаемых сил (−1 ПР)", "$sustained", { sustained = (sustained - 1).coerceAtLeast(0) }, { sustained = (sustained + 1).coerceAtMost(5) })
-                StepperRow("Модификатор силы / Пси-фокус", ShipEngine.formatSigned(testMod), { testMod = (testMod - 10).coerceAtLeast(-40) }, { testMod = (testMod + 10).coerceAtMost(40) })
+                StepperRow("Сила Воли / Псинаука (Focus)", "$focusStat", { focusStat = (focusStat - 5).coerceAtLeast(10) }, { focusStat = (focusStat + 5).coerceAtMost(100) })
+                StepperRow("Поддерживаемых сил (−1 ПР, +10 Фен.)", "$sustained", { sustained = (sustained - 1).coerceAtLeast(0) }, { sustained = (sustained + 1).coerceAtMost(6) })
+                StepperRow("Модификатор / Пси-фокус", ShipEngine.formatSigned(testMod), { testMod = (testMod - 10).coerceAtLeast(-40) }, { testMod = (testMod + 10).coerceAtMost(40) })
                 if (mode == PsyCastMode.PUSH) {
-                    StepperRow("Усиление Форсажа (+1..+4 ПР)", "+$pushBonus", { pushBonus = (pushBonus - 1).coerceAtLeast(1) }, { pushBonus = (pushBonus + 1).coerceAtMost(4) })
+                    CompactChipRow(
+                        options = listOf("Санкционированный (+3 ПР / +15)", "Отступник (+4 ПР / +20)"),
+                        selected = if (isRenegade) "Отступник (+4 ПР / +20)" else "Санкционированный (+3 ПР / +15)",
+                        onSelect = { isRenegade = it.startsWith("Отступник") }
+                    )
                 }
             }
         }
 
         val riskColor = when {
+            !result.canManifest -> rtColors.crimson
             result.isSafe -> rtColors.emerald
             mode == PsyCastMode.PUSH -> rtColors.crimson
             else -> rtColors.gold
@@ -356,9 +361,9 @@ private fun PsyCastCalculatorView() {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    StatBadge("Эфф. ПР", "${result.effectivePr}", rtColors.warpViolet, Modifier.weight(1f))
+                    StatBadge("Эфф. ПР", "${result.effectivePr}", if (result.canManifest) rtColors.warpViolet else rtColors.crimson, Modifier.weight(1f))
                     StatBadge("Бонус ПР", "+${result.focusBonus}", rtColors.gold, Modifier.weight(1f))
-                    StatBadge("Порог СВ", "≤ ${result.targetNumber}", rtColors.emerald, Modifier.weight(1f))
+                    StatBadge("Порог d100", if (result.canManifest) "≤ ${result.targetNumber}" else "—", if (result.canManifest) rtColors.emerald else rtColors.crimson, Modifier.weight(1f))
                 }
                 Surface(
                     shape = RoundedCornerShape(10.dp),
