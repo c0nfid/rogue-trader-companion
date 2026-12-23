@@ -1,5 +1,6 @@
 package com.roguetrader.companion.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -10,7 +11,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -31,20 +31,30 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.GpsFixed
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
@@ -55,11 +65,16 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -67,6 +82,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -97,13 +113,22 @@ import com.roguetrader.companion.ui.components.ArtworkTile
 import com.roguetrader.companion.ui.components.CollapsibleSourceFilter
 import com.roguetrader.companion.ui.components.CompactChipRow
 import com.roguetrader.companion.ui.components.CompactSearchBar
-import com.roguetrader.companion.ui.components.CompactSegmentedBar
 import com.roguetrader.companion.ui.components.EmptySearchPlaceholder
 import com.roguetrader.companion.ui.components.ImperialCard
 import com.roguetrader.companion.ui.components.SourceBadge
 import com.roguetrader.companion.ui.components.StatBadge
 import com.roguetrader.companion.ui.components.TagPill
 import com.roguetrader.companion.ui.theme.LocalRtColors
+import kotlinx.coroutines.launch
+
+private enum class ShipDrawerSection(val title: String, val icon: ImageVector) {
+    BRIDGE("Мостик и бой", Icons.Rounded.Dashboard),
+    HULL_IDENTITY("Корпус и Дух Машины", Icons.Rounded.Tune),
+    ESSENTIALS("Обязательные модули", Icons.Rounded.Build),
+    WEAPONS("Вооружение и слоты", Icons.Rounded.GpsFixed),
+    SUPPLEMENTALS("Дополнительные отсеки", Icons.Rounded.Extension),
+    CATALOG("Каталог модулей", Icons.Rounded.MenuBook)
+}
 
 @Composable
 fun ShipScreen(
@@ -117,19 +142,21 @@ fun ShipScreen(
     externalSearchFocusId: String?,
     onConsumeExternalFocus: () -> Unit
 ) {
-    val rtColors = LocalRtColors.current
-    val activeShip = ships.firstOrNull { it.id == activeShipId } ?: ships.first()
-    val stats = remember(activeShip, compendium) { ShipEngine.computeStats(activeShip, compendium) }
-
-    var subTab by remember { mutableIntStateOf(0) } // 0=Bridge, 1=Builder, 2=Catalog
+    // Stage 1: Fleet Selection (false) -> Stage 2: Selected Ship Workspace + Side Drawer (true)
+    var isShipOpened by remember { mutableStateOf(false) }
+    var activeSection by remember { mutableStateOf(ShipDrawerSection.BRIDGE) }
     var showNewShipDialog by remember { mutableStateOf(false) }
     var showRenameDialog by remember { mutableStateOf(false) }
     var catalogQuery by remember { mutableStateOf("") }
     var catalogShowHulls by remember { mutableStateOf(false) }
 
+    val activeShip = ships.firstOrNull { it.id == activeShipId } ?: ships.first()
+    val stats = remember(activeShip, compendium) { ShipEngine.computeStats(activeShip, compendium) }
+
     LaunchedEffect(externalSearchFocusId) {
         if (externalSearchFocusId != null) {
-            subTab = 2
+            isShipOpened = true
+            activeSection = ShipDrawerSection.CATALOG
             val hull = compendium.hullsById[externalSearchFocusId]
             val comp = compendium.componentsById[externalSearchFocusId]
             if (hull != null) {
@@ -143,114 +170,70 @@ fun ShipScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 14.dp)
-    ) {
-        Spacer(modifier = Modifier.height(6.dp))
-
-        // Compact fleet pill selector
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ships.forEach { ship ->
-                val selected = ship.id == activeShip.id
-                Surface(
-                    onClick = { viewModel.selectShip(ship.id) },
-                    shape = RoundedCornerShape(10.dp),
-                    color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, if (selected) rtColors.gold else rtColors.cardBorder)
-                ) {
-                    Text(
-                        text = ship.name,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                        color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                    )
-                }
-            }
-            Surface(
-                onClick = { showNewShipDialog = true },
-                shape = RoundedCornerShape(10.dp),
-                color = rtColors.gold.copy(alpha = 0.16f),
-                border = BorderStroke(1.dp, rtColors.gold.copy(alpha = 0.5f))
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Rounded.Add, contentDescription = null, tint = rtColors.gold, modifier = Modifier.size(14.dp))
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text("Корабль", style = MaterialTheme.typography.labelMedium, color = rtColors.gold, fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        CompactSegmentedBar(
-            options = listOf("Мостик", "Конструктор", "Каталог"),
-            selectedIndex = subTab,
-            onSelect = { subTab = it }
-        )
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        AnimatedContent(
-            targetState = subTab,
-            transitionSpec = { fadeIn(tween(150)).togetherWith(fadeOut(tween(110))) },
-            label = "ship_subtab"
-        ) { tab ->
-            when (tab) {
-                0 -> BridgeTabContent(
-                    ship = activeShip,
-                    stats = stats,
-                    compendium = compendium,
-                    viewModel = viewModel,
-                    canDeleteShip = ships.size > 1,
-                    onRenameClick = { showRenameDialog = true },
-                    onDuplicateClick = {
-                        viewModel.duplicateActiveShip()
-                        onShowMessage("Создана копия корабля")
-                    },
-                    onDeleteClick = {
-                        viewModel.deleteShip(activeShip.id)
-                        onShowMessage("Корабль удалён")
-                    }
-                )
-
-                1 -> BuilderTabContent(
-                    ship = activeShip,
-                    stats = stats,
-                    compendium = compendium,
-                    viewModel = viewModel,
-                    onShowMessage = onShowMessage
-                )
-
-                else -> CatalogTabContent(
-                    compendium = compendium,
-                    activeHullClass = stats.hull.hullClass,
-                    bookmarks = bookmarks,
-                    query = catalogQuery,
-                    onQueryChange = { catalogQuery = it },
-                    showHulls = catalogShowHulls,
-                    onShowHullsChange = { catalogShowHulls = it },
-                    onToggleBookmark = onToggleBookmark,
-                    onInstallComponent = { comp -> onShowMessage(viewModel.installFromCatalog(comp)) },
-                    onSelectHull = { hull ->
-                        viewModel.changeActiveShipHull(hull)
-                        onShowMessage("Корпус изменён: ${hull.nameRu}")
-                    }
-                )
-            }
+    AnimatedContent(
+        targetState = isShipOpened,
+        transitionSpec = { fadeIn(tween(170)).togetherWith(fadeOut(tween(120))) },
+        label = "ship_stage_transition"
+    ) { opened ->
+        if (!opened) {
+            FleetSelectionScreen(
+                ships = ships,
+                compendium = compendium,
+                onOpenShip = { ship ->
+                    viewModel.selectShip(ship.id)
+                    activeSection = ShipDrawerSection.BRIDGE
+                    isShipOpened = true
+                },
+                onConfigureShip = { ship ->
+                    viewModel.selectShip(ship.id)
+                    activeSection = ShipDrawerSection.HULL_IDENTITY
+                    isShipOpened = true
+                },
+                onRenameShip = { ship ->
+                    viewModel.selectShip(ship.id)
+                    showRenameDialog = true
+                },
+                onDuplicateShip = { ship ->
+                    viewModel.selectShip(ship.id)
+                    viewModel.duplicateActiveShip()
+                    onShowMessage("Создана копия корабля")
+                },
+                onDeleteShip = { ship ->
+                    viewModel.deleteShip(ship.id)
+                    onShowMessage("Корабль удалён")
+                },
+                onAddShipClick = { showNewShipDialog = true }
+            )
+        } else {
+            ShipWorkspaceWithSideMenu(
+                ship = activeShip,
+                allShips = ships,
+                stats = stats,
+                compendium = compendium,
+                viewModel = viewModel,
+                activeSection = activeSection,
+                onSelectSection = { activeSection = it },
+                onBackToFleet = { isShipOpened = false },
+                onSwitchShip = { ship -> viewModel.selectShip(ship.id) },
+                onAddShipClick = { showNewShipDialog = true },
+                onRenameClick = { showRenameDialog = true },
+                onDuplicateClick = {
+                    viewModel.duplicateActiveShip()
+                    onShowMessage("Создана копия корабля")
+                },
+                onDeleteClick = {
+                    viewModel.deleteShip(activeShip.id)
+                    isShipOpened = false
+                    onShowMessage("Корабль удалён")
+                },
+                bookmarks = bookmarks,
+                onToggleBookmark = onToggleBookmark,
+                catalogQuery = catalogQuery,
+                onCatalogQueryChange = { catalogQuery = it },
+                catalogShowHulls = catalogShowHulls,
+                onCatalogShowHullsChange = { catalogShowHulls = it },
+                onShowMessage = onShowMessage
+            )
         }
     }
 
@@ -260,11 +243,15 @@ fun ShipScreen(
             onCreatePreset = { preset ->
                 viewModel.createShipFromPreset(preset)
                 showNewShipDialog = false
+                isShipOpened = true
+                activeSection = ShipDrawerSection.BRIDGE
                 onShowMessage("Добавлен корабль: ${preset.name}")
             },
             onCreateCustom = { name, hull ->
                 viewModel.createShipWithHull(name, hull)
                 showNewShipDialog = false
+                isShipOpened = true
+                activeSection = ShipDrawerSection.HULL_IDENTITY
                 onShowMessage("Создан корабль: $name")
             },
             onDismiss = { showNewShipDialog = false }
@@ -280,6 +267,500 @@ fun ShipScreen(
             },
             onDismiss = { showRenameDialog = false }
         )
+    }
+}
+
+@Composable
+private fun FleetSelectionScreen(
+    ships: List<SavedShip>,
+    compendium: CompendiumData,
+    onOpenShip: (SavedShip) -> Unit,
+    onConfigureShip: (SavedShip) -> Unit,
+    onRenameShip: (SavedShip) -> Unit,
+    onDuplicateShip: (SavedShip) -> Unit,
+    onDeleteShip: (SavedShip) -> Unit,
+    onAddShipClick: () -> Unit
+) {
+    val rtColors = LocalRtColors.current
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 14.dp),
+        contentPadding = PaddingValues(top = 8.dp, bottom = 92.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item(key = "fleet_header") {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Выберите корабль",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = "Флотилия династии • ${ships.size} судна",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Button(
+                    onClick = onAddShipClick,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Корабль")
+                }
+            }
+        }
+
+        items(ships, key = { it.id }) { ship ->
+            val stats = remember(ship, compendium) { ShipEngine.computeStats(ship, compendium) }
+            val hullFraction = if (stats.maxHullIntegrity > 0) {
+                (ship.currentHull.toFloat() / stats.maxHullIntegrity.toFloat()).coerceIn(0f, 1f)
+            } else 0f
+            val hasAlert = stats.isPowerOverloaded || stats.isSpaceOverloaded || ship.statusFire
+
+            ImperialCard(
+                onClick = { onOpenShip(ship) },
+                accentBorder = if (hasAlert) rtColors.crimson.copy(alpha = 0.7f) else rtColors.gold.copy(alpha = 0.4f)
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 54.dp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = ship.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = stats.hull.nameRu,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                SourceBadge(sourceCode = stats.hull.source)
+                                TagPill(text = stats.hull.hullClass, accent = rtColors.gold)
+                                TagPill(text = "${stats.totalSpCost} SP", accent = rtColors.voidBlue)
+                            }
+                        }
+                        Icon(
+                            imageVector = Icons.Rounded.ChevronRight,
+                            contentDescription = "Открыть",
+                            tint = rtColors.gold
+                        )
+                    }
+
+                    // Compact hull integrity bar
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = "Корпус: ${ship.currentHull}/${stats.maxHullIntegrity} • Щиты: ${ship.currentVoidShields}/${stats.maxVoidShields}",
+                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = "Эн. ${stats.powerUsed}/${stats.powerGenerated} • М. ${stats.spaceUsed}/${stats.spaceMax}",
+                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                                color = if (stats.isPowerOverloaded || stats.isSpaceOverloaded) rtColors.crimson else rtColors.emerald
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { hullFraction },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(5.dp),
+                            color = if (hullFraction <= 0.35f) rtColors.crimson else rtColors.emerald,
+                            trackColor = rtColors.cardBorder
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        FilledTonalButton(
+                            onClick = { onOpenShip(ship) },
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(vertical = 6.dp)
+                        ) {
+                            Icon(Icons.Rounded.Dashboard, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text("Мостик", style = MaterialTheme.typography.labelMedium)
+                        }
+                        OutlinedButton(
+                            onClick = { onConfigureShip(ship) },
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(vertical = 6.dp)
+                        ) {
+                            Icon(Icons.Rounded.Tune, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text("Настройка", style = MaterialTheme.typography.labelMedium)
+                        }
+                        IconButton(onClick = { onRenameShip(ship) }, modifier = Modifier.size(34.dp)) {
+                            Icon(Icons.Rounded.Edit, contentDescription = "Переименовать", modifier = Modifier.size(17.dp))
+                        }
+                        IconButton(onClick = { onDuplicateShip(ship) }, modifier = Modifier.size(34.dp)) {
+                            Icon(Icons.Rounded.ContentCopy, contentDescription = "Копировать", modifier = Modifier.size(17.dp))
+                        }
+                        if (ships.size > 1) {
+                            IconButton(onClick = { onDeleteShip(ship) }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Rounded.Delete, contentDescription = "Удалить", tint = rtColors.crimson, modifier = Modifier.size(17.dp))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShipWorkspaceWithSideMenu(
+    ship: SavedShip,
+    allShips: List<SavedShip>,
+    stats: ComputedShipStats,
+    compendium: CompendiumData,
+    viewModel: MainViewModel,
+    activeSection: ShipDrawerSection,
+    onSelectSection: (ShipDrawerSection) -> Unit,
+    onBackToFleet: () -> Unit,
+    onSwitchShip: (SavedShip) -> Unit,
+    onAddShipClick: () -> Unit,
+    onRenameClick: () -> Unit,
+    onDuplicateClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+    bookmarks: Set<String>,
+    onToggleBookmark: (String) -> Unit,
+    catalogQuery: String,
+    onCatalogQueryChange: (String) -> Unit,
+    catalogShowHulls: Boolean,
+    onCatalogShowHullsChange: (Boolean) -> Unit,
+    onShowMessage: (String) -> Unit
+) {
+    val rtColors = LocalRtColors.current
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+
+    BackHandler {
+        if (drawerState.isOpen) {
+            scope.launch { drawerState.close() }
+        } else {
+            onBackToFleet()
+        }
+    }
+
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        gesturesEnabled = true,
+        drawerContent = {
+            ModalDrawerSheet(
+                modifier = Modifier.width(288.dp),
+                drawerContainerColor = MaterialTheme.colorScheme.surface
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    // Drawer Ship Identity Header
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 46.dp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = ship.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "${stats.hull.hullClass} • ${stats.totalSpCost} SP",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = rtColors.gold
+                            )
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        StatBadge(
+                            label = "Энергия",
+                            value = "${stats.powerUsed}/${stats.powerGenerated}",
+                            valueColor = if (stats.isPowerOverloaded) rtColors.crimson else rtColors.emerald,
+                            modifier = Modifier.weight(1f)
+                        )
+                        StatBadge(
+                            label = "Место",
+                            value = "${stats.spaceUsed}/${stats.spaceMax}",
+                            valueColor = if (stats.isSpaceOverloaded) rtColors.crimson else rtColors.voidBlue,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            onBackToFleet()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = PaddingValues(vertical = 6.dp),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Все корабли флота")
+                    }
+
+                    HorizontalDivider(color = rtColors.cardBorder)
+
+                    Text(
+                        text = "Управление и настройка",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    ShipDrawerSection.entries.forEach { section ->
+                        val selected = section == activeSection
+                        val badgeText = when (section) {
+                            ShipDrawerSection.WEAPONS -> "${ship.weapons.size}"
+                            ShipDrawerSection.SUPPLEMENTALS -> "${ship.supplementalIds.size}"
+                            else -> null
+                        }
+                        NavigationDrawerItem(
+                            selected = selected,
+                            onClick = {
+                                onSelectSection(section)
+                                scope.launch { drawerState.close() }
+                            },
+                            icon = { Icon(section.icon, contentDescription = null, modifier = Modifier.size(20.dp)) },
+                            label = {
+                                Text(
+                                    text = section.title,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            badge = badgeText?.let { b ->
+                                {
+                                    Text(
+                                        text = b,
+                                        style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                                        color = rtColors.gold
+                                    )
+                                }
+                            },
+                            colors = NavigationDrawerItemDefaults.colors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                    }
+
+                    HorizontalDivider(color = rtColors.cardBorder)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Быстрый выбор корабля",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        TextButton(
+                            onClick = {
+                                scope.launch { drawerState.close() }
+                                onAddShipClick()
+                            },
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text("+ Новый", style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+
+                    allShips.forEach { other ->
+                        val isCurrent = other.id == ship.id
+                        NavigationDrawerItem(
+                            selected = isCurrent,
+                            onClick = {
+                                onSwitchShip(other)
+                                scope.launch { drawerState.close() }
+                            },
+                            icon = { Icon(Icons.Rounded.RocketLaunch, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                            label = {
+                                Text(
+                                    text = other.name,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            shape = RoundedCornerShape(10.dp)
+                        )
+                    }
+                }
+            }
+        }
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 14.dp)
+        ) {
+            Spacer(modifier = Modifier.height(6.dp))
+
+            // Compact Ship Workspace Header Bar (Menu button + Ship Name & Section + Back to Fleet)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, rtColors.cardBorder)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 4.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { scope.launch { drawerState.open() } },
+                        modifier = Modifier.size(38.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Menu,
+                            contentDescription = "Боковое меню корабля",
+                            tint = rtColors.gold
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = ship.name,
+                            style = MaterialTheme.typography.titleMedium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = "${activeSection.title} • Эн. ${stats.powerUsed}/${stats.powerGenerated} • Мес. ${stats.spaceUsed}/${stats.spaceMax}",
+                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                            color = if (stats.isPowerOverloaded || stats.isSpaceOverloaded) rtColors.crimson else rtColors.gold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    TextButton(
+                        onClick = onBackToFleet,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text("Флот", style = MaterialTheme.typography.labelMedium, color = rtColors.voidBlue)
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            AnimatedContent(
+                targetState = activeSection,
+                transitionSpec = { fadeIn(tween(150)).togetherWith(fadeOut(tween(110))) },
+                label = "ship_drawer_section"
+            ) { section ->
+                when (section) {
+                    ShipDrawerSection.BRIDGE -> BridgeTabContent(
+                        ship = ship,
+                        stats = stats,
+                        compendium = compendium,
+                        viewModel = viewModel,
+                        canDeleteShip = allShips.size > 1,
+                        onRenameClick = onRenameClick,
+                        onDuplicateClick = onDuplicateClick,
+                        onDeleteClick = onDeleteClick
+                    )
+
+                    ShipDrawerSection.HULL_IDENTITY -> HullIdentitySection(
+                        ship = ship,
+                        stats = stats,
+                        compendium = compendium,
+                        viewModel = viewModel,
+                        onRenameClick = onRenameClick,
+                        onShowMessage = onShowMessage
+                    )
+
+                    ShipDrawerSection.ESSENTIALS -> EssentialsSection(
+                        ship = ship,
+                        stats = stats,
+                        compendium = compendium,
+                        viewModel = viewModel
+                    )
+
+                    ShipDrawerSection.WEAPONS -> WeaponsSection(
+                        ship = ship,
+                        stats = stats,
+                        compendium = compendium,
+                        viewModel = viewModel
+                    )
+
+                    ShipDrawerSection.SUPPLEMENTALS -> SupplementalsSection(
+                        ship = ship,
+                        stats = stats,
+                        compendium = compendium,
+                        viewModel = viewModel
+                    )
+
+                    ShipDrawerSection.CATALOG -> CatalogTabContent(
+                        compendium = compendium,
+                        activeHullClass = stats.hull.hullClass,
+                        bookmarks = bookmarks,
+                        query = catalogQuery,
+                        onQueryChange = onCatalogQueryChange,
+                        showHulls = catalogShowHulls,
+                        onShowHullsChange = onCatalogShowHullsChange,
+                        onToggleBookmark = onToggleBookmark,
+                        onInstallComponent = { comp -> onShowMessage(viewModel.installFromCatalog(comp)) },
+                        onSelectHull = { hull ->
+                            viewModel.changeActiveShipHull(hull)
+                            onShowMessage("Корпус изменён: ${hull.nameRu}")
+                        }
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -302,7 +783,6 @@ private fun BridgeTabContent(
         contentPadding = PaddingValues(top = 4.dp, bottom = 92.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Ship identity & stat grid
         item {
             ImperialCard(
                 accentBorder = if (stats.isPowerOverloaded || stats.isSpaceOverloaded) rtColors.crimson else rtColors.gold.copy(alpha = 0.5f)
@@ -313,16 +793,10 @@ private fun BridgeTabContent(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 48.dp)
+                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 46.dp)
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(ship.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(
-                                "${stats.hull.nameRu} • ${stats.hull.hullClass}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = rtColors.gold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            Text(stats.hull.nameRu, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text("${stats.hull.hullClass} • Всего ${stats.totalSpCost} SP", style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
                         }
                         IconButton(onClick = onRenameClick, modifier = Modifier.size(34.dp)) {
                             Icon(Icons.Rounded.Edit, contentDescription = "Переименовать", modifier = Modifier.size(18.dp))
@@ -337,18 +811,7 @@ private fun BridgeTabContent(
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        StatBadge("Энергия", "${stats.powerUsed}/${stats.powerGenerated}", if (stats.isPowerOverloaded) rtColors.crimson else rtColors.emerald, Modifier.weight(1f))
-                        StatBadge("Место", "${stats.spaceUsed}/${stats.spaceMax}", if (stats.isSpaceOverloaded) rtColors.crimson else rtColors.voidBlue, Modifier.weight(1f))
-                        StatBadge("Очки SP", "${stats.totalSpCost}", rtColors.gold, Modifier.weight(1f))
-                    }
-
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     AlignedStatGrid(
                         stats = listOf(
@@ -389,7 +852,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Turn counter & Shields reset
         item {
             ImperialCard {
                 Row(
@@ -419,7 +881,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Live animated trackers
         item {
             ImperialCard {
                 Column(
@@ -487,7 +948,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Statuses
         item {
             ImperialCard {
                 Column(modifier = Modifier.padding(12.dp)) {
@@ -507,7 +967,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Installed weapons firing reference
         if (ship.weapons.isNotEmpty()) {
             item {
                 ImperialCard {
@@ -559,7 +1018,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Bridge Checks Reference
         item {
             ImperialCard {
                 Column(
@@ -593,7 +1051,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Critical Hit table (1d10)
         item {
             val chevRot by animateFloatAsState(if (showCrits) 180f else 0f, tween(200), label = "crit_chev")
             ImperialCard(onClick = { showCrits = !showCrits }) {
@@ -645,7 +1102,6 @@ private fun BridgeTabContent(
             }
         }
 
-        // Ship Notes
         item {
             ImperialCard {
                 Column(modifier = Modifier.padding(12.dp)) {
@@ -659,6 +1115,424 @@ private fun BridgeTabContent(
                         maxLines = 4,
                         placeholder = { Text("Груз, повреждённые модули, маршруты Варпа...") }
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HullIdentitySection(
+    ship: SavedShip,
+    stats: ComputedShipStats,
+    compendium: CompendiumData,
+    viewModel: MainViewModel,
+    onRenameClick: () -> Unit,
+    onShowMessage: (String) -> Unit
+) {
+    val rtColors = LocalRtColors.current
+    var showHullPicker by remember { mutableStateOf(false) }
+    var showSpiritPicker by remember { mutableStateOf(false) }
+    var showHistoryPicker by remember { mutableStateOf(false) }
+
+    LazyColumn(
+        contentPadding = PaddingValues(top = 4.dp, bottom = 92.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item {
+            ImperialCard {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Название судна", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(ship.name, style = MaterialTheme.typography.titleLarge)
+                    }
+                    FilledTonalButton(onClick = onRenameClick) {
+                        Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Имя")
+                    }
+                }
+            }
+        }
+
+        item {
+            ImperialCard {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 46.dp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Корпус корабля", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stats.hull.nameRu, style = MaterialTheme.typography.titleMedium)
+                            Text("${stats.hull.nameEn} • ${stats.hull.hullClass}", style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
+                        }
+                        FilledTonalButton(onClick = { showHullPicker = true }) { Text("Сменить") }
+                    }
+                    AlignedStatGrid(
+                        stats = listOf(
+                            StatPair("Очки SP", "${stats.hull.spCost}"),
+                            StatPair("Место", "${stats.hull.space}"),
+                            StatPair("Скорость", "${stats.hull.speed} VU"),
+                            StatPair("Манёвр.", ShipEngine.formatSigned(stats.hull.manoeuvrability)),
+                            StatPair("Броня", "${stats.hull.armour}"),
+                            StatPair("Корпус", "${stats.hull.hullIntegrity}")
+                        ),
+                        columns = 3
+                    )
+                    Text(stats.hull.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+
+        item {
+            ImperialCard {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Рейтинг экипажа (Crew Rating)", style = MaterialTheme.typography.titleMedium)
+                    CompactChipRow(
+                        options = listOf("20", "30", "40", "50", "60"),
+                        selected = "${ship.crewRating}",
+                        onSelect = { viewModel.setCrewRating(it.toInt()) },
+                        labelTransform = { r ->
+                            when (r) {
+                                "20" -> "20 Некомп."
+                                "30" -> "30 Компет."
+                                "40" -> "40 Опытн."
+                                "50" -> "50 Ветер."
+                                else -> "60 Элита"
+                            }
+                        }
+                    )
+                }
+            }
+        }
+
+        item {
+            ImperialCard(onClick = { showSpiritPicker = true }) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Дух Машины (Machine Spirit)", style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
+                        Text("Выбрать", style = MaterialTheme.typography.labelMedium, color = rtColors.voidBlue)
+                    }
+                    Text("${stats.machineSpirit.nameRu} (${stats.machineSpirit.nameEn})", style = MaterialTheme.typography.titleMedium)
+                    Text(stats.machineSpirit.effect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+
+        item {
+            ImperialCard(onClick = { showHistoryPicker = true }) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Прошлое корабля (Past History)", style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
+                        Text("Выбрать", style = MaterialTheme.typography.labelMedium, color = rtColors.voidBlue)
+                    }
+                    Text("${stats.pastHistory.nameRu} (${stats.pastHistory.nameEn})", style = MaterialTheme.typography.titleMedium)
+                    Text(stats.pastHistory.effect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+
+    if (showHullPicker) {
+        SimplePickerSheet("Выберите корпус корабля", { showHullPicker = false }) {
+            compendium.hulls.forEach { hull ->
+                ImperialCard(
+                    onClick = {
+                        viewModel.changeActiveShipHull(hull)
+                        showHullPicker = false
+                        onShowMessage("Установлен корпус: ${hull.nameRu}")
+                    },
+                    accentBorder = if (hull.id == ship.hullId) rtColors.gold else null
+                ) {
+                    Row(modifier = Modifier.padding(11.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 42.dp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                SourceBadge(hull.source)
+                                TagPill(hull.hullClass, rtColors.gold)
+                            }
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text("${hull.nameRu} (${hull.nameEn})", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "SP ${hull.spCost} • Скор. ${hull.speed} • Ман. ${ShipEngine.formatSigned(hull.manoeuvrability)} • Броня ${hull.armour} • Корп. ${hull.hullIntegrity}",
+                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                                color = rtColors.gold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showSpiritPicker) {
+        SimplePickerSheet("Дух Машины", { showSpiritPicker = false }) {
+            compendium.machineSpirits.forEach { ms ->
+                ImperialCard(
+                    onClick = { viewModel.setMachineSpirit(ms.id); showSpiritPicker = false },
+                    accentBorder = if (ms.id == ship.machineSpiritId) rtColors.gold else null
+                ) {
+                    Column(modifier = Modifier.padding(11.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            SourceBadge(ms.source)
+                            Text("${ms.nameRu} (${ms.nameEn})", style = MaterialTheme.typography.titleMedium)
+                        }
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(ms.effect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+
+    if (showHistoryPicker) {
+        SimplePickerSheet("Прошлое корабля", { showHistoryPicker = false }) {
+            compendium.pastHistories.forEach { ph ->
+                ImperialCard(
+                    onClick = { viewModel.setPastHistory(ph.id); showHistoryPicker = false },
+                    accentBorder = if (ph.id == ship.pastHistoryId) rtColors.gold else null
+                ) {
+                    Column(modifier = Modifier.padding(11.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            SourceBadge(ph.source)
+                            Text("${ph.nameRu} (${ph.nameEn})", style = MaterialTheme.typography.titleMedium)
+                        }
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(ph.effect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EssentialsSection(
+    ship: SavedShip,
+    stats: ComputedShipStats,
+    compendium: CompendiumData,
+    viewModel: MainViewModel
+) {
+    val rtColors = LocalRtColors.current
+    var pickingEssentialSlot by remember { mutableStateOf<String?>(null) }
+
+    LazyColumn(
+        contentPadding = PaddingValues(top = 4.dp, bottom = 92.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        items(ShipSlotNames.essentialSlots) { slot ->
+            val comp = ship.essentialIds[slot]?.let { compendium.componentsById[it] }
+            ImperialCard(onClick = { pickingEssentialSlot = slot }) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ArtworkTile(resId = ArtRegistry.drawableForShipComponent("Обязательный", slot), accent = rtColors.gold, size = 44.dp)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(slot, style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
+                        Text(
+                            text = comp?.nameRu ?: "Не установлен!",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (comp == null) rtColors.crimson else MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (comp != null) {
+                            val pwr = if (comp.power >= 0) "+${comp.power} Эн." else "${comp.power} Эн."
+                            Text("$pwr • ${comp.space} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = if (comp.power >= 0) rtColors.emerald else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Text("Изм.", style = MaterialTheme.typography.labelMedium, color = rtColors.voidBlue)
+                }
+            }
+        }
+    }
+
+    pickingEssentialSlot?.let { slot ->
+        val options = compendium.components.filter { it.category == "Обязательный" && it.slotType == slot && stats.hull.hullClass in it.allowedClasses }
+        SimplePickerSheet("Модуль: $slot", { pickingEssentialSlot = null }) {
+            options.forEach { comp ->
+                ComponentPickerCard(comp, ship.essentialIds[slot] == comp.id) {
+                    viewModel.setEssentialComponent(slot, comp.id)
+                    pickingEssentialSlot = null
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeaponsSection(
+    ship: SavedShip,
+    stats: ComputedShipStats,
+    compendium: CompendiumData,
+    viewModel: MainViewModel
+) {
+    val rtColors = LocalRtColors.current
+    var pickingWeaponSlot by remember { mutableStateOf<String?>(null) }
+
+    LazyColumn(
+        contentPadding = PaddingValues(top = 4.dp, bottom = 92.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        items(ShipSlotNames.weaponSlots.filter { stats.hull.weaponCapacity.capacityFor(it) > 0 }) { slot ->
+            val cap = stats.hull.weaponCapacity.capacityFor(slot)
+            val installedInSlot = ship.weapons.filter { it.slot == slot }
+            ImperialCard {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("${ShipSlotNames.weaponSlotRu(slot)} (${installedInSlot.size}/$cap)", style = MaterialTheme.typography.titleMedium, color = rtColors.crimson)
+                        if (installedInSlot.size < cap) {
+                            FilledTonalButton(onClick = { pickingWeaponSlot = slot }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)) {
+                                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(15.dp))
+                                Spacer(modifier = Modifier.width(3.dp))
+                                Text("Орудие")
+                            }
+                        }
+                    }
+                    if (installedInSlot.isEmpty()) {
+                        Text("Слот пуст", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } else {
+                        installedInSlot.forEach { w ->
+                            val comp = compendium.componentsById[w.componentId]
+                            if (comp != null) {
+                                Surface(shape = RoundedCornerShape(10.dp), color = rtColors.subtleSurface, border = BorderStroke(1.dp, rtColors.cardBorder)) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(9.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        ArtworkTile(resId = R.drawable.art_ship_weapon, accent = rtColors.crimson, size = 40.dp)
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(comp.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                            Text(
+                                                "${comp.power} Эн. • ${comp.space} М. • ${comp.spCost} SP" + (comp.weaponStats?.let { " • С:${it.strength} ${it.damage}" } ?: ""),
+                                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                                                color = rtColors.gold
+                                            )
+                                        }
+                                        IconButton(onClick = { viewModel.removeWeapon(w.id) }, modifier = Modifier.size(34.dp)) {
+                                            Icon(Icons.Rounded.Delete, contentDescription = "Снять", tint = rtColors.crimson, modifier = Modifier.size(18.dp))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    pickingWeaponSlot?.let { slot ->
+        val options = compendium.components.filter { it.category == "Вооружение" && stats.hull.hullClass in it.allowedClasses && slot in it.allowedWeaponSlots }
+        SimplePickerSheet("Орудие: ${ShipSlotNames.weaponSlotRu(slot)}", { pickingWeaponSlot = null }) {
+            if (options.isEmpty()) Text("Нет подходящих орудий для этого класса и слота.")
+            else options.forEach { comp ->
+                ComponentPickerCard(comp, false) {
+                    viewModel.addWeapon(slot, comp.id)
+                    pickingWeaponSlot = null
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SupplementalsSection(
+    ship: SavedShip,
+    stats: ComputedShipStats,
+    compendium: CompendiumData,
+    viewModel: MainViewModel
+) {
+    val rtColors = LocalRtColors.current
+    var showSupplementalPicker by remember { mutableStateOf(false) }
+
+    LazyColumn(
+        contentPadding = PaddingValues(top = 4.dp, bottom = 92.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Установлено отсеков: ${ship.supplementalIds.size}", style = MaterialTheme.typography.titleMedium, color = rtColors.voidBlue)
+                Button(onClick = { showSupplementalPicker = true }, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
+                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Добавить отсек")
+                }
+            }
+        }
+        if (ship.supplementalIds.isEmpty()) {
+            item { EmptySearchPlaceholder("Дополнительные отсеки ещё не установлены. Нажмите «Добавить отсек».") }
+        } else {
+            items(ship.supplementalIds.distinct(), key = { it }) { supId ->
+                val comp = compendium.componentsById[supId]
+                if (comp != null) {
+                    ImperialCard {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            ArtworkTile(resId = ArtRegistry.drawableForShipComponent(comp.category, comp.slotType), accent = rtColors.voidBlue, size = 44.dp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    SourceBadge(comp.source)
+                                    Text(comp.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                                Text("${comp.power} Эн. • ${comp.space} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = rtColors.gold)
+                                Text(comp.description, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            IconButton(onClick = { viewModel.toggleSupplemental(comp.id) }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Rounded.Delete, contentDescription = "Убрать", tint = rtColors.crimson, modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showSupplementalPicker) {
+        val options = compendium.components.filter { it.category == "Дополнительный" && stats.hull.hullClass in it.allowedClasses }
+        SimplePickerSheet("Дополнительные модули", { showSupplementalPicker = false }) {
+            options.forEach { comp ->
+                ComponentPickerCard(comp, comp.id in ship.supplementalIds) {
+                    viewModel.toggleSupplemental(comp.id)
+                    showSupplementalPicker = false
                 }
             }
         }
@@ -730,350 +1604,6 @@ private fun StatusToggleChip(
             selectedLeadingIconColor = activeColor
         )
     )
-}
-
-@Composable
-private fun BuilderTabContent(
-    ship: SavedShip,
-    stats: ComputedShipStats,
-    compendium: CompendiumData,
-    viewModel: MainViewModel,
-    onShowMessage: (String) -> Unit
-) {
-    val rtColors = LocalRtColors.current
-    var showHullPicker by remember { mutableStateOf(false) }
-    var pickingEssentialSlot by remember { mutableStateOf<String?>(null) }
-    var pickingWeaponSlot by remember { mutableStateOf<String?>(null) }
-    var showSupplementalPicker by remember { mutableStateOf(false) }
-    var showSpiritPicker by remember { mutableStateOf(false) }
-    var showHistoryPicker by remember { mutableStateOf(false) }
-
-    LazyColumn(
-        contentPadding = PaddingValues(top = 4.dp, bottom = 92.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        item {
-            ImperialCard(accentBorder = if (stats.isPowerOverloaded || stats.isSpaceOverloaded) rtColors.crimson else rtColors.gold.copy(alpha = 0.4f)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    StatBadge("Энергия", "${stats.powerUsed}/${stats.powerGenerated}", if (stats.isPowerOverloaded) rtColors.crimson else rtColors.emerald, Modifier.weight(1f))
-                    StatBadge("Место", "${stats.spaceUsed}/${stats.spaceMax}", if (stats.isSpaceOverloaded) rtColors.crimson else rtColors.voidBlue, Modifier.weight(1f))
-                    StatBadge("Всего SP", "${stats.totalSpCost}", rtColors.gold, Modifier.weight(1f))
-                }
-            }
-        }
-
-        item {
-            ImperialCard {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(9.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 44.dp)
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("Корпус корабля", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(stats.hull.nameRu, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text("${stats.hull.hullClass} • ${stats.hull.spCost} SP", style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
-                        }
-                        FilledTonalButton(onClick = { showHullPicker = true }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)) {
-                            Text("Сменить")
-                        }
-                    }
-
-                    HorizontalDivider(color = rtColors.cardBorder)
-                    Text("Рейтинг экипажа (Crew Rating)", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    CompactChipRow(
-                        options = listOf("20", "30", "40", "50", "60"),
-                        selected = "${ship.crewRating}",
-                        onSelect = { viewModel.setCrewRating(it.toInt()) },
-                        labelTransform = { r ->
-                            when (r) {
-                                "20" -> "20 Некомп."
-                                "30" -> "30 Компет."
-                                "40" -> "40 Опытн."
-                                "50" -> "50 Ветер."
-                                else -> "60 Элита"
-                            }
-                        }
-                    )
-
-                    HorizontalDivider(color = rtColors.cardBorder)
-                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("Дух Машины (Machine Spirit)", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(stats.machineSpirit.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                            Text(stats.machineSpirit.effect, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        TextButton(onClick = { showSpiritPicker = true }) { Text("Выбрать") }
-                    }
-
-                    HorizontalDivider(color = rtColors.cardBorder)
-                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("Прошлое корабля (Past History)", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(stats.pastHistory.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                            Text(stats.pastHistory.effect, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        TextButton(onClick = { showHistoryPicker = true }) { Text("Выбрать") }
-                    }
-                }
-            }
-        }
-
-        item { Text("Обязательные модули (Essential)", style = MaterialTheme.typography.titleMedium, color = rtColors.gold) }
-        items(ShipSlotNames.essentialSlots) { slot ->
-            val comp = ship.essentialIds[slot]?.let { compendium.componentsById[it] }
-            ImperialCard(onClick = { pickingEssentialSlot = slot }) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(11.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    ArtworkTile(resId = ArtRegistry.drawableForShipComponent("Обязательный", slot), accent = rtColors.gold, size = 40.dp)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(slot, style = MaterialTheme.typography.labelMedium, color = rtColors.gold)
-                        Text(
-                            text = comp?.nameRu ?: "Не установлен!",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (comp == null) rtColors.crimson else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        if (comp != null) {
-                            val pwr = if (comp.power >= 0) "+${comp.power} Эн." else "${comp.power} Эн."
-                            Text("$pwr • ${comp.space} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                    Text("Изм.", style = MaterialTheme.typography.labelMedium, color = rtColors.voidBlue)
-                }
-            }
-        }
-
-        item { Text("Слоты вооружения", style = MaterialTheme.typography.titleMedium, color = rtColors.crimson) }
-        items(ShipSlotNames.weaponSlots.filter { stats.hull.weaponCapacity.capacityFor(it) > 0 }) { slot ->
-            val cap = stats.hull.weaponCapacity.capacityFor(slot)
-            val installedInSlot = ship.weapons.filter { it.slot == slot }
-            ImperialCard {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("${ShipSlotNames.weaponSlotRu(slot)} (${installedInSlot.size}/$cap)", style = MaterialTheme.typography.titleMedium, color = rtColors.crimson)
-                        if (installedInSlot.size < cap) {
-                            FilledTonalButton(onClick = { pickingWeaponSlot = slot }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)) {
-                                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(15.dp))
-                                Spacer(modifier = Modifier.width(3.dp))
-                                Text("Орудие")
-                            }
-                        }
-                    }
-                    if (installedInSlot.isEmpty()) {
-                        Text("Слот пуст", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    } else {
-                        installedInSlot.forEach { w ->
-                            val comp = compendium.componentsById[w.componentId]
-                            if (comp != null) {
-                                Surface(shape = RoundedCornerShape(10.dp), color = rtColors.subtleSurface, border = BorderStroke(1.dp, rtColors.cardBorder)) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(9.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        ArtworkTile(resId = R.drawable.art_ship_weapon, accent = rtColors.crimson, size = 36.dp)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(comp.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                            Text(
-                                                "${comp.power} Эн. • ${comp.space} М. • ${comp.spCost} SP" + (comp.weaponStats?.let { " • С:${it.strength} ${it.damage}" } ?: ""),
-                                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                        IconButton(onClick = { viewModel.removeWeapon(w.id) }, modifier = Modifier.size(34.dp)) {
-                                            Icon(Icons.Rounded.Delete, contentDescription = "Снять", tint = rtColors.crimson, modifier = Modifier.size(18.dp))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Доп. модули (${ship.supplementalIds.size})", style = MaterialTheme.typography.titleMedium, color = rtColors.voidBlue)
-                FilledTonalButton(onClick = { showSupplementalPicker = true }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)) {
-                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(15.dp))
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text("Добавить")
-                }
-            }
-        }
-        if (ship.supplementalIds.isEmpty()) {
-            item { Text("Дополнительные отсеки ещё не установлены.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        } else {
-            items(ship.supplementalIds.distinct(), key = { it }) { supId ->
-                val comp = compendium.componentsById[supId]
-                if (comp != null) {
-                    ImperialCard {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(11.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            ArtworkTile(resId = ArtRegistry.drawableForShipComponent(comp.category, comp.slotType), accent = rtColors.voidBlue, size = 38.dp)
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    SourceBadge(comp.source)
-                                    Text(comp.nameRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                }
-                                Text("${comp.power} Эн. • ${comp.space} Места • ${comp.spCost} SP", style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace), color = rtColors.gold)
-                                Text(comp.description, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            }
-                            IconButton(onClick = { viewModel.toggleSupplemental(comp.id) }, modifier = Modifier.size(34.dp)) {
-                                Icon(Icons.Rounded.Delete, contentDescription = "Убрать", tint = rtColors.crimson, modifier = Modifier.size(18.dp))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    if (showHullPicker) {
-        SimplePickerSheet("Выберите корпус корабля", { showHullPicker = false }) {
-            compendium.hulls.forEach { hull ->
-                ImperialCard(
-                    onClick = {
-                        viewModel.changeActiveShipHull(hull)
-                        showHullPicker = false
-                        onShowMessage("Установлен корпус: ${hull.nameRu}")
-                    },
-                    accentBorder = if (hull.id == ship.hullId) rtColors.gold else null
-                ) {
-                    Row(modifier = Modifier.padding(11.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
-                        ArtworkTile(resId = R.drawable.art_ship_void, accent = rtColors.gold, size = 42.dp)
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                SourceBadge(hull.source)
-                                TagPill(hull.hullClass, rtColors.gold)
-                            }
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text("${hull.nameRu} (${hull.nameEn})", style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "SP ${hull.spCost} • Скор. ${hull.speed} • Ман. ${ShipEngine.formatSigned(hull.manoeuvrability)} • Броня ${hull.armour} • Корп. ${hull.hullIntegrity}",
-                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                                color = rtColors.gold
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    pickingEssentialSlot?.let { slot ->
-        val options = compendium.components.filter { it.category == "Обязательный" && it.slotType == slot && stats.hull.hullClass in it.allowedClasses }
-        SimplePickerSheet("Модуль: $slot", { pickingEssentialSlot = null }) {
-            options.forEach { comp ->
-                ComponentPickerCard(comp, ship.essentialIds[slot] == comp.id) {
-                    viewModel.setEssentialComponent(slot, comp.id)
-                    pickingEssentialSlot = null
-                }
-            }
-        }
-    }
-
-    pickingWeaponSlot?.let { slot ->
-        val options = compendium.components.filter { it.category == "Вооружение" && stats.hull.hullClass in it.allowedClasses && slot in it.allowedWeaponSlots }
-        SimplePickerSheet("Орудие: ${ShipSlotNames.weaponSlotRu(slot)}", { pickingWeaponSlot = null }) {
-            if (options.isEmpty()) Text("Нет подходящих орудий для этого класса и слота.")
-            else options.forEach { comp ->
-                ComponentPickerCard(comp, false) {
-                    viewModel.addWeapon(slot, comp.id)
-                    pickingWeaponSlot = null
-                }
-            }
-        }
-    }
-
-    if (showSupplementalPicker) {
-        val options = compendium.components.filter { it.category == "Дополнительный" && stats.hull.hullClass in it.allowedClasses }
-        SimplePickerSheet("Дополнительные модули", { showSupplementalPicker = false }) {
-            options.forEach { comp ->
-                ComponentPickerCard(comp, comp.id in ship.supplementalIds) {
-                    viewModel.toggleSupplemental(comp.id)
-                    showSupplementalPicker = false
-                }
-            }
-        }
-    }
-
-    if (showSpiritPicker) {
-        SimplePickerSheet("Дух Машины", { showSpiritPicker = false }) {
-            compendium.machineSpirits.forEach { ms ->
-                ImperialCard(
-                    onClick = { viewModel.setMachineSpirit(ms.id); showSpiritPicker = false },
-                    accentBorder = if (ms.id == ship.machineSpiritId) rtColors.gold else null
-                ) {
-                    Column(modifier = Modifier.padding(11.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            SourceBadge(ms.source)
-                            Text("${ms.nameRu} (${ms.nameEn})", style = MaterialTheme.typography.titleMedium)
-                        }
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(ms.effect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
-    }
-
-    if (showHistoryPicker) {
-        SimplePickerSheet("Прошлое корабля", { showHistoryPicker = false }) {
-            compendium.pastHistories.forEach { ph ->
-                ImperialCard(
-                    onClick = { viewModel.setPastHistory(ph.id); showHistoryPicker = false },
-                    accentBorder = if (ph.id == ship.pastHistoryId) rtColors.gold else null
-                ) {
-                    Column(modifier = Modifier.padding(11.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            SourceBadge(ph.source)
-                            Text("${ph.nameRu} (${ph.nameEn})", style = MaterialTheme.typography.titleMedium)
-                        }
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(ph.effect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

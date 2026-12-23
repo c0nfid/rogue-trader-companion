@@ -4,25 +4,57 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer Imperial Compass Ring -->
+    <!-- Iconic Warhammer-style Double-Headed Imperial Aquila -->
+    <!-- Left Eagle Head & Neck -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#D4A843"
-        android:strokeWidth="2.6"
-        android:pathData="M54,24 A30,30 0 1,0 54,84 A30,30 0 1,0 54,24 Z" />
-    <!-- 8-point Void Star Compass -->
+        android:fillColor="#E5BA54"
+        android:pathData="M51,45 L47,36 L43,32 L38,32 L35,35 L40,36 L42,39 L45,46 Z" />
+    <!-- Right Eagle Head & Neck -->
+    <path
+        android:fillColor="#E5BA54"
+        android:pathData="M57,45 L61,36 L65,32 L70,32 L73,35 L68,36 L66,39 L63,46 Z" />
+    <!-- Blind/Piercing Eyes on Heads -->
+    <path
+        android:fillColor="#1A1216"
+        android:pathData="M41.5,33.5 A1.2,1.2 0 1,0 43.9,33.5 A1.2,1.2 0 1,0 41.5,33.5 Z M64.1,33.5 A1.2,1.2 0 1,0 66.5,33.5 A1.2,1.2 0 1,0 64.1,33.5 Z" />
+
+    <!-- Left Spread Wing (4 tiered gothic feathers) -->
+    <path
+        android:fillColor="#F5DC93"
+        android:pathData="M48,47 L16,35 L19,40 L47,51 Z" />
     <path
         android:fillColor="#D4A843"
-        android:pathData="M54,18 L59,46 L86,54 L59,62 L54,90 L49,62 L22,54 L49,46 Z" />
-    <!-- Diagonal rays -->
+        android:pathData="M47,52 L19,43 L22,48 L46,56 Z M46,57 L24,52 L27,57 L46,61 Z M46,62 L30,61 L33,66 L46,66 Z" />
+
+    <!-- Right Spread Wing (4 tiered gothic feathers) -->
     <path
-        android:fillColor="#9E7928"
-        android:pathData="M31,31 L50,48 L54,54 L48,50 Z M77,31 L60,50 L54,54 L58,48 Z M77,77 L58,60 L54,54 L60,58 Z M31,77 L48,58 L54,54 L50,60 Z" />
-    <!-- Inner Crimson Seal -->
+        android:fillColor="#F5DC93"
+        android:pathData="M60,47 L92,35 L89,40 L61,51 Z" />
     <path
-        android:fillColor="#A62626"
-        android:pathData="M54,46 A8,8 0 1,0 54,62 A8,8 0 1,0 54,46 Z" />
+        android:fillColor="#D4A843"
+        android:pathData="M61,52 L89,43 L86,48 L62,56 Z M62,57 L84,52 L81,57 L62,61 Z M62,62 L78,61 L75,66 L62,66 Z" />
+
+    <!-- Aquila Armored Chest & Body -->
     <path
-        android:fillColor="#F5DB92"
-        android:pathData="M54,50 A4,4 0 1,0 54,58 A4,4 0 1,0 54,50 Z" />
+        android:fillColor="#C89B3C"
+        android:strokeColor="#F5DC93"
+        android:strokeWidth="1.2"
+        android:pathData="M46,45 L62,45 L60,64 L54,70 L48,64 Z" />
+    <!-- Crimson Warrant Seal on Chest -->
+    <path
+        android:fillColor="#9E1F27"
+        android:pathData="M50,49 L58,49 L57,60 L54,64 L51,60 Z" />
+    <path
+        android:fillColor="#F5DC93"
+        android:pathData="M54,51 L56,56 L54,61 L52,56 Z" />
+
+    <!-- Left & Right Talons -->
+    <path
+        android:fillColor="#D4A843"
+        android:pathData="M48,66 L40,74 L44,75 L49,70 Z M60,66 L68,74 L64,75 L59,70 Z" />
+
+    <!-- Splayed Imperial Tail Feathers -->
+    <path
+        android:fillColor="#D4A843"
+        android:pathData="M50,69 L45,82 L50,79 Z M54,70 L51,85 L57,85 Z M58,69 L63,82 L58,79 Z" />
 </vector>
