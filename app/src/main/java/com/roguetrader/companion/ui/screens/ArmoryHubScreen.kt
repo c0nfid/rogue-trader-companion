@@ -420,7 +420,7 @@ private fun ItemDetailSheet(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                ArtworkTile(resId = ArtRegistry.drawableFor(item.artKey), accent = rtColors.gold, size = 60.dp)
+                ArtworkTile(resId = ArtRegistry.drawableFor(item.artKey), accent = rtColors.gold, size = 78.dp)
                 Column(modifier = Modifier.weight(1f)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         SourceBadge(sourceCode = item.source, compact = false)
@@ -485,7 +485,7 @@ private fun CyberneticDetailSheet(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                ArtworkTile(resId = ArtRegistry.drawableFor(cyber.artKey), accent = rtColors.voidBlue, size = 60.dp)
+                ArtworkTile(resId = ArtRegistry.drawableFor(cyber.artKey), accent = rtColors.voidBlue, size = 78.dp)
                 Column(modifier = Modifier.weight(1f)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         SourceBadge(sourceCode = cyber.source, compact = false)

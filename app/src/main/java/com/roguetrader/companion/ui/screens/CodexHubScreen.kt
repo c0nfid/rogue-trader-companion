@@ -420,7 +420,7 @@ private fun CareerDetailSheet(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                ArtworkTile(resId = ArtRegistry.drawableFor(career.artKey), accent = accent, size = 60.dp)
+                ArtworkTile(resId = ArtRegistry.drawableFor(career.artKey), accent = accent, size = 78.dp)
                 Column(modifier = Modifier.weight(1f)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         SourceBadge(sourceCode = career.source, compact = false)

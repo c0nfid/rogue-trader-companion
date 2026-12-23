@@ -68,36 +68,49 @@ import com.roguetrader.companion.ui.theme.LocalRtColors
 fun ArtworkTile(
     @DrawableRes resId: Int,
     accent: Color,
-    size: Dp = 48.dp,
+    size: Dp = 50.dp,
     modifier: Modifier = Modifier
 ) {
     val rtColors = LocalRtColors.current
+    val isRaster = ArtRegistry.isRasterIllustration(resId)
     Surface(
         modifier = modifier.size(size),
         shape = RoundedCornerShape(12.dp),
         color = rtColors.subtleSurface,
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.35f))
+        border = BorderStroke(
+            width = if (isRaster) 1.2.dp else 1.dp,
+            color = if (isRaster) rtColors.gold.copy(alpha = 0.6f) else accent.copy(alpha = 0.35f)
+        )
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            accent.copy(alpha = 0.22f),
-                            Color.Transparent
-                        )
-                    )
-                )
-                .padding(5.dp),
-            contentAlignment = Alignment.Center
-        ) {
+        if (isRaster) {
             Image(
                 painter = painterResource(id = resId),
                 contentDescription = null,
-                contentScale = ContentScale.Fit,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                accent.copy(alpha = 0.22f),
+                                Color.Transparent
+                            )
+                        )
+                    )
+                    .padding(5.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = resId),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
     }
 }

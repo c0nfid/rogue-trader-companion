@@ -13,7 +13,7 @@ object ArtRegistry {
         "art_force_weapon" -> R.drawable.art_force_weapon
         "art_axe_hammer" -> R.drawable.art_axe_hammer
         "art_xenos_blade" -> R.drawable.art_xenos_blade
-        "art_bolter" -> R.drawable.art_bolter
+        "art_bolter" -> R.drawable.ill_wpn_bolter
         "art_lasgun" -> R.drawable.art_lasgun
         "art_plasma" -> R.drawable.art_plasma
         "art_melta" -> R.drawable.art_melta
@@ -42,9 +42,9 @@ object ArtRegistry {
         "art_organ_implant" -> R.drawable.art_organ_implant
         "art_class_rogue_trader" -> R.drawable.art_class_rogue_trader
         "art_class_arch_militant" -> R.drawable.art_class_arch_militant
-        "art_class_astropath" -> R.drawable.art_class_astropath
+        "art_class_astropath" -> R.drawable.ill_class_astropath
         "art_class_explorator" -> R.drawable.art_class_explorator
-        "art_class_missionary" -> R.drawable.art_class_missionary
+        "art_class_missionary" -> R.drawable.ill_class_missionary
         "art_class_navigator" -> R.drawable.art_class_navigator
         "art_class_seneschal" -> R.drawable.art_class_seneschal
         "art_class_void_master" -> R.drawable.art_class_void_master
@@ -72,7 +72,7 @@ object ArtRegistry {
     @DrawableRes
     fun drawableForPower(tradition: String, discipline: String): Int = when {
         tradition == "Силы Навигаторов" -> R.drawable.art_class_navigator
-        discipline == "Астротелепатия" -> R.drawable.art_class_astropath
+        discipline == "Астротелепатия" -> R.drawable.ill_class_astropath
         discipline == "Телекинез" -> R.drawable.art_force_weapon
         discipline == "Щит Души" -> R.drawable.art_force_field
         discipline == "Биомантия" -> R.drawable.art_organ_implant
@@ -96,10 +96,15 @@ object ArtRegistry {
         slotType == "Плазменный двигатель" || slotType == "Варп-двигатель" -> R.drawable.art_ship_reactor
         slotType == "Пустотные щиты" || slotType == "Поле Геллера" -> R.drawable.art_force_field
         slotType == "Авгур-массив" -> R.drawable.art_auspex
-        slotType == "Религиозный" -> R.drawable.art_class_missionary
-        slotType == "Варп и Пси" -> R.drawable.art_class_astropath
+        slotType == "Религиозный" -> R.drawable.ill_class_missionary
+        slotType == "Варп и Пси" -> R.drawable.ill_class_astropath
         slotType == "Боевой" -> R.drawable.art_class_arch_militant
         slotType == "Археотех" -> R.drawable.art_relic_warp
         else -> R.drawable.art_ship_void
     }
+
+    fun isRasterIllustration(@DrawableRes resId: Int): Boolean =
+        resId == R.drawable.ill_class_astropath ||
+            resId == R.drawable.ill_class_missionary ||
+            resId == R.drawable.ill_wpn_bolter
 }
