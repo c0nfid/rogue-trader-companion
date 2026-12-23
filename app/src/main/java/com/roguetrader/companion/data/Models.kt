@@ -5,6 +5,8 @@ object SourceBooks {
 
     val codes = listOf("CRB", "ItS", "BFK", "NP", "HA", "FC", "SoI")
 
+    fun compactCode(code: String): String = code
+
     fun shortLabel(code: String): String = when (code) {
         "CRB" -> "CRB"
         "ItS" -> "Into the Storm"
@@ -13,17 +15,6 @@ object SourceBooks {
         "HA" -> "Hostile Acquisitions"
         "FC" -> "Faith & Coin"
         "SoI" -> "Stars of Inequity"
-        else -> code
-    }
-
-    fun fullTitle(code: String): String = when (code) {
-        "CRB" -> "Core Rulebook (База)"
-        "ItS" -> "Into the Storm (В сердце бури)"
-        "BFK" -> "Battlefleet Koronus (Боевой флот Коронуса)"
-        "NP" -> "The Navis Primer (Букварь Навис)"
-        "HA" -> "Hostile Acquisitions (Враждебные поглощения)"
-        "FC" -> "Faith and Coin (Вера и монета)"
-        "SoI" -> "Stars of Inequity (Звёзды неравенства)"
         else -> code
     }
 }
@@ -104,11 +95,49 @@ data class ItemEntry(
     val category: String,
     val subCategory: String,
     val source: String,
+    val artKey: String,
     val availability: String,
     val availabilityMod: Int,
     val weight: String,
     val stats: List<StatPair>,
     val qualities: List<String>,
+    val description: String
+)
+
+data class CareerEntry(
+    val id: String,
+    val nameRu: String,
+    val nameEn: String,
+    val careerType: String,
+    val source: String,
+    val artKey: String,
+    val shipRole: String,
+    val keyCharacteristics: String,
+    val specialAbility: String,
+    val startingSkills: String,
+    val startingTalents: String,
+    val startingGear: String,
+    val rankPath: List<String>,
+    val description: String
+)
+
+data class CraftsmanshipTierInfo(
+    val tier: String,
+    val mod: String,
+    val effect: String
+)
+
+data class CyberneticEntry(
+    val id: String,
+    val nameRu: String,
+    val nameEn: String,
+    val category: String,
+    val source: String,
+    val artKey: String,
+    val availability: String,
+    val availabilityMod: Int,
+    val surgeryDifficulty: String,
+    val stats: List<StatPair>,
     val description: String
 )
 
@@ -300,7 +329,10 @@ data class CompendiumData(
     val rules: List<RuleEntry>,
     val weaponQualities: List<WeaponQuality>,
     val criticalTables: List<CriticalTable>,
+    val careers: List<CareerEntry>,
     val items: List<ItemEntry>,
+    val cybernetics: List<CyberneticEntry>,
+    val cyberCraftsmanshipGuide: List<CraftsmanshipTierInfo>,
     val powers: List<PowerEntry>,
     val phenomenaTable: List<WarpTableEntry>,
     val perilsTable: List<WarpTableEntry>,

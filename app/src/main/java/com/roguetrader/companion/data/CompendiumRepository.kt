@@ -13,7 +13,9 @@ object CompendiumRepository {
 
         return parseAll(
             rulesJson = readAsset("rules.json"),
+            careersJson = readAsset("careers.json"),
             itemsJson = readAsset("items.json"),
+            cyberneticsJson = readAsset("cybernetics.json"),
             powersJson = readAsset("powers.json"),
             actionsJson = readAsset("actions.json"),
             shipJson = readAsset("ship_data.json")
@@ -22,13 +24,17 @@ object CompendiumRepository {
 
     fun parseAll(
         rulesJson: String,
+        careersJson: String,
         itemsJson: String,
+        cyberneticsJson: String,
         powersJson: String,
         actionsJson: String,
         shipJson: String
     ): CompendiumData {
         val rulesRoot = JSONObject(rulesJson)
+        val careersRoot = JSONObject(careersJson)
         val itemsRoot = JSONObject(itemsJson)
+        val cyberRoot = JSONObject(cyberneticsJson)
         val powersRoot = JSONObject(powersJson)
         val actionsRoot = JSONObject(actionsJson)
         val shipRoot = JSONObject(shipJson)
@@ -80,6 +86,25 @@ object CompendiumRepository {
             )
         }
 
+        val careers = careersRoot.getJSONArray("careers").mapObjects { obj ->
+            CareerEntry(
+                id = obj.getString("id"),
+                nameRu = obj.getString("nameRu"),
+                nameEn = obj.getString("nameEn"),
+                careerType = obj.getString("careerType"),
+                source = obj.getString("source"),
+                artKey = obj.optString("artKey", "art_class_rogue_trader"),
+                shipRole = obj.getString("shipRole"),
+                keyCharacteristics = obj.getString("keyCharacteristics"),
+                specialAbility = obj.getString("specialAbility"),
+                startingSkills = obj.getString("startingSkills"),
+                startingTalents = obj.getString("startingTalents"),
+                startingGear = obj.getString("startingGear"),
+                rankPath = obj.getJSONArray("rankPath").toStringList(),
+                description = obj.getString("description")
+            )
+        }
+
         val items = itemsRoot.getJSONArray("items").mapObjects { obj ->
             ItemEntry(
                 id = obj.getString("id"),
@@ -88,6 +113,7 @@ object CompendiumRepository {
                 category = obj.getString("category"),
                 subCategory = obj.getString("subCategory"),
                 source = obj.getString("source"),
+                artKey = obj.optString("artKey", "art_auspex"),
                 availability = obj.getString("availability"),
                 availabilityMod = obj.getInt("availabilityMod"),
                 weight = obj.getString("weight"),
@@ -95,6 +121,32 @@ object CompendiumRepository {
                     StatPair(st.getString("label"), st.getString("value"))
                 },
                 qualities = obj.getJSONArray("qualities").toStringList(),
+                description = obj.getString("description")
+            )
+        }
+
+        val cyberCraftsmanshipGuide = cyberRoot.getJSONArray("craftsmanshipGuide").mapObjects { obj ->
+            CraftsmanshipTierInfo(
+                tier = obj.getString("tier"),
+                mod = obj.getString("mod"),
+                effect = obj.getString("effect")
+            )
+        }
+
+        val cybernetics = cyberRoot.getJSONArray("cybernetics").mapObjects { obj ->
+            CyberneticEntry(
+                id = obj.getString("id"),
+                nameRu = obj.getString("nameRu"),
+                nameEn = obj.getString("nameEn"),
+                category = obj.getString("category"),
+                source = obj.getString("source"),
+                artKey = obj.optString("artKey", "art_bionic_limb"),
+                availability = obj.getString("availability"),
+                availabilityMod = obj.getInt("availabilityMod"),
+                surgeryDifficulty = obj.getString("surgeryDifficulty"),
+                stats = obj.getJSONArray("stats").mapObjects { st ->
+                    StatPair(st.getString("label"), st.getString("value"))
+                },
                 description = obj.getString("description")
             )
         }
@@ -265,7 +317,10 @@ object CompendiumRepository {
             rules = rules,
             weaponQualities = weaponQualities,
             criticalTables = criticalTables,
+            careers = careers,
             items = items,
+            cybernetics = cybernetics,
+            cyberCraftsmanshipGuide = cyberCraftsmanshipGuide,
             powers = powers,
             phenomenaTable = phenomenaTable,
             perilsTable = perilsTable,

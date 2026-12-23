@@ -20,7 +20,9 @@ class CompendiumParsingTest {
 
         return CompendiumRepository.parseAll(
             rulesJson = File(dir, "rules.json").readText(Charsets.UTF_8),
+            careersJson = File(dir, "careers.json").readText(Charsets.UTF_8),
             itemsJson = File(dir, "items.json").readText(Charsets.UTF_8),
+            cyberneticsJson = File(dir, "cybernetics.json").readText(Charsets.UTF_8),
             powersJson = File(dir, "powers.json").readText(Charsets.UTF_8),
             actionsJson = File(dir, "actions.json").readText(Charsets.UTF_8),
             shipJson = File(dir, "ship_data.json").readText(Charsets.UTF_8)
@@ -33,7 +35,10 @@ class CompendiumParsingTest {
         assertTrue(data.rules.size >= 10)
         assertTrue(data.weaponQualities.size >= 25)
         assertEquals(4, data.criticalTables.size)
-        assertTrue(data.items.size >= 50)
+        assertTrue(data.careers.size >= 14)
+        assertTrue(data.items.size >= 60)
+        assertTrue(data.cybernetics.size >= 25)
+        assertEquals(4, data.cyberCraftsmanshipGuide.size)
         assertTrue(data.powers.size >= 30)
         assertTrue(data.phenomenaTable.size >= 15)
         assertTrue(data.perilsTable.size >= 12)
@@ -53,7 +58,9 @@ class CompendiumParsingTest {
             data.rules.forEach { add(it.id) }
             data.weaponQualities.forEach { add(it.id) }
             data.criticalTables.forEach { add(it.id) }
+            data.careers.forEach { add(it.id) }
             data.items.forEach { add(it.id) }
+            data.cybernetics.forEach { add(it.id) }
             data.powers.forEach { add(it.id) }
             data.actions.forEach { add(it.id) }
             data.hulls.forEach { add(it.id) }
@@ -68,6 +75,7 @@ class CompendiumParsingTest {
     fun bilingualQueryMatchesBothRussianAndEnglish() {
         assertTrue(CompendiumRepository.matchesQuery("болтер", "Болтер (модель Лок)", "Bolter (Locke Pattern)"))
         assertTrue(CompendiumRepository.matchesQuery("bolter locke", "Болтер (модель Лок)", "Bolter (Locke Pattern)"))
+        assertTrue(CompendiumRepository.matchesQuery("мехадендрит", "Инструментальный мехадендрит", "Utility Mechadendrite"))
         assertFalse(CompendiumRepository.matchesQuery("лазган", "Болтер (модель Лок)", "Bolter (Locke Pattern)"))
     }
 }

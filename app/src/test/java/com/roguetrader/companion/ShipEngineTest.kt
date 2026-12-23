@@ -18,7 +18,9 @@ class ShipEngineTest {
             .first { it.exists() && it.isDirectory }
         return CompendiumRepository.parseAll(
             rulesJson = File(dir, "rules.json").readText(Charsets.UTF_8),
+            careersJson = File(dir, "careers.json").readText(Charsets.UTF_8),
             itemsJson = File(dir, "items.json").readText(Charsets.UTF_8),
+            cyberneticsJson = File(dir, "cybernetics.json").readText(Charsets.UTF_8),
             powersJson = File(dir, "powers.json").readText(Charsets.UTF_8),
             actionsJson = File(dir, "actions.json").readText(Charsets.UTF_8),
             shipJson = File(dir, "ship_data.json").readText(Charsets.UTF_8)
@@ -45,7 +47,6 @@ class ShipEngineTest {
         val swordPreset = data.shipPresets.first()
         val frigate = ShipEngine.createShipFromPreset(swordPreset, data, customId = "ship_1")
 
-        // Overload by adding extra weapons beyond dorsal capacity
         val overloaded = frigate.copy(
             weapons = frigate.weapons + InstalledWeapon("extra", "dorsal", "comp_wpn_plasma_macro")
         )
@@ -54,7 +55,6 @@ class ShipEngineTest {
         assertTrue(overloadedStats.warnings.any { it.contains("ПЕРЕГРУЗКА") })
         assertTrue(overloadedStats.warnings.any { it.contains("Превышен лимит орудий") })
 
-        // Change hull to Lunar Cruiser and verify compatible defaults are selected
         val lunarHull = data.hullsById.getValue("hull_lunar")
         val upgraded = ShipEngine.changeHull(frigate, lunarHull, data)
         val upgradedStats = ShipEngine.computeStats(upgraded, data)

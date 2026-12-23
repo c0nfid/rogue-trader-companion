@@ -3,6 +3,7 @@ package com.roguetrader.companion.ui.components
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,11 +37,13 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -50,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.roguetrader.companion.data.DiceRollEntry
 import com.roguetrader.companion.ui.theme.LocalRtColors
 import kotlinx.coroutines.delay
+import kotlin.random.Random
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,21 +68,38 @@ fun DiceRollerSheet(
     val haptics = LocalHapticFeedback.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    var pulseTrigger by remember { mutableStateOf(false) }
+    var rollingTick by remember { mutableStateOf(false) }
+    var displayNumber by remember { mutableStateOf(lastRoll?.value) }
+    var spinCount by remember { mutableIntStateOf(0) }
+
     val scale by animateFloatAsState(
-        targetValue = if (pulseTrigger) 1.09f else 1f,
+        targetValue = if (rollingTick) 1.07f else 1f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMedium
         ),
-        label = "d100_pulse"
+        label = "d100_scale"
+    )
+
+    val iconRotation by animateFloatAsState(
+        targetValue = spinCount * 360f,
+        animationSpec = tween(durationMillis = 280),
+        label = "d100_spin"
     )
 
     LaunchedEffect(lastRoll?.id) {
         if (lastRoll != null) {
-            pulseTrigger = true
-            delay(140)
-            pulseTrigger = false
+            rollingTick = true
+            spinCount += 1
+            repeat(5) {
+                displayNumber = Random.nextInt(1, 101)
+                delay(32)
+            }
+            displayNumber = lastRoll.value
+            delay(90)
+            rollingTick = false
+        } else {
+            displayNumber = null
         }
     }
 
@@ -99,11 +120,9 @@ fun DiceRollerSheet(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            val displayText = lastRoll?.value?.let {
-                if (it < 10) "0$it" else "$it"
-            } ?: "—"
+            val formatted = displayNumber?.let { if (it < 10) "0$it" else "$it" } ?: "—"
 
             Surface(
                 modifier = Modifier
@@ -113,25 +132,28 @@ fun DiceRollerSheet(
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onRoll()
                     },
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(22.dp),
                 color = rtColors.subtleSurface,
-                border = BorderStroke(1.5.dp, rtColors.gold.copy(alpha = 0.65f))
+                border = BorderStroke(
+                    width = if (rollingTick) 2.dp else 1.2.dp,
+                    color = rtColors.gold.copy(alpha = if (rollingTick) 0.95f else 0.55f)
+                )
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 28.dp),
+                        .padding(vertical = 24.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = displayText,
+                            text = formatted,
                             style = MaterialTheme.typography.displayMedium,
                             color = rtColors.gold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = lastRoll?.let { "Выпало: ${it.value} из 100 (${it.timestampLabel})" }
+                            text = lastRoll?.let { "Результат: ${it.value} из 100 (${it.timestampLabel})" }
                                 ?: "Нажмите для броска 1–100",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -140,7 +162,7 @@ fun DiceRollerSheet(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             Button(
                 onClick = {
@@ -149,8 +171,8 @@ fun DiceRollerSheet(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(16.dp),
+                    .height(50.dp),
+                shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -159,7 +181,9 @@ fun DiceRollerSheet(
                 Icon(
                     imageVector = Icons.Rounded.Casino,
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier
+                        .size(20.dp)
+                        .rotate(iconRotation)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
@@ -168,7 +192,7 @@ fun DiceRollerSheet(
                 )
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -201,25 +225,25 @@ fun DiceRollerSheet(
                     text = "История бросков пуста.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 16.dp)
+                    modifier = Modifier.padding(vertical = 14.dp)
                 )
             } else {
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 220.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                        .heightIn(max = 200.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     items(history, key = { it.id }) { entry ->
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = rtColors.subtleSurface,
                             border = BorderStroke(1.dp, rtColors.cardBorder)
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                    .padding(horizontal = 14.dp, vertical = 9.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {

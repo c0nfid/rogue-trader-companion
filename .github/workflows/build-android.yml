@@ -39,7 +39,7 @@ jobs:
           python3 -c "
           import glob, json
           files = sorted(glob.glob('app/src/main/assets/data/*.json'))
-          assert len(files) == 5, f'Expected 5 data JSON files, found {files}'
+          assert len(files) == 7, f'Expected 7 data JSON files, found {files}'
           for f in files:
               with open(f, encoding='utf-8') as fh:
                   json.load(fh)
